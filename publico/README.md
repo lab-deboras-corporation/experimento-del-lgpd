@@ -2,9 +2,7 @@
 
 Este pacote reúne os dados brutos, os scripts e a régua das medidas do artigo ([`../README.md`](../README.md)). A responsável pelo laboratório aprovou a publicação em 21/12/2026.
 
-**Três registros ainda não estão neste pacote:** `dados/metodos-5m/maquina-1-particionado/vigia.log`, `dados/metodos-5m/maquina-2-celulas-unicas/vigia.log` e `dados/residuo-fisico-5m/ensaio-1m-computador-comum/teste.log`. Eles contêm referências internas do laboratório, e a forma de publicá-los está em decisão. Onde o texto abaixo cita um desses arquivos, a citação vale para o arquivo original.
-
-**Todos os dados são sintéticos**: perfis de candidatos gerados por programa, sem nenhuma pessoa real. Os dados estão **como saíram das máquinas, sem edição**. Os scripts são cópias dos originais com as referências internas retiradas (números de chamado, nomes de equipe, caminhos de pastas internas e nomes de blocos de trabalho); a lógica não mudou. **Nada foi rodado para montar este pacote**: os scripts foram conferidos só quanto à sintaxe.
+**Todos os dados são sintéticos**: perfis de candidatos gerados por programa, sem nenhuma pessoa real. Os dados estão **como saíram das máquinas**, com uma exceção: em três registros de execução, seis trechos com referências internas do laboratório (caminhos de pastas, endereços de chamados e um lembrete de operação) foram trocados por `[referência interna removida]`. São os `vigia.log` das duas máquinas de `dados/metodos-5m/` e o `teste.log` de `dados/residuo-fisico-5m/ensaio-1m-computador-comum/`. Nenhum número foi alterado. Os scripts são cópias dos originais com as referências internas retiradas (números de chamado, nomes de equipe, caminhos de pastas internas e nomes de blocos de trabalho); a lógica não mudou. **Nada foi rodado para montar este pacote**: os scripts foram conferidos só quanto à sintaxe.
 
 Os revisores do artigo foram **agentes de IA** (um com papel de administrador de banco de dados e um revisor adversário), e não pessoas. Por isso os dados e os scripts estão abertos: quem quiser contestar um número pode refazer a conta a partir dos arquivos brutos.
 

@@ -1,0 +1,20 @@
+{"rotulo": "antes-heap", "assinatura": "heap", "bytes_lidos": 1171087360, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "antes-hnsw", "assinatura": "hnsw", "bytes_lidos": 1608589312, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "antes-pg_wal", "assinatura": "heap", "bytes_lidos": 2818572288, "sondas_com_resto": 20, "sondas_copias": 40, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+UPDATE 10000
+[referência interna removida]/teste-mac.sh: line 26: $2: unbound variable
+/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '[referência interna removida]/sonda.py': [Errno 2] No such file or directory
+{"rotulo": "depois-update-heap", "assinatura": "heap", "bytes_lidos": 1171087360, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "depois-update-hnsw", "assinatura": "hnsw", "bytes_lidos": 1608589312, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "depois-update-pg_wal", "assinatura": "heap", "bytes_lidos": 2818572288, "sondas_com_resto": 20, "sondas_copias": 40, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+tuples: 10000 removed, 999902 remain, 0 are dead but not yet removable
+index "doc_hnsw": pages: 196361 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+tuples: 0 removed, 0 remain, 0 are dead but not yet removable
+real 658.95
+{"rotulo": "depois-vacuum-heap", "assinatura": "heap", "bytes_lidos": 1171087360, "sondas_com_resto": 2, "sondas_copias": 2, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "depois-vacuum-hnsw", "assinatura": "hnsw", "bytes_lidos": 1608589312, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "depois-vacuum-pg_wal", "assinatura": "heap", "bytes_lidos": 2818572288, "sondas_com_resto": 20, "sondas_copias": 39, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+real 838.98
+{"rotulo": "depois-vacuum-full-heap", "assinatura": "heap", "bytes_lidos": 1158586368, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "depois-vacuum-full-hnsw", "assinatura": "hnsw", "bytes_lidos": 1592598528, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "depois-vacuum-full-pg_wal", "assinatura": "heap", "bytes_lidos": 2818572288, "sondas_com_resto": 4, "sondas_copias": 4, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}

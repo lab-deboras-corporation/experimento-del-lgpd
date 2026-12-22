@@ -212,12 +212,10 @@ Não achamos relato com dado próprio que medisse, numa só pilha com eventos, o
 
 **Está no pacote** (pasta [`publico/`](publico/README.md), ao lado deste texto; o `SHA256SUMS` lista o resumo de cada arquivo):
 
-- os **dados brutos como saíram das máquinas**, sem edição: a série de resíduo físico em [`publico/dados/residuo-fisico-5m/`](publico/dados/residuo-fisico-5m/) (as sondas por momento em `sondas.jsonl`, os logs do VACUUM e do VACUUM FULL, e o ensaio de 1 milhão de linhas) e a série de métodos em [`publico/dados/metodos-5m/`](publico/dados/metodos-5m/) (uma pasta por máquina, com as células, as sondas, a trava de escrita e o disco);
+- os **dados brutos como saíram das máquinas** (só seis trechos com referências internas, em três registros de execução, foram trocados por um aviso; nenhum número mudou): a série de resíduo físico em [`publico/dados/residuo-fisico-5m/`](publico/dados/residuo-fisico-5m/) (as sondas por momento em `sondas.jsonl`, os logs do VACUUM e do VACUUM FULL, e o ensaio de 1 milhão de linhas) e a série de métodos em [`publico/dados/metodos-5m/`](publico/dados/metodos-5m/) (uma pasta por máquina, com as células, as sondas, a trava de escrita e o disco);
 - **dez scripts** em [`publico/scripts/`](publico/scripts/): as sondas de bytes, os roteiros de cada série (preparação da base, anulação, VACUUM, `pg_repack`, cifragem, processo de medida da trava de escrita, custo de leitura), os dois roteiros do ensaio num computador comum e a imagem do Postgres com o `pg_repack`, com as referências internas retiradas (a lógica não mudou);
 - a **régua de cada série**, com a data em que foi congelada, em [`publico/regua.md`](publico/regua.md);
 - como rodar o **ensaio de 1 milhão de linhas** num computador comum, sem custo de nuvem, em [`publico/README.md`](publico/README.md).
-
-**Ainda não está no pacote:** três registros de execução com referências internas do laboratório, listados no começo do [`publico/README.md`](publico/README.md); a forma de publicá-los está em decisão.
 
 **Ficou fora**, e o porquê: três scripts de lançamento, vigia e guarda de custo das máquinas alugadas, que dependem da infraestrutura interna do laboratório; a ferramenta da série de desenvolvimento e o relatório bruto dela, que dependem do cluster e da identidade internos (os números dessa série estão só neste texto; o método e a régua dela, em `regua.md`); e os arquivos de uma matriz de custo da busca, que rodou nas mesmas máquinas mas não faz parte deste texto. A construção da base de 5 milhões usa componentes internos que não estão no pacote, de modo que os roteiros de 5 milhões documentam o que foi feito, e o ensaio de 1 milhão é o que se reproduz sem eles.
 

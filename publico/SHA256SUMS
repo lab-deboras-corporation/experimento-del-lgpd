@@ -1,4 +1,4 @@
-0584fe534a1980ba2e8432ba92d1d0a03a09b52b7df7d1629370f578ab1f6948  ./README.md
+e9caca0cf27c96a8afd45a4993da49f7030a5ead2b29f4de1a8de3217aff6e0f  ./README.md
 4921e33891bb66dcc15446f9397e32bcb9f2f9e449c8a1bfb410b67e01e29b00  ./dados/metodos-5m/maquina-1-particionado/base-cifra.log
 60719483c6ae999a9518cacdaae6c245d34ecbf7b9802b5192037b6fca2e18ff  ./dados/metodos-5m/maquina-1-particionado/base-part.log
 ca7e68e3e1a8e69e80a63409a2b9616f0690347a1741ccb8697809b1b4433852  ./dados/metodos-5m/maquina-1-particionado/celulas.jsonl
@@ -86,6 +86,7 @@ c636cf8e229a0acd57a0c76272ef600dc23b7e771f69da0f8860ade098f4150f  ./dados/metodo
 999aaa86b1119bbc024f24d3a4afabdef419a36a01d7441bedd52abb4257622a  ./dados/metodos-5m/maquina-1-particionado/sondas.jsonl
 f9ba2347b14f1ea8e62276013063f36b745aaebd6b147ddeb7b1dc98fcc304b5  ./dados/metodos-5m/maquina-1-particionado/tamanhos-bases.tsv
 d761489ec0deedfb6186887a55d54ed320b7caeeb459103dd5415b5f3d347a35  ./dados/metodos-5m/maquina-1-particionado/tudo.log
+bde3157db2a73e3a50a3b954c157a72e01386fc84094a856b59ad309643040c3  ./dados/metodos-5m/maquina-1-particionado/vigia.log
 5d05f9795cd9fa54f688b9c3f32e21805f6094b9805d5d80bff1f6a6dd12d4fd  ./dados/metodos-5m/maquina-2-celulas-unicas/base-cifra.log
 de13e48f066bbd11798c0f4660486b41169844e58d64174ba786a7ccbaefdfc7  ./dados/metodos-5m/maquina-2-celulas-unicas/celulas.jsonl
 8971b54842368635ced8f9f22c53b066d83a85e0fff144fcb89ed152163824ad  ./dados/metodos-5m/maquina-2-celulas-unicas/chaves-r2-cifra-1pct-repack.log
@@ -132,7 +133,9 @@ c616d8926bb22a986c6fa11e99750d5c794efc1f2779a22e7942904bb8cf16b1  ./dados/metodo
 4615cae446e50f4aeca8232a51f651011cfe1cbf15f1cb7975c09cd84c1a7843  ./dados/metodos-5m/maquina-2-celulas-unicas/vacuum-v2-cifra-1pct-vacuum.log
 59d4f8f9b683979ff95ac80f6b0a6cbd553ed52b4eea612ee555babb87032acc  ./dados/metodos-5m/maquina-2-celulas-unicas/vacuum-v3-unico-001pct-vacuum.log
 9c3dc09fe091d86209e64f05cafdb988134dcd7aaa25e6c8c3a720b171da8aa8  ./dados/metodos-5m/maquina-2-celulas-unicas/vacuum-v4-unico-01pct-vacuum.log
+3713af501954f3b117e9b146981017768cd646fdaa6ef4cca891960517df1e77  ./dados/metodos-5m/maquina-2-celulas-unicas/vigia.log
 16a88038c64809e130c84e0899dedf1fda97bfc4ed2ea1d8aab680fe02e7f281  ./dados/residuo-fisico-5m/ensaio-1m-computador-comum/registro.txt
+2838f39008cb1d06d9d8bb5c002d8a0f574ce95af878dd2dd095f81b697911f1  ./dados/residuo-fisico-5m/ensaio-1m-computador-comum/teste.log
 3952b5ab9b257e2e0b314a76006fee174706f4e19f8d9888e31222c96a082a9e  ./dados/residuo-fisico-5m/execucao-1-interrompida/passos.tsv
 47ebd8157f2a0f120d9e33e24e0d4098a1a3d81afb3b9680eedef0c9434f1aaf  ./dados/residuo-fisico-5m/execucao-1-interrompida/registro.txt
 7607cc98200617f97b293cde0c28994e20ac7b77c88ecad42b9a00dc29ba9a53  ./dados/residuo-fisico-5m/execucao-1-interrompida/tamanhos.tsv

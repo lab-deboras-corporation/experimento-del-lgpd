@@ -1,0 +1,105 @@
+2026-12-18T13:58:39Z rc=0 
+2026-12-18T14:03:40Z rc=0 
+2026-12-18T14:08:41Z rc=0 
+2026-12-18T14:13:42Z rc=0 
+2026-12-18T14:18:43Z rc=0 
+2026-12-18T14:23:45Z rc=0 
+2026-12-18T14:28:47Z rc=0 
+2026-12-18T14:33:49Z rc=0 
+2026-12-18T14:38:50Z rc=0 
+2026-12-18T14:43:54Z rc=0 
+2026-12-18T14:48:56Z rc=0 
+2026-12-18T14:53:58Z rc=0 custo: 0.88 h ligada, ~R$ 1.50 == 5m-derivar 2026-12-18T14:49:28Z 
+2026-12-18T15:00:02Z rc=0 custo: 0.98 h ligada, ~R$ 1.67 == 5m-carga 2026-12-18T14:55:03Z 
+2026-12-18T15:05:38Z rc=0 custo: 0.98 h ligada, ~R$ 1.67 == 5m-carga 2026-12-18T14:55:03Z 
+2026-12-18T15:11:09Z rc=0 custo: 1.19 h ligada, ~R$ 2.02 == 5m-backfill 2026-12-18T15:08:06Z 
+2026-12-18T15:16:42Z rc=0 custo: 1.19 h ligada, ~R$ 2.02 == 5m-backfill 2026-12-18T15:08:06Z 
+2026-12-18T15:22:16Z rc=0 custo: 1.19 h ligada, ~R$ 2.02 == 5m-backfill 2026-12-18T15:08:06Z 
+2026-12-18T15:28:00Z rc=0 custo: 1.19 h ligada, ~R$ 2.02 == 5m-backfill 2026-12-18T15:08:06Z 
+2026-12-18T15:33:33Z rc=0 custo: 1.19 h ligada, ~R$ 2.02 == 5m-backfill 2026-12-18T15:08:06Z 
+2026-12-18T15:39:05Z rc=0 custo: 1.19 h ligada, ~R$ 2.02 == 5m-backfill 2026-12-18T15:08:06Z 
+2026-12-18T15:44:06Z rc=0 custo: 1.19 h ligada, ~R$ 2.02 == 5m-backfill 2026-12-18T15:08:06Z 
+2026-12-18T15:49:07Z rc=0 custo: 1.19 h ligada, ~R$ 2.02 == 5m-backfill 2026-12-18T15:08:06Z 
+2026-12-18T15:54:42Z rc=0 custo: 1.19 h ligada, ~R$ 2.02 == 5m-backfill 2026-12-18T15:08:06Z 
+2026-12-18T16:00:28Z rc=0 custo: 1.19 h ligada, ~R$ 2.02 == 5m-backfill 2026-12-18T15:08:06Z 
+2026-12-18T16:06:02Z rc=0 custo: 2.09 h ligada, ~R$ 3.55 == 5m-vinculos 2026-12-18T16:02:00Z 
+2026-12-18T16:11:03Z rc=0 custo: 2.09 h ligada, ~R$ 3.55 == 5m-vinculos 2026-12-18T16:02:00Z 
+2026-12-18T16:16:04Z rc=0 == 5m-vinculos 2026-12-18T16:02:00Z 
+2026-12-18T16:21:34Z rc=0 == 5m-vinculos 2026-12-18T16:02:00Z 
+2026-12-18T16:26:35Z rc=0 
+2026-12-18T16:32:18Z rc=0 
+2026-12-18T16:37:50Z rc=0 
+2026-12-18T16:43:24Z rc=0 
+2026-12-18T16:49:10Z rc=0 
+2026-12-18T16:54:11Z rc=0 custo: 2.91 h ligada, ~R$ 4.95 == célula r1-unico-1pct-repack (busca, repack, N=50000, cifra=0) 2026-12-18T16:51:16Z 
+2026-12-18T16:59:12Z rc=0 
+2026-12-18T17:09:29Z rc=0 
+2026-12-18T17:15:12Z rc=0 
+2026-12-18T17:20:13Z rc=0 
+2026-12-18T17:25:14Z rc=0 
+2026-12-18T17:30:15Z rc=0 
+2026-12-18T17:35:52Z rc=0 
+2026-12-18T17:40:53Z rc=0 
+2026-12-18T17:45:54Z rc=0 custo: 3.74 h ligada, ~R$ 6.36 == célula v1-unico-1pct-vacuum (busca, vacuum, N=50000, cifra=0) 2026-12-18T17:40:58Z 
+2026-12-18T17:50:55Z rc=0 
+2026-12-18T17:56:31Z rc=0 
+2026-12-18T18:01:32Z rc=0 
+2026-12-18T18:07:36Z rc=0 
+2026-12-18T18:12:37Z rc=0 
+2026-12-18T18:18:22Z rc=0 
+2026-12-18T18:23:23Z rc=0 
+2026-12-18T18:28:25Z rc=0 
+2026-12-18T18:33:55Z rc=0 
+2026-12-18T18:39:29Z rc=0 
+2026-12-18T18:44:58Z rc=0 custo: 4.72 h ligada, ~R$ 8.02 == base-cifra 2026-12-18T18:39:31Z 
+2026-12-18T18:50:55Z rc=0 == base-cifra 2026-12-18T18:39:31Z 
+2026-12-18T18:56:44Z rc=0 == base-cifra 2026-12-18T18:39:31Z 
+2026-12-18T19:02:33Z rc=0 == base-cifra 2026-12-18T18:39:31Z 
+2026-12-18T19:08:03Z rc=0 == base-cifra 2026-12-18T18:39:31Z 
+2026-12-18T19:13:57Z rc=0 == base-cifra 2026-12-18T18:39:31Z 
+2026-12-18T19:19:34Z rc=0 == base-cifra 2026-12-18T18:39:31Z 
+2026-12-18T19:25:03Z rc=0 custo: 5.44 h ligada, ~R$ 9.25 == célula r2-cifra-1pct-repack (a7_cifra, repack, N=50000, cifra=1) 2026-12-18T19:22:44Z 
+2026-12-18T19:30:43Z rc=0 
+2026-12-18T19:36:15Z rc=0 
+2026-12-18T19:42:02Z rc=0 
+2026-12-18T19:47:03Z rc=0 
+2026-12-18T19:52:44Z rc=0 
+2026-12-18T19:58:40Z rc=0 
+2026-12-18T20:04:57Z rc=0 
+2026-12-18T20:09:58Z rc=0 
+2026-12-18T20:15:00Z rc=0 custo: 6.27 h ligada, ~R$ 10.66 == célula v2-cifra-1pct-vacuum (a7_cifra, vacuum, N=50000, cifra=1) 2026-12-18T20:12:37Z 
+2026-12-18T20:20:01Z rc=0 == célula v2-cifra-1pct-vacuum (a7_cifra, vacuum, N=50000, cifra=1) 2026-12-18T20:12:37Z 
+2026-12-18T20:25:02Z rc=0 
+2026-12-18T20:30:06Z rc=0 
+2026-12-18T20:37:11Z rc=0 
+2026-12-18T20:42:54Z rc=0 
+2026-12-18T20:47:55Z rc=0 
+2026-12-18T20:52:56Z rc=0 
+2026-12-18T20:57:57Z rc=0 
+2026-12-18T21:03:36Z rc=0 
+2026-12-18T21:09:42Z rc=0 
+2026-12-18T21:14:43Z rc=0 
+2026-12-18T21:20:28Z rc=0 custo: 7.34 h ligada, ~R$ 12.48 == célula v3-unico-001pct-vacuum (busca, vacuum, N=500, cifra=0) 2026-12-18T21:16:59Z 
+2026-12-18T21:25:30Z rc=0 
+2026-12-18T21:30:57Z rc=0 custo: 7.56 h ligada, ~R$ 12.85 == célula v4-unico-01pct-vacuum (busca, vacuum, N=5000, cifra=0) 2026-12-18T21:30:17Z 
+2026-12-18T21:37:06Z rc=0 
+2026-12-18T21:42:48Z rc=0 
+2026-12-18T21:49:32Z rc=0 custo: 7.86 h ligada, ~R$ 13.36 == célula r3-unico-001pct-repack (busca, repack, N=500, cifra=0) 2026-12-18T21:47:53Z 
+2026-12-18T21:55:17Z rc=0 
+2026-12-18T22:00:18Z rc=0 
+2026-12-18T22:05:48Z rc=0 
+2026-12-18T22:11:20Z rc=0 
+2026-12-18T22:17:08Z rc=0 
+2026-12-18T22:22:49Z rc=0 
+2026-12-18T22:27:51Z rc=0 
+2026-12-18T22:33:38Z rc=0 
+2026-12-18T22:38:39Z rc=0 custo: 8.63 h ligada, ~R$ 14.67 custo: 8.63 h ligada, ~R$ 14.67 
+FIM DETECTADO: FIM OK
+bloco encerrado: experimento=a7-escala-5m bloco=20261218-1355 (o custo dele no Cost Analysis, pelas tags)
+destruído: estado vazio, kubeconfig e chave SSH apagados.
+Falta: conferir no console o compartimento lab-escala (Instances, Boot Volumes, VCNs) e, no fim da série,
+[referência interna removida]
+VIVOS 1
+boot lab-escala-rodada (Boot Volume) TERMINATING
+[referência interna removida]
+VIGIA FIM FIM OK 2026-12-18T22:39:52Z
