@@ -1,0 +1,37 @@
+SET
+SET
+SET
+Timing is on.
+INFO:  vacuuming "c_v2_cifra_1pct_vacuum.public.candidato_doc"
+INFO:  launched 1 parallel vacuum worker for index vacuuming (planned: 1)
+INFO:  finished vacuuming "c_v2_cifra_1pct_vacuum.public.candidato_doc": index scans: 1
+pages: 0 removed, 1425475 remain, 1425475 scanned (100.00% of total), 0 eagerly scanned
+tuples: 49606 removed, 4999999 remain, 0 are dead but not yet removable
+removable cutoff: 69017, which was 27996 XIDs old when operation ended
+new relfrozenxid: 54558, which is 2 XIDs ahead of previous value
+frozen: 49375 pages from table (3.46% of total) had 176739 tuples frozen
+visibility map: 1425475 pages set all-visible, 49375 pages set all-frozen (0 were all-visible)
+index scan needed: 49377 pages from table (3.46% of total) had 50318 dead item identifiers removed
+index "candidato_doc_pkey": pages: 19255 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+index "candidato_doc_embedding_hnsw": pages: 2 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+index "candidato_doc_embedding_512_hnsw": pages: 977268 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+avg read rate: 8.567 MB/s, avg write rate: 12.624 MB/s
+buffer usage: 2945182384 hits, 3271963 reads, 4821439 dirtied
+WAL usage: 7027105 records, 5232879 full page images, 35851539661 bytes, 10479 buffers full
+system usage: CPU: user: 61.10 s, system: 6.05 s, elapsed: 2983.86 s
+INFO:  vacuuming "c_v2_cifra_1pct_vacuum.pg_toast.pg_toast_24346"
+INFO:  finished vacuuming "c_v2_cifra_1pct_vacuum.pg_toast.pg_toast_24346": index scans: 1
+pages: 0 removed, 6278 remain, 6278 scanned (100.00% of total), 0 eagerly scanned
+tuples: 427 removed, 43501 remain, 0 are dead but not yet removable
+removable cutoff: 97013, which was 8 XIDs old when operation ended
+new relfrozenxid: 97013, which is 42457 XIDs ahead of previous value
+frozen: 6278 pages from table (100.00% of total) had 43501 tuples frozen
+visibility map: 6278 pages set all-visible, 6278 pages set all-frozen (0 were all-visible)
+index scan needed: 427 pages from table (6.80% of total) had 442 dead item identifiers removed
+index "pg_toast_24346_index": pages: 122 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+avg read rate: 34.992 MB/s, avg write rate: 38.255 MB/s
+buffer usage: 7294 hits, 5856 reads, 6402 dirtied
+WAL usage: 19386 records, 6402 full page images, 49142351 bytes, 0 buffers full
+system usage: CPU: user: 0.37 s, system: 0.01 s, elapsed: 1.30 s
+VACUUM
+Time: 2985172.838 ms (49:45.173)

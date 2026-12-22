@@ -1,0 +1,35 @@
+SET
+SET
+SET
+Timing is on.
+INFO:  vacuuming "c_v3_unico_001pct_vacuum.public.candidato_doc"
+INFO:  launched 1 parallel vacuum worker for index vacuuming (planned: 1)
+INFO:  finished vacuuming "c_v3_unico_001pct_vacuum.public.candidato_doc": index scans: 1
+pages: 0 removed, 1418558 remain, 690 scanned (0.05% of total), 0 eagerly scanned
+tuples: 501 removed, 4997203 remain, 1 are dead but not yet removable
+removable cutoff: 97136, which was 685 XIDs old when operation ended
+frozen: 501 pages from table (0.04% of total) had 1695 tuples frozen
+visibility map: 514 pages set all-visible, 501 pages set all-frozen (0 were all-visible)
+index scan needed: 510 pages from table (0.04% of total) had 514 dead item identifiers removed
+index "candidato_doc_pkey": pages: 28285 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+index "candidato_doc_embedding_hnsw": pages: 2 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+index "candidato_doc_embedding_512_hnsw": pages: 975444 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+avg read rate: 235.369 MB/s, avg write rate: 4.603 MB/s
+buffer usage: 56073448 hits, 2125232 reads, 41563 dirtied
+WAL usage: 56406 records, 41563 full page images, 297581231 bytes, 0 buffers full
+system usage: CPU: user: 0.15 s, system: 0.01 s, elapsed: 70.54 s
+INFO:  vacuuming "c_v3_unico_001pct_vacuum.pg_toast.pg_toast_24138"
+INFO:  finished vacuuming "c_v3_unico_001pct_vacuum.pg_toast.pg_toast_24138": index scans: 0
+pages: 0 removed, 7 remain, 7 scanned (100.00% of total), 0 eagerly scanned
+tuples: 0 removed, 46 remain, 0 are dead but not yet removable
+removable cutoff: 97821, which was 0 XIDs old when operation ended
+new relfrozenxid: 97821, which is 84576 XIDs ahead of previous value
+frozen: 0 pages from table (0.00% of total) had 0 tuples frozen
+visibility map: 0 pages set all-visible, 0 pages set all-frozen (0 were all-visible)
+index scan not needed: 0 pages from table (0.00% of total) had 0 dead item identifiers removed
+avg read rate: 31.726 MB/s, avg write rate: 0.000 MB/s
+buffer usage: 41 hits, 12 reads, 0 dirtied
+WAL usage: 1 records, 0 full page images, 258 bytes, 0 buffers full
+system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+VACUUM
+Time: 70545.585 ms (01:10.546)

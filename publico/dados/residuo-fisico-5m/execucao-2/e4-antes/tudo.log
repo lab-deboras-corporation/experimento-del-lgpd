@@ -1,0 +1,38 @@
+400 pares vaga×condição conferidos; divergências: 0
+rc=0 5m-vinculos 1344s
+custo: 1.98 h ligada, ~R$ 3.37
+== 5m-indice-m24-efc200-b1 2026-12-11T13:12:33Z
+SET
+DROP INDEX
+NOTICE:  index "candidato_doc_embedding_512_hnsw" does not exist, skipping
+SET
+SET
+Timing is on.
+CREATE INDEX
+Time: 1575933.329 ms (26:15.933)
+Timing is off.
+  ?column?  | indisvalid 
+------------+------------
+ indisvalid | t
+(1 row)
+
+ ?column? | pg_relation_size | pg_size_pretty 
+----------+------------------+----------------
+ tamanho  |       7991001088 | 7621 MB
+(1 row)
+
+ANALYZE
+rc=0 5m-indice-m24-efc200-b1 1577s
+custo: 2.41 h ligada, ~R$ 4.10
+== 5m-e4-m24-efc200-b1-ef100 2026-12-11T13:38:50Z
+total: 2432.4 s
+| condição | obrigatório | vagas | recall@50 | IC95 | referência | p50 (s) | p95 (s) | listas curtas | veredito |
+|---|---|---|---|---|---|---|---|---|---|
+| grande | muito | 100 | 0.978 | [0.9478, 0.9988] | 0.978 | 0.055006 | 0.141659 | sem_candidatos: 2 | passa |
+| grande | pouco | 100 | 0.9478 | [0.9172, 0.9736] | 0.9478 | 0.065761 | 0.106473 | 0 | passa |
+| pequeno | muito | 100 | 0.978 | [0.9478, 0.9988] | 0.978 | 0.04534 | 0.135246 | sem_candidatos: 2 | passa |
+| pequeno | pouco | 100 | 0.9478 | [0.9172, 0.9736] | 0.9478 | 0.067051 | 0.100288 | 0 | passa |
+rc=0 5m-e4-m24-efc200-b1-ef100 2434s
+custo: 3.09 h ligada, ~R$ 5.25
+CINCO MILHOES OK 2026-12-11T14:19:24Z
+FIM OK 2026-12-11T14:19:24Z

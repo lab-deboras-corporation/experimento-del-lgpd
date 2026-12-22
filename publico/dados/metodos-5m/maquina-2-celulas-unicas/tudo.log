@@ -1,0 +1,402 @@
+== 5m-extensoes 2026-12-18T14:49:27Z
+NOTICE:  extension "vector" already exists, skipping
+server_version|18.7 (Debian 18.7-1.pgdg13+2)
+extensao plpgsql|1.0
+extensao vector|0.8.7
+extensao pg_repack|1.5.3
+extensao pgcrypto|1.4
+extensao pg_buffercache|1.6
+checkpoint_timeout|1800
+full_page_writes|on
+maintenance_work_mem|16777216
+max_parallel_maintenance_workers|8
+max_wal_size|4096
+min_wal_size|2048
+shared_buffers|1572864
+wal_compression|pglz
+wal_level|logical
+wal_recycle|on
+wal_segment_size|16777216
+pg_repack 1.5.3
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1       193G   21G  173G  11% /
+rc=0 5m-extensoes 0s
+custo: 0.88 h ligada, ~R$ 1.50
+== 5m-esquema 2026-12-18T14:49:27Z
+CREATE EXTENSION
+NOTICE:  extension "vector" already exists, skipping
+pg_restore: error: could not execute query: ERROR:  must be owner of extension vector
+Command was: COMMENT ON EXTENSION vector IS 'vector data type and ivfflat and hnsw access methods';
+
+
+pg_restore: warning: errors ignored on restore: 1
+rc=0 5m-esquema 0s
+custo: 0.88 h ligada, ~R$ 1.50
+== 5m-derivar 2026-12-18T14:49:28Z
+candidato 5000000
+experiencia 12207070
+habilidade_candidato 29960946
+ids 5000000 total 5000000
+{
+ "vagas": 200,
+ "candidatos_com_vinculo": 388274,
+ "itens": 404000,
+ "por_condicao": {
+  "grande": 400000,
+  "pequeno": 4000
+ }
+}
+rc=0 5m-derivar 335s
+custo: 0.98 h ligada, ~R$ 1.67
+== 5m-carga 2026-12-18T14:55:03Z
+  habilidade_candidato: 29960946 linhas lidas, 29960946 inseridas
+candidato {'lidas': 5000000, 'inseridas': 5000000, 'segundos': 138.9}
+experiencia {'lidas': 12207070, 'inseridas': 12207070, 'segundos': 239.4}
+habilidade_candidato {'lidas': 29960946, 'inseridas': 29960946, 'segundos': 395.7}
+analyze {'segundos': 3.5}
+carga total: 777.6 s
+view=5000000 experiencia=12207070 habilidade=29960946 esperado=5000000 12207070 29960946
+rc=0 5m-carga 782s
+custo: 1.19 h ligada, ~R$ 2.02
+== 5m-migrar 2026-12-18T15:08:05Z
+Using CPython 3.13.9
+Creating virtual environment at: .venv
+   Building indexador @ file:///var/lib/escala/src/indexador-73c514a9f24f
+Downloading grpcio (7.0MiB)
+Downloading fastavro (3.4MiB)
+Downloading confluent-kafka (4.7MiB)
+ Downloading fastavro
+ Downloading grpcio
+ Downloading confluent-kafka
+      Built indexador @ file:///var/lib/escala/src/indexador-73c514a9f24f
+Installed 46 packages in 15ms
+2026-12-18 15:08:06,571 INFO indexador.migracoes migração V001__candidato_doc.sql aplicada
+2026-12-18 15:08:06,574 INFO indexador.migracoes migração V002__indice_hnsw.sql aplicada
+2026-12-18 15:08:06,582 INFO indexador.migracoes migração V003__candidato_doc_reloptions.sql aplicada
+2026-12-18 15:08:06,584 INFO indexador.migracoes migração V004__candidato_doc_vinculos.sql aplicada
+2026-12-18 15:08:06,586 INFO indexador.migracoes migração V005__candidato_doc_embedding_512.sql aplicada
+2026-12-18 15:08:06,587 INFO indexador.migracoes migração V006__candidato_doc_validar_check.sql aplicada
+migrações aplicadas: V001__candidato_doc.sql, V002__indice_hnsw.sql, V003__candidato_doc_reloptions.sql, V004__candidato_doc_vinculos.sql, V005__candidato_doc_embedding_512.sql, V006__candidato_doc_validar_check.sql
+rc=0 5m-migrar 1s
+custo: 1.19 h ligada, ~R$ 2.02
+== 5m-backfill 2026-12-18T15:08:06Z
+2026-12-18 16:01:57,326 INFO indexador.backfill backfill --vetores: 5000000 lidos em 3230s (1548.0/s), ultimo_id=7fea4c57-88bf-50d3-ac6d-331055c40bcc
+backfill --vetores concluído: lidos=5000000 indexados=5000000 ignorados=0 falhas=0 fora_da_view=0 sem_vetor=0 tempo=3230.1s vazao=1547.9 candidatos/s ultimo_id=7fea4c57-88bf-50d3-ac6d-331055c40bcc
+rc=0 5m-backfill 3233s
+custo: 2.09 h ligada, ~R$ 3.55
+== 5m-vinculos 2026-12-18T16:02:00Z
+postgres 388274 candidatos; opensearch 388274 atualizados, 0 erros
+400 pares vaga×condição conferidos; divergências: 0
+400 pares vaga×condição conferidos; divergências: 0
+rc=0 5m-vinculos 1340s
+custo: 2.46 h ligada, ~R$ 4.18
+== 5m-habilidades 2026-12-18T16:24:20Z
+documentos com habilidades: 5000000
+rc=0 5m-habilidades 0s
+custo: 2.46 h ligada, ~R$ 4.18
+== 5m-indice 2026-12-18T16:24:20Z
+SET
+DROP INDEX
+SET
+SET
+Timing is on.
+NOTICE:  index "candidato_doc_embedding_512_hnsw" does not exist, skipping
+CREATE INDEX
+Time: 1587530.929 ms (26:27.531)
+Timing is off.
+  ?column?  | indisvalid 
+------------+------------
+ indisvalid | t
+(1 row)
+
+ ?column? | pg_relation_size | pg_size_pretty 
+----------+------------------+----------------
+ tamanho  |       7990525952 | 7620 MB
+(1 row)
+
+ANALYZE
+rc=0 5m-indice 1589s
+custo: 2.91 h ligada, ~R$ 4.95
+== 5m-sanidade-busca 2026-12-18T16:50:49Z
+itens_medios 50.0 erros {}
+rc=0 5m-sanidade-busca 8s
+custo: 2.91 h ligada, ~R$ 4.95
+== 5m-pydb 2026-12-18T16:50:58Z
+psycopg 3.3.9
+rc=0 5m-pydb 0s
+custo: 2.91 h ligada, ~R$ 4.95
+REPETICAO: sem a A1 e sem as células particionadas (valem as da primeira VM)
+== a7-base-unica 2026-12-18T16:50:58Z
+NOTICE:  schema "a1sql" does not exist, skipping
+rc=0 a7-base-unica 2s
+custo: 2.91 h ligada, ~R$ 4.95
+== a7-sondas 2026-12-18T16:51:00Z
+esquecidos 50000 sondas 20 controles 5
+hnsw 25
+texto 25
+chave 0
+rc=0 a7-sondas 13s
+custo: 2.91 h ligada, ~R$ 4.95
+== hidratacao-plana 2026-12-18T16:51:14Z
+{"modo": "plana", "p50_s": 0.0012, "p95_s": 0.002}
+rc=0 hidratacao-plana 2s
+custo: 2.91 h ligada, ~R$ 4.95
+== tamanhos-busca 2026-12-18T16:51:16Z
+rc=0 tamanhos-busca 0s
+custo: 2.91 h ligada, ~R$ 4.95
+== celula-r1-unico-1pct-repack 2026-12-18T16:51:16Z
+custo: 2.91 h ligada, ~R$ 4.95
+== célula r1-unico-1pct-repack (busca, repack, N=50000, cifra=0) 2026-12-18T16:51:16Z
+NOTICE:  database "c_r1_unico_1pct_repack" does not exist, skipping
+CREATE DATABASE
+{"rotulo": "r1-unico-1pct-repack-antes-heap+toast", "assinatura": "heap", "bytes_lidos": 11620884480, "sondas_com_resto": 20, "sondas_copias": 33, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r1-unico-1pct-repack-antes-heap+toast", "assinatura": "texto", "bytes_lidos": 11620884480, "sondas_com_resto": 20, "sondas_copias": 33, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r1-unico-1pct-repack-antes-hnsw", "assinatura": "hnsw", "bytes_lidos": 7990525952, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+lápides: 50000
+{"rotulo": "r1-unico-1pct-repack-antes-hnsw", "assinatura": "hnsw", "bytes_lidos": 7990525952, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r1-unico-1pct-repack-depois-lapide-heap+toast", "assinatura": "heap", "bytes_lidos": 11620884480, "sondas_com_resto": 20, "sondas_copias": 33, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r1-unico-1pct-repack-depois-lapide-heap+toast", "assinatura": "texto", "bytes_lidos": 11620884480, "sondas_com_resto": 20, "sondas_copias": 33, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r1-unico-1pct-repack-depois-lapide-hnsw", "assinatura": "hnsw", "bytes_lidos": 7990525952, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r1-unico-1pct-repack-depois-lapide-pg_wal-janela", "assinatura": "heap", "bytes_lidos": 429508576, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r1-unico-1pct-repack-depois-lapide-pg_wal-janela", "assinatura": "texto", "bytes_lidos": 429508576, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+INFO: repacking table "public.candidato_doc"
+sentinela: escritas 7211 max_s 6.529 erros 0
+{"rotulo": "r1-unico-1pct-repack-depois-lapide-pg_wal-janela", "assinatura": "texto", "bytes_lidos": 429508576, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r1-unico-1pct-repack-depois-acao-heap+toast", "assinatura": "heap", "bytes_lidos": 11199782912, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r1-unico-1pct-repack-depois-acao-heap+toast", "assinatura": "texto", "bytes_lidos": 11199782912, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r1-unico-1pct-repack-depois-acao-hnsw", "assinatura": "hnsw", "bytes_lidos": 7917346816, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r1-unico-1pct-repack-depois-acao-pg_wal-janela", "assinatura": "heap", "bytes_lidos": 543986208, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r1-unico-1pct-repack-depois-acao-pg_wal-janela", "assinatura": "texto", "bytes_lidos": 543986208, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r1-unico-1pct-repack", "base": "busca", "metodo": "repack", "n": 50000, "cifra": false, "lapide_s": 6.0, "acao_s": 2266.5, "pedido_ate_fim_s": 2272.5, "wal_lapide_bytes": 429507792, "wal_acao_bytes": 24256881488, "wal_por_pessoa_bytes": 493728, "wal_por_pessoa_lapide_bytes": 8590, "tamanho_mb_antes": "18927 11085 7620 0", "tamanho_mb_depois": "18384 10683 7550 0", "decifraveis_antes": "", "decifraveis_depois": "", "vacuum_full_chaves_s": null, "lapide_so_s": 5.8, "apagar_chaves_s": 0.2, "wal_lapide_so_bytes": 429507792, "wal_apagar_chaves_bytes": 0, "sondas_sem_linha_em_chaves": "", "disco_livre_min_gb": "98", "disco_livre_fim_gb": "118"}
+célula r1-unico-1pct-repack OK 2026-12-18T17:40:58Z
+rc=0 celula-r1-unico-1pct-repack 2982s
+custo: 3.74 h ligada, ~R$ 6.36
+== celula-v1-unico-1pct-vacuum 2026-12-18T17:40:58Z
+custo: 3.74 h ligada, ~R$ 6.36
+== célula v1-unico-1pct-vacuum (busca, vacuum, N=50000, cifra=0) 2026-12-18T17:40:58Z
+NOTICE:  database "c_v1_unico_1pct_vacuum" does not exist, skipping
+CREATE DATABASE
+{"rotulo": "r1-unico-1pct-repack-depois-acao-pg_wal-janela", "assinatura": "texto", "bytes_lidos": 543986208, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r1-unico-1pct-repack-pg_wal-tudo", "assinatura": "heap", "bytes_lidos": 4781506560, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r1-unico-1pct-repack-pg_wal-tudo", "assinatura": "texto", "bytes_lidos": 4781506560, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v1-unico-1pct-vacuum-antes-heap+toast", "assinatura": "heap", "bytes_lidos": 11620884480, "sondas_com_resto": 20, "sondas_copias": 33, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v1-unico-1pct-vacuum-antes-heap+toast", "assinatura": "texto", "bytes_lidos": 11620884480, "sondas_com_resto": 20, "sondas_copias": 33, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v1-unico-1pct-vacuum-antes-hnsw", "assinatura": "hnsw", "bytes_lidos": 7990525952, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+lápides: 50000
+{"rotulo": "v1-unico-1pct-vacuum-antes-hnsw", "assinatura": "hnsw", "bytes_lidos": 7990525952, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v1-unico-1pct-vacuum-depois-lapide-heap+toast", "assinatura": "heap", "bytes_lidos": 11620884480, "sondas_com_resto": 20, "sondas_copias": 33, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v1-unico-1pct-vacuum-depois-lapide-heap+toast", "assinatura": "texto", "bytes_lidos": 11620884480, "sondas_com_resto": 20, "sondas_copias": 33, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v1-unico-1pct-vacuum-depois-lapide-hnsw", "assinatura": "hnsw", "bytes_lidos": 7990525952, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v1-unico-1pct-vacuum-depois-lapide-pg_wal-janela", "assinatura": "heap", "bytes_lidos": 429508576, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v1-unico-1pct-vacuum-depois-lapide-pg_wal-janela", "assinatura": "texto", "bytes_lidos": 429508576, "sondas_com_resto": 19, "sondas_copias": 19, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+index "candidato_doc_pkey": pages: 28288 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+index "candidato_doc_embedding_hnsw": pages: 2 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+index "candidato_doc_embedding_512_hnsw": pages: 977339 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+tuples: 1 removed, 45 remain, 0 are dead but not yet removable
+index "pg_toast_24138_index": pages: 2 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+Time: 2760705.329 ms (46:00.705)
+heap: tuples: 49777 removed, 5001771 remain, 1 are dead but not yet removable
+sentinela: escritas 13371 max_s 0.402 erros 0
+{"rotulo": "v1-unico-1pct-vacuum-depois-lapide-pg_wal-janela", "assinatura": "texto", "bytes_lidos": 429508576, "sondas_com_resto": 19, "sondas_copias": 19, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v1-unico-1pct-vacuum-depois-acao-heap+toast", "assinatura": "heap", "bytes_lidos": 11620884480, "sondas_com_resto": 20, "sondas_copias": 33, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v1-unico-1pct-vacuum-depois-acao-heap+toast", "assinatura": "texto", "bytes_lidos": 11620884480, "sondas_com_resto": 20, "sondas_copias": 33, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v1-unico-1pct-vacuum-depois-acao-hnsw", "assinatura": "hnsw", "bytes_lidos": 8006361088, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v1-unico-1pct-vacuum-depois-acao-pg_wal-janela", "assinatura": "heap", "bytes_lidos": 626570568, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v1-unico-1pct-vacuum-depois-acao-pg_wal-janela", "assinatura": "texto", "bytes_lidos": 626570568, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v1-unico-1pct-vacuum", "base": "busca", "metodo": "vacuum", "n": 50000, "cifra": false, "lapide_s": 5.8, "acao_s": 2760.9, "pedido_ate_fim_s": 2766.7, "wal_lapide_bytes": 429507888, "wal_acao_bytes": 27789939136, "wal_por_pessoa_bytes": 564389, "wal_por_pessoa_lapide_bytes": 8590, "tamanho_mb_antes": "18927 11085 7620 0", "tamanho_mb_depois": "18942 11085 7635 0", "decifraveis_antes": "", "decifraveis_depois": "", "vacuum_full_chaves_s": null, "lapide_so_s": 5.6, "apagar_chaves_s": 0.2, "wal_lapide_so_bytes": 429507888, "wal_apagar_chaves_bytes": 0, "sondas_sem_linha_em_chaves": "", "disco_livre_min_gb": "118", "disco_livre_fim_gb": "118"}
+célula v1-unico-1pct-vacuum OK 2026-12-18T18:39:31Z
+rc=0 celula-v1-unico-1pct-vacuum 3513s
+custo: 4.72 h ligada, ~R$ 8.02
+== base-cifra 2026-12-18T18:39:31Z
+NOTICE:  database "a7_cifra" does not exist, skipping
+CREATE DATABASE
+rc=0 base-cifra 2586s
+custo: 5.44 h ligada, ~R$ 9.25
+== chaves-sondas 2026-12-18T19:22:37Z
+texto 0
+chave 25
+rc=0 chaves-sondas 1s
+custo: 5.44 h ligada, ~R$ 9.25
+== hidratacao-cifra 2026-12-18T19:22:38Z
+{"modo": "cifra", "p50_s": 0.0021, "p95_s": 0.0033}
+rc=0 hidratacao-cifra 5s
+custo: 5.44 h ligada, ~R$ 9.25
+== tamanhos-cifra 2026-12-18T19:22:43Z
+rc=0 tamanhos-cifra 0s
+custo: 5.44 h ligada, ~R$ 9.25
+== celula-r2-cifra-1pct-repack 2026-12-18T19:22:44Z
+custo: 5.44 h ligada, ~R$ 9.25
+== célula r2-cifra-1pct-repack (a7_cifra, repack, N=50000, cifra=1) 2026-12-18T19:22:44Z
+NOTICE:  database "c_r2_cifra_1pct_repack" does not exist, skipping
+CREATE DATABASE
+{"rotulo": "v1-unico-1pct-vacuum-pg_wal-tudo", "assinatura": "heap", "bytes_lidos": 4294967296, "sondas_com_resto": 9, "sondas_copias": 10, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v1-unico-1pct-vacuum-pg_wal-tudo", "assinatura": "texto", "bytes_lidos": 4294967296, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r2-cifra-1pct-repack-antes-heap+toast", "assinatura": "heap", "bytes_lidos": 11728920576, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r2-cifra-1pct-repack-antes-heap+toast", "assinatura": "texto", "bytes_lidos": 11728920576, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r2-cifra-1pct-repack-antes-hnsw", "assinatura": "hnsw", "bytes_lidos": 7991156736, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r2-cifra-1pct-repack-antes-chaves", "assinatura": "chave", "bytes_lidos": 422273024, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+lápides: 50000
+chaves apagadas: 50000
+{"rotulo": "r2-cifra-1pct-repack-depois-lapide-heap+toast", "assinatura": "texto", "bytes_lidos": 11728920576, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r2-cifra-1pct-repack-depois-lapide-hnsw", "assinatura": "hnsw", "bytes_lidos": 7991156736, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r2-cifra-1pct-repack-depois-lapide-chaves", "assinatura": "chave", "bytes_lidos": 422273024, "sondas_com_resto": 7, "sondas_copias": 7, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r2-cifra-1pct-repack-depois-lapide-pg_wal-janela", "assinatura": "heap", "bytes_lidos": 548276016, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r2-cifra-1pct-repack-depois-lapide-pg_wal-janela", "assinatura": "texto", "bytes_lidos": 548276016, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r2-cifra-1pct-repack-depois-lapide-pg_wal-janela", "assinatura": "chave", "bytes_lidos": 548276016, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 2, "de_sondas": 20, "de_controles": 5}
+INFO: repacking table "public.candidato_doc"
+Time: 15854.771 ms (00:15.855)
+sentinela: escritas 7090 max_s 4.283 erros 0
+sondas sem linha em chaves: 20 de 20
+{"rotulo": "r2-cifra-1pct-repack-depois-acao-heap+toast", "assinatura": "texto", "bytes_lidos": 11625316352, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r2-cifra-1pct-repack-depois-acao-hnsw", "assinatura": "hnsw", "bytes_lidos": 7918739456, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r2-cifra-1pct-repack-depois-acao-chaves", "assinatura": "chave", "bytes_lidos": 418045952, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r2-cifra-1pct-repack-depois-acao-pg_wal-janela", "assinatura": "heap", "bytes_lidos": 582371120, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r2-cifra-1pct-repack-depois-acao-pg_wal-janela", "assinatura": "texto", "bytes_lidos": 582371120, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r2-cifra-1pct-repack-depois-acao-pg_wal-janela", "assinatura": "chave", "bytes_lidos": 582371120, "sondas_com_resto": 2, "sondas_copias": 2, "controles_achados": 3, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r2-cifra-1pct-repack", "base": "a7_cifra", "metodo": "repack", "n": 50000, "cifra": true, "lapide_s": 17.2, "acao_s": 2174.0, "pedido_ate_fim_s": 2191.2, "wal_lapide_bytes": 766379136, "wal_acao_bytes": 23924842624, "wal_por_pessoa_bytes": 493824, "wal_por_pessoa_lapide_bytes": 15328, "tamanho_mb_antes": "18960 11189 7620 553", "tamanho_mb_depois": "18792 11090 7551 547", "decifraveis_antes": "20", "decifraveis_depois": "0", "vacuum_full_chaves_s": 16.0, "lapide_so_s": 8.9, "apagar_chaves_s": 8.4, "wal_lapide_so_bytes": 498536960, "wal_apagar_chaves_bytes": 267842176, "sondas_sem_linha_em_chaves": "20", "disco_livre_min_gb": "77", "disco_livre_fim_gb": "99"}
+célula r2-cifra-1pct-repack OK 2026-12-18T20:12:37Z
+rc=0 celula-r2-cifra-1pct-repack 2993s
+custo: 6.27 h ligada, ~R$ 10.66
+== celula-v2-cifra-1pct-vacuum 2026-12-18T20:12:37Z
+custo: 6.27 h ligada, ~R$ 10.66
+== célula v2-cifra-1pct-vacuum (a7_cifra, vacuum, N=50000, cifra=1) 2026-12-18T20:12:37Z
+NOTICE:  database "c_v2_cifra_1pct_vacuum" does not exist, skipping
+CREATE DATABASE
+{"rotulo": "r2-cifra-1pct-repack-pg_wal-tudo", "assinatura": "texto", "bytes_lidos": 4294967296, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r2-cifra-1pct-repack-pg_wal-tudo", "assinatura": "chave", "bytes_lidos": 4294967296, "sondas_com_resto": 7, "sondas_copias": 7, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v2-cifra-1pct-vacuum-antes-heap+toast", "assinatura": "heap", "bytes_lidos": 11728920576, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v2-cifra-1pct-vacuum-antes-heap+toast", "assinatura": "texto", "bytes_lidos": 11728920576, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v2-cifra-1pct-vacuum-antes-hnsw", "assinatura": "hnsw", "bytes_lidos": 7991156736, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v2-cifra-1pct-vacuum-antes-chaves", "assinatura": "chave", "bytes_lidos": 422273024, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+lápides: 50000
+chaves apagadas: 50000
+{"rotulo": "v2-cifra-1pct-vacuum-depois-lapide-heap+toast", "assinatura": "texto", "bytes_lidos": 11728920576, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v2-cifra-1pct-vacuum-depois-lapide-hnsw", "assinatura": "hnsw", "bytes_lidos": 7991156736, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v2-cifra-1pct-vacuum-depois-lapide-chaves", "assinatura": "chave", "bytes_lidos": 422273024, "sondas_com_resto": 7, "sondas_copias": 7, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v2-cifra-1pct-vacuum-depois-lapide-pg_wal-janela", "assinatura": "heap", "bytes_lidos": 598607664, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v2-cifra-1pct-vacuum-depois-lapide-pg_wal-janela", "assinatura": "texto", "bytes_lidos": 598607664, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v2-cifra-1pct-vacuum-depois-lapide-pg_wal-janela", "assinatura": "chave", "bytes_lidos": 598607664, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 2, "de_sondas": 20, "de_controles": 5}
+index "candidato_doc_pkey": pages: 19255 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+index "candidato_doc_embedding_hnsw": pages: 2 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+index "candidato_doc_embedding_512_hnsw": pages: 977268 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+tuples: 427 removed, 43501 remain, 0 are dead but not yet removable
+index "pg_toast_24346_index": pages: 122 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+Time: 2985172.838 ms (49:45.173)
+heap: tuples: 49606 removed, 4999999 remain, 0 are dead but not yet removable
+Time: 15263.562 ms (00:15.264)
+sentinela: escritas 14055 max_s 1.801 erros 0
+sondas sem linha em chaves: 20 de 20
+{"rotulo": "v2-cifra-1pct-vacuum-depois-acao-heap+toast", "assinatura": "texto", "bytes_lidos": 11729707008, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v2-cifra-1pct-vacuum-depois-acao-hnsw", "assinatura": "hnsw", "bytes_lidos": 8005779456, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v2-cifra-1pct-vacuum-depois-acao-chaves", "assinatura": "chave", "bytes_lidos": 418045952, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v2-cifra-1pct-vacuum-depois-acao-pg_wal-janela", "assinatura": "heap", "bytes_lidos": 537220104, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v2-cifra-1pct-vacuum-depois-acao-pg_wal-janela", "assinatura": "texto", "bytes_lidos": 537220104, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v2-cifra-1pct-vacuum-depois-acao-pg_wal-janela", "assinatura": "chave", "bytes_lidos": 537220104, "sondas_com_resto": 2, "sondas_copias": 2, "controles_achados": 3, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v2-cifra-1pct-vacuum", "base": "a7_cifra", "metodo": "vacuum", "n": 50000, "cifra": true, "lapide_s": 16.7, "acao_s": 3000.8, "pedido_ate_fim_s": 3017.5, "wal_lapide_bytes": 766379136, "wal_acao_bytes": 36949150616, "wal_por_pessoa_bytes": 754311, "wal_por_pessoa_lapide_bytes": 15328, "tamanho_mb_antes": "18960 11189 7620 553", "tamanho_mb_depois": "18975 11190 7634 547", "decifraveis_antes": "20", "decifraveis_depois": "0", "vacuum_full_chaves_s": 15.4, "lapide_so_s": 8.6, "apagar_chaves_s": 8.1, "wal_lapide_so_bytes": 498536960, "wal_apagar_chaves_bytes": 267842176, "sondas_sem_linha_em_chaves": "20", "disco_livre_min_gb": "98", "disco_livre_fim_gb": "99"}
+célula v2-cifra-1pct-vacuum OK 2026-12-18T21:16:58Z
+rc=0 celula-v2-cifra-1pct-vacuum 3861s
+custo: 7.34 h ligada, ~R$ 12.48
+== celula-v3-unico-001pct-vacuum 2026-12-18T21:16:59Z
+custo: 7.34 h ligada, ~R$ 12.48
+== célula v3-unico-001pct-vacuum (busca, vacuum, N=500, cifra=0) 2026-12-18T21:16:59Z
+NOTICE:  database "c_v3_unico_001pct_vacuum" does not exist, skipping
+CREATE DATABASE
+{"rotulo": "v2-cifra-1pct-vacuum-pg_wal-tudo", "assinatura": "heap", "bytes_lidos": 4294967296, "sondas_com_resto": 4, "sondas_copias": 4, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v2-cifra-1pct-vacuum-pg_wal-tudo", "assinatura": "texto", "bytes_lidos": 4294967296, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v2-cifra-1pct-vacuum-pg_wal-tudo", "assinatura": "chave", "bytes_lidos": 4294967296, "sondas_com_resto": 7, "sondas_copias": 7, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v3-unico-001pct-vacuum-antes-heap+toast", "assinatura": "heap", "bytes_lidos": 11620884480, "sondas_com_resto": 20, "sondas_copias": 33, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v3-unico-001pct-vacuum-antes-heap+toast", "assinatura": "texto", "bytes_lidos": 11620884480, "sondas_com_resto": 20, "sondas_copias": 33, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v3-unico-001pct-vacuum-antes-hnsw", "assinatura": "hnsw", "bytes_lidos": 7990525952, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+lápides: 500
+{"rotulo": "v3-unico-001pct-vacuum-antes-hnsw", "assinatura": "hnsw", "bytes_lidos": 7990525952, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v3-unico-001pct-vacuum-depois-lapide-heap+toast", "assinatura": "heap", "bytes_lidos": 11620884480, "sondas_com_resto": 20, "sondas_copias": 33, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v3-unico-001pct-vacuum-depois-lapide-heap+toast", "assinatura": "texto", "bytes_lidos": 11620884480, "sondas_com_resto": 20, "sondas_copias": 33, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v3-unico-001pct-vacuum-depois-lapide-hnsw", "assinatura": "hnsw", "bytes_lidos": 7990525952, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v3-unico-001pct-vacuum-depois-lapide-pg_wal-janela", "assinatura": "heap", "bytes_lidos": 5898944, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v3-unico-001pct-vacuum-depois-lapide-pg_wal-janela", "assinatura": "texto", "bytes_lidos": 5898944, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+tuples: 501 removed, 4997203 remain, 1 are dead but not yet removable
+index "candidato_doc_pkey": pages: 28285 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+index "candidato_doc_embedding_hnsw": pages: 2 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+index "candidato_doc_embedding_512_hnsw": pages: 975444 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+tuples: 0 removed, 46 remain, 0 are dead but not yet removable
+Time: 70545.585 ms (01:10.546)
+heap: tuples: 501 removed, 4997203 remain, 1 are dead but not yet removable
+sentinela: escritas 349 max_s 0.009 erros 0
+{"rotulo": "v3-unico-001pct-vacuum-depois-lapide-pg_wal-janela", "assinatura": "texto", "bytes_lidos": 5898944, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v3-unico-001pct-vacuum-depois-acao-heap+toast", "assinatura": "heap", "bytes_lidos": 11620884480, "sondas_com_resto": 20, "sondas_copias": 33, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v3-unico-001pct-vacuum-depois-acao-heap+toast", "assinatura": "texto", "bytes_lidos": 11620884480, "sondas_com_resto": 20, "sondas_copias": 33, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v3-unico-001pct-vacuum-depois-acao-hnsw", "assinatura": "hnsw", "bytes_lidos": 7990837248, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v3-unico-001pct-vacuum-depois-acao-pg_wal-janela", "assinatura": "heap", "bytes_lidos": 307177104, "sondas_com_resto": 20, "sondas_copias": 60, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v3-unico-001pct-vacuum-depois-acao-pg_wal-janela", "assinatura": "texto", "bytes_lidos": 307177104, "sondas_com_resto": 20, "sondas_copias": 40, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v3-unico-001pct-vacuum", "base": "busca", "metodo": "vacuum", "n": 500, "cifra": false, "lapide_s": 0.5, "acao_s": 70.7, "pedido_ate_fim_s": 71.2, "wal_lapide_bytes": 5898232, "wal_acao_bytes": 301278184, "wal_por_pessoa_bytes": 614353, "wal_por_pessoa_lapide_bytes": 11796, "tamanho_mb_antes": "18927 11085 7620 0", "tamanho_mb_depois": "18927 11085 7620 0", "decifraveis_antes": "", "decifraveis_depois": "", "vacuum_full_chaves_s": null, "lapide_so_s": 0.3, "apagar_chaves_s": 0.2, "wal_lapide_so_bytes": 5898232, "wal_apagar_chaves_bytes": 0, "sondas_sem_linha_em_chaves": "", "disco_livre_min_gb": "118", "disco_livre_fim_gb": "119"}
+célula v3-unico-001pct-vacuum OK 2026-12-18T21:30:16Z
+rc=0 celula-v3-unico-001pct-vacuum 797s
+custo: 7.56 h ligada, ~R$ 12.85
+== celula-v4-unico-01pct-vacuum 2026-12-18T21:30:17Z
+custo: 7.56 h ligada, ~R$ 12.85
+== célula v4-unico-01pct-vacuum (busca, vacuum, N=5000, cifra=0) 2026-12-18T21:30:17Z
+NOTICE:  database "c_v4_unico_01pct_vacuum" does not exist, skipping
+CREATE DATABASE
+{"rotulo": "v3-unico-001pct-vacuum-depois-acao-pg_wal-janela", "assinatura": "texto", "bytes_lidos": 307177104, "sondas_com_resto": 20, "sondas_copias": 40, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v3-unico-001pct-vacuum-pg_wal-tudo", "assinatura": "heap", "bytes_lidos": 3959422976, "sondas_com_resto": 20, "sondas_copias": 63, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v3-unico-001pct-vacuum-pg_wal-tudo", "assinatura": "texto", "bytes_lidos": 3959422976, "sondas_com_resto": 20, "sondas_copias": 40, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v4-unico-01pct-vacuum-antes-heap+toast", "assinatura": "heap", "bytes_lidos": 11620884480, "sondas_com_resto": 20, "sondas_copias": 33, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v4-unico-01pct-vacuum-antes-heap+toast", "assinatura": "texto", "bytes_lidos": 11620884480, "sondas_com_resto": 20, "sondas_copias": 33, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v4-unico-01pct-vacuum-antes-hnsw", "assinatura": "hnsw", "bytes_lidos": 7990525952, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+lápides: 5000
+{"rotulo": "v4-unico-01pct-vacuum-antes-hnsw", "assinatura": "hnsw", "bytes_lidos": 7990525952, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v4-unico-01pct-vacuum-depois-lapide-heap+toast", "assinatura": "heap", "bytes_lidos": 11620884480, "sondas_com_resto": 20, "sondas_copias": 33, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v4-unico-01pct-vacuum-depois-lapide-heap+toast", "assinatura": "texto", "bytes_lidos": 11620884480, "sondas_com_resto": 20, "sondas_copias": 33, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v4-unico-01pct-vacuum-depois-lapide-hnsw", "assinatura": "hnsw", "bytes_lidos": 7990525952, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v4-unico-01pct-vacuum-depois-lapide-pg_wal-janela", "assinatura": "heap", "bytes_lidos": 55855040, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v4-unico-01pct-vacuum-depois-lapide-pg_wal-janela", "assinatura": "texto", "bytes_lidos": 55855040, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+tuples: 5001 removed, 4997202 remain, 0 are dead but not yet removable
+index "candidato_doc_pkey": pages: 28285 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+index "candidato_doc_embedding_hnsw": pages: 2 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+index "candidato_doc_embedding_512_hnsw": pages: 975654 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+tuples: 0 removed, 46 remain, 0 are dead but not yet removable
+Time: 456034.571 ms (07:36.035)
+heap: tuples: 5001 removed, 4997202 remain, 0 are dead but not yet removable
+sentinela: escritas 2233 max_s 0.041 erros 0
+{"rotulo": "v4-unico-01pct-vacuum-depois-lapide-pg_wal-janela", "assinatura": "texto", "bytes_lidos": 55855040, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v4-unico-01pct-vacuum-depois-acao-heap+toast", "assinatura": "heap", "bytes_lidos": 11620884480, "sondas_com_resto": 20, "sondas_copias": 33, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v4-unico-01pct-vacuum-depois-acao-heap+toast", "assinatura": "texto", "bytes_lidos": 11620884480, "sondas_com_resto": 20, "sondas_copias": 33, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v4-unico-01pct-vacuum-depois-acao-hnsw", "assinatura": "hnsw", "bytes_lidos": 7992557568, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v4-unico-01pct-vacuum-depois-acao-pg_wal-janela", "assinatura": "heap", "bytes_lidos": 549459576, "sondas_com_resto": 1, "sondas_copias": 1, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v4-unico-01pct-vacuum-depois-acao-pg_wal-janela", "assinatura": "texto", "bytes_lidos": 549459576, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v4-unico-01pct-vacuum", "base": "busca", "metodo": "vacuum", "n": 5000, "cifra": false, "lapide_s": 1.0, "acao_s": 456.2, "pedido_ate_fim_s": 457.3, "wal_lapide_bytes": 55854352, "wal_acao_bytes": 2792082896, "wal_por_pessoa_bytes": 569587, "wal_por_pessoa_lapide_bytes": 11171, "tamanho_mb_antes": "18927 11085 7620 0", "tamanho_mb_depois": "18928 11085 7622 0", "decifraveis_antes": "", "decifraveis_depois": "", "vacuum_full_chaves_s": null, "lapide_so_s": 0.9, "apagar_chaves_s": 0.2, "wal_lapide_so_bytes": 55854352, "wal_apagar_chaves_bytes": 0, "sondas_sem_linha_em_chaves": "", "disco_livre_min_gb": "119", "disco_livre_fim_gb": "119"}
+célula v4-unico-01pct-vacuum OK 2026-12-18T21:47:53Z
+rc=0 celula-v4-unico-01pct-vacuum 1056s
+custo: 7.86 h ligada, ~R$ 13.36
+== celula-r3-unico-001pct-repack 2026-12-18T21:47:53Z
+custo: 7.86 h ligada, ~R$ 13.36
+== célula r3-unico-001pct-repack (busca, repack, N=500, cifra=0) 2026-12-18T21:47:53Z
+NOTICE:  database "c_r3_unico_001pct_repack" does not exist, skipping
+CREATE DATABASE
+{"rotulo": "v4-unico-01pct-vacuum-depois-acao-pg_wal-janela", "assinatura": "texto", "bytes_lidos": 549459576, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v4-unico-01pct-vacuum-pg_wal-tudo", "assinatura": "heap", "bytes_lidos": 3875536896, "sondas_com_resto": 20, "sondas_copias": 121, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "v4-unico-01pct-vacuum-pg_wal-tudo", "assinatura": "texto", "bytes_lidos": 3875536896, "sondas_com_resto": 20, "sondas_copias": 80, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r3-unico-001pct-repack-antes-heap+toast", "assinatura": "heap", "bytes_lidos": 11620884480, "sondas_com_resto": 20, "sondas_copias": 33, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r3-unico-001pct-repack-antes-heap+toast", "assinatura": "texto", "bytes_lidos": 11620884480, "sondas_com_resto": 20, "sondas_copias": 33, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r3-unico-001pct-repack-antes-hnsw", "assinatura": "hnsw", "bytes_lidos": 7990525952, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+lápides: 500
+{"rotulo": "r3-unico-001pct-repack-antes-hnsw", "assinatura": "hnsw", "bytes_lidos": 7990525952, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r3-unico-001pct-repack-depois-lapide-heap+toast", "assinatura": "heap", "bytes_lidos": 11620884480, "sondas_com_resto": 20, "sondas_copias": 33, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r3-unico-001pct-repack-depois-lapide-heap+toast", "assinatura": "texto", "bytes_lidos": 11620884480, "sondas_com_resto": 20, "sondas_copias": 33, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r3-unico-001pct-repack-depois-lapide-hnsw", "assinatura": "hnsw", "bytes_lidos": 7990525952, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r3-unico-001pct-repack-depois-lapide-pg_wal-janela", "assinatura": "heap", "bytes_lidos": 5898944, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r3-unico-001pct-repack-depois-lapide-pg_wal-janela", "assinatura": "texto", "bytes_lidos": 5898944, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+INFO: repacking table "public.candidato_doc"
+sentinela: escritas 6643 max_s 7.02 erros 0
+{"rotulo": "r3-unico-001pct-repack-depois-lapide-pg_wal-janela", "assinatura": "texto", "bytes_lidos": 5898944, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r3-unico-001pct-repack-depois-acao-heap+toast", "assinatura": "heap", "bytes_lidos": 11297177600, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r3-unico-001pct-repack-depois-acao-heap+toast", "assinatura": "texto", "bytes_lidos": 11297177600, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r3-unico-001pct-repack-depois-acao-hnsw", "assinatura": "hnsw", "bytes_lidos": 7995187200, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r3-unico-001pct-repack-depois-acao-pg_wal-janela", "assinatura": "heap", "bytes_lidos": 548123968, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r3-unico-001pct-repack-depois-acao-pg_wal-janela", "assinatura": "texto", "bytes_lidos": 548123968, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r3-unico-001pct-repack", "base": "busca", "metodo": "repack", "n": 500, "cifra": false, "lapide_s": 0.5, "acao_s": 2049.8, "pedido_ate_fim_s": 2050.3, "wal_lapide_bytes": 5898232, "wal_acao_bytes": 22587459808, "wal_por_pessoa_bytes": 45186716, "wal_por_pessoa_lapide_bytes": 11796, "tamanho_mb_antes": "18927 11085 7620 0", "tamanho_mb_depois": "18551 10776 7624 0", "decifraveis_antes": "", "decifraveis_depois": "", "vacuum_full_chaves_s": null, "lapide_so_s": 0.3, "apagar_chaves_s": 0.2, "wal_lapide_so_bytes": 5898232, "wal_apagar_chaves_bytes": 0, "sondas_sem_linha_em_chaves": "", "disco_livre_min_gb": "97", "disco_livre_fim_gb": "118"}
+célula r3-unico-001pct-repack OK 2026-12-18T22:34:08Z
+rc=0 celula-r3-unico-001pct-repack 2775s
+custo: 8.63 h ligada, ~R$ 14.67
+custo: 8.63 h ligada, ~R$ 14.67
+FIM OK 2026-12-18T22:34:09Z

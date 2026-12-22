@@ -1,0 +1,36 @@
+SET
+SET
+SET
+Timing is on.
+INFO:  vacuuming "busca.public.candidato_doc"
+INFO:  launched 1 parallel vacuum worker for index vacuuming (planned: 1)
+INFO:  finished vacuuming "busca.public.candidato_doc": index scans: 1
+pages: 0 removed, 1418539 remain, 469739 scanned (33.11% of total), 0 eagerly scanned
+tuples: 49783 removed, 5003994 remain, 0 are dead but not yet removable
+removable cutoff: 13290, which was 0 XIDs old when operation ended
+frozen: 49389 pages from table (3.48% of total) had 176687 tuples frozen
+visibility map: 49545 pages set all-visible, 49389 pages set all-frozen (0 were all-visible)
+index scan needed: 49391 pages from table (3.48% of total) had 50002 dead item identifiers removed
+index "candidato_doc_pkey": pages: 28287 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+index "candidato_doc_embedding_hnsw": pages: 2 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+index "candidato_doc_embedding_512_hnsw": pages: 975464 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+avg read rate: 3.169 MB/s, avg write rate: 9.548 MB/s
+buffer usage: 2935206710 hits, 1142895 reads, 3443158 dirtied
+WAL usage: 5573680 records, 3851185 full page images, 27476604467 bytes, 38057 buffers full
+system usage: CPU: user: 6.52 s, system: 0.93 s, elapsed: 2817.29 s
+INFO:  vacuuming "busca.pg_toast.pg_toast_24040"
+INFO:  finished vacuuming "busca.pg_toast.pg_toast_24040": index scans: 1
+pages: 0 removed, 7 remain, 7 scanned (100.00% of total), 0 eagerly scanned
+tuples: 1 removed, 45 remain, 0 are dead but not yet removable
+removable cutoff: 13290, which was 0 XIDs old when operation ended
+new relfrozenxid: 13290, which is 10087 XIDs ahead of previous value
+frozen: 7 pages from table (100.00% of total) had 45 tuples frozen
+visibility map: 7 pages set all-visible, 7 pages set all-frozen (0 were all-visible)
+index scan needed: 1 pages from table (14.29% of total) had 1 dead item identifiers removed
+index "pg_toast_24040_index": pages: 2 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+avg read rate: 26.763 MB/s, avg write rate: 29.197 MB/s
+buffer usage: 50 hits, 11 reads, 12 dirtied
+WAL usage: 28 records, 12 full page images, 52457 bytes, 0 buffers full
+system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+VACUUM
+Time: 2817298.770 ms (46:57.299)

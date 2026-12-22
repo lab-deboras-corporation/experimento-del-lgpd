@@ -1,0 +1,11 @@
+SET
+SET
+SET
+SET
+Timing is on.
+INFO:  vacuuming "public.candidato_doc"
+INFO:  "public.candidato_doc": found 0 removable, 5000000 nonremovable row versions in 1418539 pages
+DETAIL:  0 dead row versions cannot be removed yet.
+CPU: user: 77.54 s, system: 13.70 s, elapsed: 218.60 s.
+VACUUM
+Time: 1945858.115 ms (32:25.858)

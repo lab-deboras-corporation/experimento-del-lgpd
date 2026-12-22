@@ -1,0 +1,20 @@
+server_version|18.7 (Debian 18.7-1.pgdg13+2)
+extensao plpgsql|1.0
+extensao vector|0.8.7
+extensao pg_repack|1.5.3
+extensao pgcrypto|1.4
+extensao pg_buffercache|1.6
+checkpoint_timeout|1800
+full_page_writes|on
+maintenance_work_mem|16777216
+max_parallel_maintenance_workers|8
+max_wal_size|4096
+min_wal_size|2048
+shared_buffers|1572864
+wal_compression|pglz
+wal_level|logical
+wal_recycle|on
+wal_segment_size|16777216
+pg_repack 1.5.3
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1       193G   21G  173G  11% /

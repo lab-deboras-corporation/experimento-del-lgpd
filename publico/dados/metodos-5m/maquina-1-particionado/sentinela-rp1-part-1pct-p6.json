@@ -1,0 +1,1 @@
+{"escritas": 240, "max_s": 0.662, "p99_s": 0.319, "vetor_escritas": 240, "vetor_max_s": 3.631, "vetor_p99_s": 0.188, "acima_de_1s": [{"em_s": 9.0, "tipo": "vetor", "latencia_s": 3.63}], "erros": [], "duracao_s": 59.6}

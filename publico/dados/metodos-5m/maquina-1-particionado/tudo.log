@@ -1,0 +1,444 @@
+== 5m-extensoes 2026-12-18T06:47:25Z
+NOTICE:  extension "vector" already exists, skipping
+server_version|18.7 (Debian 18.7-1.pgdg13+2)
+extensao plpgsql|1.0
+extensao vector|0.8.7
+extensao pg_repack|1.5.3
+extensao pgcrypto|1.4
+extensao pg_buffercache|1.6
+checkpoint_timeout|1800
+full_page_writes|on
+maintenance_work_mem|16777216
+max_parallel_maintenance_workers|8
+max_wal_size|4096
+min_wal_size|2048
+shared_buffers|1572864
+wal_compression|pglz
+wal_level|logical
+wal_recycle|on
+wal_segment_size|16777216
+pg_repack 1.5.3
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1       193G   21G  173G  11% /
+rc=0 5m-extensoes 0s
+custo: 0.60 h ligada, ~R$ 1.02
+== 5m-esquema 2026-12-18T06:47:25Z
+NOTICE:  extension "vector" already exists, skipping
+CREATE EXTENSION
+pg_restore: error: could not execute query: ERROR:  must be owner of extension vector
+Command was: COMMENT ON EXTENSION vector IS 'vector data type and ivfflat and hnsw access methods';
+
+
+pg_restore: warning: errors ignored on restore: 1
+rc=0 5m-esquema 1s
+custo: 0.60 h ligada, ~R$ 1.02
+== 5m-derivar 2026-12-18T06:47:26Z
+candidato 5000000
+experiencia 12207070
+habilidade_candidato 29960946
+ids 5000000 total 5000000
+{
+ "vagas": 200,
+ "candidatos_com_vinculo": 388274,
+ "itens": 404000,
+ "por_condicao": {
+  "grande": 400000,
+  "pequeno": 4000
+ }
+}
+rc=0 5m-derivar 329s
+custo: 0.69 h ligada, ~R$ 1.17
+== 5m-carga 2026-12-18T06:52:56Z
+  habilidade_candidato: 29960946 linhas lidas, 29960946 inseridas
+candidato {'lidas': 5000000, 'inseridas': 5000000, 'segundos': 131.1}
+experiencia {'lidas': 12207070, 'inseridas': 12207070, 'segundos': 235.6}
+habilidade_candidato {'lidas': 29960946, 'inseridas': 29960946, 'segundos': 395.7}
+analyze {'segundos': 3.1}
+carga total: 765.5 s
+view=5000000 experiencia=12207070 habilidade=29960946 esperado=5000000 12207070 29960946
+rc=0 5m-carga 770s
+custo: 0.91 h ligada, ~R$ 1.55
+== 5m-migrar 2026-12-18T07:05:46Z
+Using CPython 3.13.9
+Creating virtual environment at: .venv
+   Building indexador @ file:///var/lib/escala/src/indexador-73c514a9f24f
+Downloading fastavro (3.4MiB)
+Downloading confluent-kafka (4.7MiB)
+Downloading grpcio (7.0MiB)
+ Downloading confluent-kafka
+ Downloading fastavro
+      Built indexador @ file:///var/lib/escala/src/indexador-73c514a9f24f
+ Downloading grpcio
+Installed 46 packages in 17ms
+2026-12-18 07:05:48,324 INFO indexador.migracoes migração V001__candidato_doc.sql aplicada
+2026-12-18 07:05:48,326 INFO indexador.migracoes migração V002__indice_hnsw.sql aplicada
+2026-12-18 07:05:48,327 INFO indexador.migracoes migração V003__candidato_doc_reloptions.sql aplicada
+2026-12-18 07:05:48,329 INFO indexador.migracoes migração V004__candidato_doc_vinculos.sql aplicada
+2026-12-18 07:05:48,330 INFO indexador.migracoes migração V005__candidato_doc_embedding_512.sql aplicada
+2026-12-18 07:05:48,331 INFO indexador.migracoes migração V006__candidato_doc_validar_check.sql aplicada
+migrações aplicadas: V001__candidato_doc.sql, V002__indice_hnsw.sql, V003__candidato_doc_reloptions.sql, V004__candidato_doc_vinculos.sql, V005__candidato_doc_embedding_512.sql, V006__candidato_doc_validar_check.sql
+rc=0 5m-migrar 2s
+custo: 0.91 h ligada, ~R$ 1.55
+== 5m-backfill 2026-12-18T07:05:48Z
+2026-12-18 07:59:10,635 INFO indexador.backfill backfill --vetores: 5000000 lidos em 3202s (1561.7/s), ultimo_id=7fea4c57-88bf-50d3-ac6d-331055c40bcc
+backfill --vetores concluído: lidos=5000000 indexados=5000000 ignorados=0 falhas=0 fora_da_view=0 sem_vetor=0 tempo=3201.6s vazao=1561.7 candidatos/s ultimo_id=7fea4c57-88bf-50d3-ac6d-331055c40bcc
+rc=0 5m-backfill 3205s
+custo: 1.80 h ligada, ~R$ 3.06
+== 5m-vinculos 2026-12-18T07:59:13Z
+postgres 388274 candidatos; opensearch 388274 atualizados, 0 erros
+400 pares vaga×condição conferidos; divergências: 0
+400 pares vaga×condição conferidos; divergências: 0
+rc=0 5m-vinculos 1320s
+custo: 2.17 h ligada, ~R$ 3.69
+== 5m-habilidades 2026-12-18T08:21:13Z
+documentos com habilidades: 5000000
+rc=0 5m-habilidades 0s
+custo: 2.17 h ligada, ~R$ 3.69
+== 5m-indice 2026-12-18T08:21:13Z
+SET
+DROP INDEX
+SET
+SET
+Timing is on.
+NOTICE:  index "candidato_doc_embedding_512_hnsw" does not exist, skipping
+CREATE INDEX
+Time: 1555805.501 ms (25:55.806)
+Timing is off.
+  ?column?  | indisvalid 
+------------+------------
+ indisvalid | t
+(1 row)
+
+ ?column? | pg_relation_size | pg_size_pretty 
+----------+------------------+----------------
+ tamanho  |       7992377344 | 7622 MB
+(1 row)
+
+ANALYZE
+rc=0 5m-indice 1558s
+custo: 2.60 h ligada, ~R$ 4.42
+== 5m-sanidade-busca 2026-12-18T08:47:11Z
+itens_medios 50.0 erros {}
+rc=0 5m-sanidade-busca 8s
+custo: 2.60 h ligada, ~R$ 4.42
+== 5m-pydb 2026-12-18T08:47:19Z
+psycopg 3.3.9
+rc=0 5m-pydb 0s
+custo: 2.60 h ligada, ~R$ 4.42
+== a1-matriz-5m 2026-12-18T08:47:19Z
+células: grande/muito grande/pouco pequeno/muito pequeno/pouco
+custo: 2.60 h ligada, ~R$ 4.42
+{"modo": "palavra_chave", "celula": "grande/muito", "p95_mediana_s": 0.1526, "p95_min_s": 0.1476, "p95_max_s": 0.1569}
+custo: 2.62 h ligada, ~R$ 4.45
+{"modo": "palavra_chave", "celula": "grande/pouco", "p95_mediana_s": 0.5305, "p95_min_s": 0.5219, "p95_max_s": 0.5415}
+custo: 2.63 h ligada, ~R$ 4.47
+{"modo": "palavra_chave", "celula": "pequeno/muito", "p95_mediana_s": 0.1645, "p95_min_s": 0.1475, "p95_max_s": 0.1716}
+custo: 2.65 h ligada, ~R$ 4.50
+{"modo": "palavra_chave", "celula": "pequeno/pouco", "p95_mediana_s": 0.5278, "p95_min_s": 0.5122, "p95_max_s": 0.5341}
+custo: 2.67 h ligada, ~R$ 4.54
+{"modo": "semantica", "celula": "grande/muito", "p95_mediana_s": 0.0807, "p95_min_s": 0.0723, "p95_max_s": 1.7675}
+custo: 2.69 h ligada, ~R$ 4.57
+{"modo": "semantica", "celula": "grande/pouco", "p95_mediana_s": 0.0998, "p95_min_s": 0.0848, "p95_max_s": 1.1281}
+custo: 2.71 h ligada, ~R$ 4.61
+{"modo": "semantica", "celula": "pequeno/muito", "p95_mediana_s": 0.0636, "p95_min_s": 0.0633, "p95_max_s": 1.7402}
+custo: 2.74 h ligada, ~R$ 4.66
+{"modo": "semantica", "celula": "pequeno/pouco", "p95_mediana_s": 0.0882, "p95_min_s": 0.0845, "p95_max_s": 1.0508}
+custo: 2.76 h ligada, ~R$ 4.69
+{"modo": "hibrida", "celula": "grande/muito", "p95_mediana_s": 0.2093, "p95_min_s": 0.2003, "p95_max_s": 1.825}
+custo: 2.79 h ligada, ~R$ 4.74
+{"modo": "hibrida", "celula": "grande/pouco", "p95_mediana_s": 0.5971, "p95_min_s": 0.5654, "p95_max_s": 1.2338}
+custo: 2.83 h ligada, ~R$ 4.81
+{"modo": "hibrida", "celula": "pequeno/muito", "p95_mediana_s": 0.2108, "p95_min_s": 0.205, "p95_max_s": 1.9345}
+custo: 2.87 h ligada, ~R$ 4.88
+{"modo": "hibrida", "celula": "pequeno/pouco", "p95_mediana_s": 0.6216, "p95_min_s": 0.5802, "p95_max_s": 1.2642}
+rc=0 a1-matriz-5m 1104s
+custo: 2.91 h ligada, ~R$ 4.95
+== a1-sql-5m 2026-12-18T09:05:43Z
+FIM 5m 3738.2
+NOTICE:  schema "a1sql" does not exist, skipping
+rc=0 a1-sql-5m 3739s
+custo: 3.95 h ligada, ~R$ 6.71
+== a7-base-unica 2026-12-18T10:08:02Z
+NOTICE:  schema "a1sql" does not exist, skipping
+rc=0 a7-base-unica 5s
+custo: 3.95 h ligada, ~R$ 6.71
+== a7-sondas 2026-12-18T10:08:07Z
+esquecidos 50000 sondas 20 controles 5
+hnsw 25
+texto 25
+chave 0
+rc=0 a7-sondas 18s
+custo: 3.95 h ligada, ~R$ 6.71
+== hidratacao-plana 2026-12-18T10:08:25Z
+{"modo": "plana", "p50_s": 0.0012, "p95_s": 0.0026}
+rc=0 hidratacao-plana 3s
+custo: 3.95 h ligada, ~R$ 6.71
+== tamanhos-busca 2026-12-18T10:08:29Z
+rc=0 tamanhos-busca 0s
+custo: 3.95 h ligada, ~R$ 6.71
+== celula-r1-unico-1pct-repack 2026-12-18T10:08:29Z
+custo: 3.95 h ligada, ~R$ 6.71
+== célula r1-unico-1pct-repack (busca, repack, N=50000, cifra=0) 2026-12-18T10:08:29Z
+NOTICE:  database "c_r1_unico_1pct_repack" does not exist, skipping
+CREATE DATABASE
+sh: 2: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/24279/24240.1: Permission denied
+sh: 3: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/24279/24240.2: Permission denied
+sh: 4: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/24279/24240.3: Permission denied
+sh: 5: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/24279/24240.4: Permission denied
+sh: 6: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/24279/24240.5: Permission denied
+sh: 7: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/24279/24240.6: Permission denied
+sh: 8: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/24279/24240.7: Permission denied
+CONTROLES FALHARAM em r1-unico-1pct-repack-antes-hnsw (hnsw)
+sonda-antes falhou: as sondas não valem nesta célula
+rc=1 celula-r1-unico-1pct-repack 480s
+FALHA REGISTRADA celula-r1-unico-1pct-repack: o bloco segue
+custo: 4.09 h ligada, ~R$ 6.95
+== celula-v1-unico-1pct-vacuum 2026-12-18T10:16:29Z
+custo: 4.09 h ligada, ~R$ 6.95
+== célula v1-unico-1pct-vacuum (busca, vacuum, N=50000, cifra=0) 2026-12-18T10:16:29Z
+NOTICE:  database "c_v1_unico_1pct_vacuum" does not exist, skipping
+CREATE DATABASE
+sh: 2: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/24280/24240.1: Permission denied
+sh: 3: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/24280/24240.2: Permission denied
+sh: 4: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/24280/24240.3: Permission denied
+sh: 5: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/24280/24240.4: Permission denied
+sh: 6: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/24280/24240.5: Permission denied
+sh: 7: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/24280/24240.6: Permission denied
+sh: 8: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/24280/24240.7: Permission denied
+CONTROLES FALHARAM em v1-unico-1pct-vacuum-antes-hnsw (hnsw)
+sonda-antes falhou: as sondas não valem nesta célula
+rc=1 celula-v1-unico-1pct-vacuum 282s
+FALHA REGISTRADA celula-v1-unico-1pct-vacuum: o bloco segue
+custo: 4.17 h ligada, ~R$ 7.09
+== base-cifra 2026-12-18T10:21:11Z
+NOTICE:  database "a7_cifra" does not exist, skipping
+CREATE DATABASE
+rc=0 base-cifra 2306s
+custo: 4.81 h ligada, ~R$ 8.18
+== chaves-sondas 2026-12-18T10:59:38Z
+texto 0
+chave 25
+rc=0 chaves-sondas 0s
+custo: 4.81 h ligada, ~R$ 8.18
+== hidratacao-cifra 2026-12-18T10:59:38Z
+{"modo": "cifra", "p50_s": 0.0022, "p95_s": 0.0037}
+rc=0 hidratacao-cifra 5s
+custo: 4.81 h ligada, ~R$ 8.18
+== tamanhos-cifra 2026-12-18T10:59:43Z
+rc=0 tamanhos-cifra 0s
+custo: 4.81 h ligada, ~R$ 8.18
+== celula-r2-cifra-1pct-repack 2026-12-18T10:59:44Z
+custo: 4.81 h ligada, ~R$ 8.18
+== célula r2-cifra-1pct-repack (a7_cifra, repack, N=50000, cifra=1) 2026-12-18T10:59:44Z
+NOTICE:  database "c_r2_cifra_1pct_repack" does not exist, skipping
+CREATE DATABASE
+sh: 2: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68283/68277.1: Permission denied
+sh: 3: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68283/68277.2: Permission denied
+sh: 4: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68283/68277.3: Permission denied
+sh: 5: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68283/68277.4: Permission denied
+sh: 6: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68283/68277.5: Permission denied
+sh: 7: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68283/68277.6: Permission denied
+sh: 8: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68283/68277.7: Permission denied
+CONTROLES FALHARAM em r2-cifra-1pct-repack-antes-hnsw (hnsw)
+sonda-antes falhou: as sondas não valem nesta célula
+rc=1 celula-r2-cifra-1pct-repack 374s
+FALHA REGISTRADA celula-r2-cifra-1pct-repack: o bloco segue
+custo: 4.91 h ligada, ~R$ 8.35
+== celula-v2-cifra-1pct-vacuum 2026-12-18T11:05:59Z
+custo: 4.91 h ligada, ~R$ 8.35
+== célula v2-cifra-1pct-vacuum (a7_cifra, vacuum, N=50000, cifra=1) 2026-12-18T11:05:59Z
+NOTICE:  database "c_v2_cifra_1pct_vacuum" does not exist, skipping
+CREATE DATABASE
+sh: 2: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68284/68277.1: Permission denied
+sh: 3: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68284/68277.2: Permission denied
+sh: 4: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68284/68277.3: Permission denied
+sh: 5: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68284/68277.4: Permission denied
+sh: 6: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68284/68277.5: Permission denied
+sh: 7: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68284/68277.6: Permission denied
+sh: 8: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68284/68277.7: Permission denied
+CONTROLES FALHARAM em v2-cifra-1pct-vacuum-antes-hnsw (hnsw)
+sonda-antes falhou: as sondas não valem nesta célula
+rc=1 celula-v2-cifra-1pct-vacuum 394s
+FALHA REGISTRADA celula-v2-cifra-1pct-vacuum: o bloco segue
+custo: 5.02 h ligada, ~R$ 8.53
+== celula-v3-unico-001pct-vacuum 2026-12-18T11:12:34Z
+custo: 5.02 h ligada, ~R$ 8.53
+== célula v3-unico-001pct-vacuum (busca, vacuum, N=500, cifra=0) 2026-12-18T11:12:34Z
+NOTICE:  database "c_v3_unico_001pct_vacuum" does not exist, skipping
+CREATE DATABASE
+sh: 2: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68285/24240.1: Permission denied
+sh: 3: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68285/24240.2: Permission denied
+sh: 4: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68285/24240.3: Permission denied
+sh: 5: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68285/24240.4: Permission denied
+sh: 6: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68285/24240.5: Permission denied
+sh: 7: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68285/24240.6: Permission denied
+sh: 8: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68285/24240.7: Permission denied
+CONTROLES FALHARAM em v3-unico-001pct-vacuum-antes-hnsw (hnsw)
+sonda-antes falhou: as sondas não valem nesta célula
+rc=1 celula-v3-unico-001pct-vacuum 493s
+FALHA REGISTRADA celula-v3-unico-001pct-vacuum: o bloco segue
+custo: 5.16 h ligada, ~R$ 8.77
+== celula-v4-unico-01pct-vacuum 2026-12-18T11:20:47Z
+custo: 5.16 h ligada, ~R$ 8.77
+== célula v4-unico-01pct-vacuum (busca, vacuum, N=5000, cifra=0) 2026-12-18T11:20:47Z
+NOTICE:  database "c_v4_unico_01pct_vacuum" does not exist, skipping
+CREATE DATABASE
+sh: 2: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68286/24240.1: Permission denied
+sh: 3: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68286/24240.2: Permission denied
+sh: 4: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68286/24240.3: Permission denied
+sh: 5: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68286/24240.4: Permission denied
+sh: 6: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68286/24240.5: Permission denied
+sh: 7: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68286/24240.6: Permission denied
+sh: 8: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68286/24240.7: Permission denied
+CONTROLES FALHARAM em v4-unico-01pct-vacuum-antes-hnsw (hnsw)
+sonda-antes falhou: as sondas não valem nesta célula
+rc=1 celula-v4-unico-01pct-vacuum 317s
+FALHA REGISTRADA celula-v4-unico-01pct-vacuum: o bloco segue
+custo: 5.25 h ligada, ~R$ 8.92
+== celula-r3-unico-001pct-repack 2026-12-18T11:26:04Z
+custo: 5.25 h ligada, ~R$ 8.92
+== célula r3-unico-001pct-repack (busca, repack, N=500, cifra=0) 2026-12-18T11:26:04Z
+NOTICE:  database "c_r3_unico_001pct_repack" does not exist, skipping
+CREATE DATABASE
+sh: 2: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68287/24240.1: Permission denied
+sh: 3: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68287/24240.2: Permission denied
+sh: 4: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68287/24240.3: Permission denied
+sh: 5: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68287/24240.4: Permission denied
+sh: 6: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68287/24240.5: Permission denied
+sh: 7: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68287/24240.6: Permission denied
+sh: 8: /var/lib/rancher/k3s/storage/pvc-9c5e398f-5056-4d67-b83b-a5698a2a20cf_orbit-experimento_pg-exp-1/pgdata/base/68287/24240.7: Permission denied
+CONTROLES FALHARAM em r3-unico-001pct-repack-antes-hnsw (hnsw)
+sonda-antes falhou: as sondas não valem nesta célula
+rc=1 celula-r3-unico-001pct-repack 425s
+FALHA REGISTRADA celula-r3-unico-001pct-repack: o bloco segue
+custo: 5.36 h ligada, ~R$ 9.11
+== base-part 2026-12-18T11:33:09Z
+NOTICE:  database "a7_part" does not exist, skipping
+CREATE DATABASE
+rc=0 base-part 2395s
+custo: 6.03 h ligada, ~R$ 10.25
+== tamanhos-part 2026-12-18T12:13:04Z
+rc=0 tamanhos-part 0s
+custo: 6.03 h ligada, ~R$ 10.25
+== celula-rp1-part-1pct 2026-12-18T12:13:04Z
+custo: 6.03 h ligada, ~R$ 10.25
+== célula rp1-part-1pct (a7_part, repack-part, N=50000, cifra=0) 2026-12-18T12:13:04Z
+NOTICE:  database "c_rp1_part_1pct" does not exist, skipping
+CREATE DATABASE
+{"rotulo": "r3-unico-001pct-repack-antes-heap+toast", "assinatura": "heap", "bytes_lidos": 11621089280, "sondas_com_resto": 20, "sondas_copias": 33, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r3-unico-001pct-repack-antes-heap+toast", "assinatura": "texto", "bytes_lidos": 11621089280, "sondas_com_resto": 20, "sondas_copias": 33, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "r3-unico-001pct-repack-antes-hnsw", "assinatura": "hnsw", "bytes_lidos": 1073741824, "sondas_com_resto": 3, "sondas_copias": 3, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "rp1-part-1pct-antes-heap+toast", "assinatura": "heap", "bytes_lidos": 11373068288, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "rp1-part-1pct-antes-heap+toast", "assinatura": "texto", "bytes_lidos": 11373068288, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "rp1-part-1pct-antes-hnsw", "assinatura": "hnsw", "bytes_lidos": 8081645568, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+lápides: 50000
+{"rotulo": "rp1-part-1pct-antes-hnsw", "assinatura": "hnsw", "bytes_lidos": 8081645568, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "rp1-part-1pct-depois-lapide-heap+toast", "assinatura": "heap", "bytes_lidos": 11373068288, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "rp1-part-1pct-depois-lapide-heap+toast", "assinatura": "texto", "bytes_lidos": 11373068288, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "rp1-part-1pct-depois-lapide-hnsw", "assinatura": "hnsw", "bytes_lidos": 8081645568, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "rp1-part-1pct-depois-lapide-pg_wal-janela", "assinatura": "heap", "bytes_lidos": 463715152, "sondas_com_resto": 19, "sondas_copias": 19, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "rp1-part-1pct-depois-lapide-pg_wal-janela", "assinatura": "texto", "bytes_lidos": 463715152, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+sentinela: escritas 246 max_s 0.258 erros 0
+sentinela: escritas 238 max_s 0.146 erros 0
+sentinela: escritas 239 max_s 0.262 erros 0
+sentinela: escritas 245 max_s 0.802 erros 0
+sentinela: escritas 238 max_s 0.494 erros 0
+sentinela: escritas 240 max_s 0.662 erros 0
+sentinela: escritas 232 max_s 1.225 erros 0
+sentinela: escritas 240 max_s 0.971 erros 0
+sentinela: escritas 249 max_s 1.309 erros 0
+sentinela: escritas 248 max_s 0.448 erros 0
+sentinela: escritas 248 max_s 0.574 erros 0
+sentinela: escritas 241 max_s 2.996 erros 0
+sentinela: escritas 239 max_s 0.746 erros 0
+sentinela: escritas 245 max_s 3.621 erros 0
+sentinela: escritas 237 max_s 0.85 erros 0
+sentinela: escritas 242 max_s 0.521 erros 0
+sentinela: escritas 242 max_s 0.621 erros 0
+sentinela: escritas 245 max_s 1.219 erros 0
+sentinela: escritas 244 max_s 0.935 erros 0
+sentinela: escritas 238 max_s 0.533 erros 0
+sentinela: escritas 250 max_s 0.629 erros 0
+sentinela: escritas 237 max_s 1.306 erros 0
+sentinela: escritas 242 max_s 3.935 erros 0
+sentinela: escritas 242 max_s 0.913 erros 0
+sentinela: escritas 236 max_s 0.999 erros 0
+sentinela: escritas 243 max_s 0.361 erros 0
+sentinela: escritas 240 max_s 1.093 erros 0
+sentinela: escritas 237 max_s 0.601 erros 0
+sentinela: escritas 245 max_s 1.179 erros 0
+sentinela: escritas 230 max_s 0.811 erros 0
+sentinela: escritas 248 max_s 0.712 erros 0
+sentinela: escritas 247 max_s 1.75 erros 0
+{"rotulo": "rp1-part-1pct-depois-lapide-pg_wal-janela", "assinatura": "texto", "bytes_lidos": 463715152, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "rp1-part-1pct-depois-acao-heap+toast", "assinatura": "heap", "bytes_lidos": 11223654400, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "rp1-part-1pct-depois-acao-heap+toast", "assinatura": "texto", "bytes_lidos": 11223654400, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "rp1-part-1pct-depois-acao-hnsw", "assinatura": "hnsw", "bytes_lidos": 8009973760, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "rp1-part-1pct-depois-acao-pg_wal-janela", "assinatura": "heap", "bytes_lidos": 537782024, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "rp1-part-1pct-depois-acao-pg_wal-janela", "assinatura": "texto", "bytes_lidos": 537782024, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "rp1-part-1pct", "base": "a7_part", "metodo": "repack-part", "n": 50000, "cifra": false, "lapide_s": 9.4, "acao_s": 1876.3, "pedido_ate_fim_s": 1885.6, "wal_lapide_bytes": 446937152, "wal_acao_bytes": 15945281728, "wal_por_pessoa_bytes": 327844, "wal_por_pessoa_lapide_bytes": 8939, "tamanho_mb_antes": "18708 10849 7707 0", "tamanho_mb_depois": "18497 10707 7638 0", "decifraveis_antes": "", "decifraveis_depois": "", "vacuum_full_chaves_s": null, "lapide_so_s": 9.2, "apagar_chaves_s": 0.2, "wal_lapide_so_bytes": 446937152, "wal_apagar_chaves_bytes": 0, "sondas_sem_linha_em_chaves": "", "disco_livre_min_gb": "99", "disco_livre_fim_gb": "100"}
+célula rp1-part-1pct OK 2026-12-18T12:59:01Z
+rc=0 celula-rp1-part-1pct 2757s
+custo: 6.80 h ligada, ~R$ 11.56
+== celula-rp2-part-01pct 2026-12-18T12:59:01Z
+custo: 6.80 h ligada, ~R$ 11.56
+== célula rp2-part-01pct (a7_part, repack-part, N=5000, cifra=0) 2026-12-18T12:59:01Z
+NOTICE:  database "c_rp2_part_01pct" does not exist, skipping
+CREATE DATABASE
+{"rotulo": "rp1-part-1pct-depois-acao-pg_wal-janela", "assinatura": "texto", "bytes_lidos": 537782024, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "rp1-part-1pct-pg_wal-tudo", "assinatura": "heap", "bytes_lidos": 4294967296, "sondas_com_resto": 3, "sondas_copias": 3, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "rp1-part-1pct-pg_wal-tudo", "assinatura": "texto", "bytes_lidos": 4294967296, "sondas_com_resto": 3, "sondas_copias": 3, "controles_achados": 1, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "rp2-part-01pct-antes-heap+toast", "assinatura": "heap", "bytes_lidos": 11373068288, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "rp2-part-01pct-antes-heap+toast", "assinatura": "texto", "bytes_lidos": 11373068288, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "rp2-part-01pct-antes-hnsw", "assinatura": "hnsw", "bytes_lidos": 8081645568, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+lápides: 5000
+{"rotulo": "rp2-part-01pct-antes-hnsw", "assinatura": "hnsw", "bytes_lidos": 8081645568, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "rp2-part-01pct-depois-lapide-heap+toast", "assinatura": "heap", "bytes_lidos": 11373068288, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "rp2-part-01pct-depois-lapide-heap+toast", "assinatura": "texto", "bytes_lidos": 11373068288, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "rp2-part-01pct-depois-lapide-hnsw", "assinatura": "hnsw", "bytes_lidos": 8081645568, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "rp2-part-01pct-depois-lapide-pg_wal-janela", "assinatura": "heap", "bytes_lidos": 64572408, "sondas_com_resto": 19, "sondas_copias": 19, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "rp2-part-01pct-depois-lapide-pg_wal-janela", "assinatura": "texto", "bytes_lidos": 64572408, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+sentinela: escritas 246 max_s 1.076 erros 0
+sentinela: escritas 252 max_s 0.097 erros 0
+sentinela: escritas 239 max_s 0.463 erros 0
+sentinela: escritas 244 max_s 0.774 erros 0
+sentinela: escritas 245 max_s 0.285 erros 0
+sentinela: escritas 242 max_s 1.062 erros 0
+sentinela: escritas 240 max_s 1.461 erros 0
+sentinela: escritas 244 max_s 0.918 erros 0
+sentinela: escritas 250 max_s 2.155 erros 0
+sentinela: escritas 255 max_s 0.451 erros 0
+sentinela: escritas 248 max_s 0.759 erros 0
+sentinela: escritas 234 max_s 0.881 erros 0
+sentinela: escritas 242 max_s 1.165 erros 0
+sentinela: escritas 245 max_s 3.213 erros 0
+sentinela: escritas 254 max_s 1.777 erros 0
+sentinela: escritas 243 max_s 0.396 erros 0
+sentinela: escritas 242 max_s 1.195 erros 0
+sentinela: escritas 251 max_s 2.679 erros 0
+sentinela: escritas 246 max_s 0.394 erros 0
+sentinela: escritas 246 max_s 0.496 erros 0
+sentinela: escritas 246 max_s 0.641 erros 0
+sentinela: escritas 254 max_s 0.755 erros 0
+sentinela: escritas 253 max_s 5.632 erros 0
+sentinela: escritas 251 max_s 0.431 erros 0
+sentinela: escritas 240 max_s 0.563 erros 0
+sentinela: escritas 241 max_s 0.886 erros 0
+sentinela: escritas 240 max_s 2.781 erros 0
+sentinela: escritas 240 max_s 0.54 erros 0
+sentinela: escritas 249 max_s 2.696 erros 0
+sentinela: escritas 232 max_s 0.974 erros 0
+sentinela: escritas 246 max_s 0.577 erros 0
+sentinela: escritas 252 max_s 4.438 erros 0
+{"rotulo": "rp2-part-01pct-depois-lapide-pg_wal-janela", "assinatura": "texto", "bytes_lidos": 64572408, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "rp2-part-01pct-depois-acao-heap+toast", "assinatura": "heap", "bytes_lidos": 11360780288, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "rp2-part-01pct-depois-acao-heap+toast", "assinatura": "texto", "bytes_lidos": 11360780288, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "rp2-part-01pct-depois-acao-hnsw", "assinatura": "hnsw", "bytes_lidos": 8082366464, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "rp2-part-01pct-depois-acao-pg_wal-janela", "assinatura": "heap", "bytes_lidos": 550576392, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "rp2-part-01pct-depois-acao-pg_wal-janela", "assinatura": "texto", "bytes_lidos": 550576392, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 0, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "rp2-part-01pct", "base": "a7_part", "metodo": "repack-part", "n": 5000, "cifra": false, "lapide_s": 1.5, "acao_s": 1896.4, "pedido_ate_fim_s": 1897.8, "wal_lapide_bytes": 64571720, "wal_acao_bytes": 15802863552, "wal_por_pessoa_bytes": 3173487, "wal_por_pessoa_lapide_bytes": 12914, "tamanho_mb_antes": "18708 10849 7707 0", "tamanho_mb_depois": "18697 10838 7707 0", "decifraveis_antes": "", "decifraveis_depois": "", "vacuum_full_chaves_s": null, "lapide_so_s": 1.3, "apagar_chaves_s": 0.2, "wal_lapide_so_bytes": 64571720, "wal_apagar_chaves_bytes": 0, "sondas_sem_linha_em_chaves": "", "disco_livre_min_gb": "99", "disco_livre_fim_gb": "100"}
+célula rp2-part-01pct OK 2026-12-18T13:45:42Z
+rc=0 celula-rp2-part-01pct 2801s
+custo: 7.57 h ligada, ~R$ 12.87
+custo: 7.57 h ligada, ~R$ 12.87
+FIM COM FALHA parcial: 7 peça(s) em falhas.tsv 2026-12-18T13:45:42Z

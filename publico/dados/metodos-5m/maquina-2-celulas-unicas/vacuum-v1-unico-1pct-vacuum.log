@@ -1,0 +1,36 @@
+SET
+SET
+SET
+Timing is on.
+INFO:  vacuuming "c_v1_unico_1pct_vacuum.public.candidato_doc"
+INFO:  launched 1 parallel vacuum worker for index vacuuming (planned: 1)
+INFO:  finished vacuuming "c_v1_unico_1pct_vacuum.public.candidato_doc": index scans: 1
+pages: 0 removed, 1418558 remain, 469315 scanned (33.08% of total), 0 eagerly scanned
+tuples: 49777 removed, 5001771 remain, 1 are dead but not yet removable
+removable cutoff: 27817, which was 26730 XIDs old when operation ended
+frozen: 49374 pages from table (3.48% of total) had 166377 tuples frozen
+visibility map: 49383 pages set all-visible, 49371 pages set all-frozen (0 were all-visible)
+index scan needed: 49382 pages from table (3.48% of total) had 50022 dead item identifiers removed
+index "candidato_doc_pkey": pages: 28288 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+index "candidato_doc_embedding_hnsw": pages: 2 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+index "candidato_doc_embedding_512_hnsw": pages: 977339 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+avg read rate: 6.563 MB/s, avg write rate: 9.739 MB/s
+buffer usage: 2938814923 hits, 2319217 reads, 3441507 dirtied
+WAL usage: 5573493 records, 3867549 full page images, 27595394067 bytes, 11939 buffers full
+system usage: CPU: user: 6.24 s, system: 0.26 s, elapsed: 2760.70 s
+INFO:  vacuuming "c_v1_unico_1pct_vacuum.pg_toast.pg_toast_24138"
+INFO:  finished vacuuming "c_v1_unico_1pct_vacuum.pg_toast.pg_toast_24138": index scans: 1
+pages: 0 removed, 7 remain, 7 scanned (100.00% of total), 0 eagerly scanned
+tuples: 1 removed, 45 remain, 0 are dead but not yet removable
+removable cutoff: 54546, which was 1 XIDs old when operation ended
+new relfrozenxid: 54546, which is 41301 XIDs ahead of previous value
+frozen: 0 pages from table (0.00% of total) had 0 tuples frozen
+visibility map: 1 pages set all-visible, 1 pages set all-frozen (0 were all-visible)
+index scan needed: 1 pages from table (14.29% of total) had 1 dead item identifiers removed
+index "pg_toast_24138_index": pages: 2 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+avg read rate: 39.635 MB/s, avg write rate: 17.616 MB/s
+buffer usage: 53 hits, 9 reads, 4 dirtied
+WAL usage: 8 records, 4 full page images, 9136 bytes, 0 buffers full
+system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+VACUUM
+Time: 2760705.329 ms (46:00.705)

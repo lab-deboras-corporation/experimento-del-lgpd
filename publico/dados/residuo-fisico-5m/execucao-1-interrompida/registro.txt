@@ -1,0 +1,17 @@
+server_version|18.7 (Debian 18.7-1.pgdg13+2)
+pgvector|0.8.7
+autovacuum_vacuum_scale_factor|0.2
+autovacuum_vacuum_threshold|50
+checkpoint_timeout|1800
+full_page_writes|on
+max_wal_size|4096
+min_wal_size|2048
+wal_compression|pglz
+wal_level|logical
+wal_recycle|on
+reloptions|fillfactor=80,autovacuum_vacuum_scale_factor=0.02
+migracao_indexador|V006__candidato_doc_validar_check.sql
+candidatura_vinculo|ausente
+toast|pg_toast.pg_toast_24045
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1       193G   57G  137G  30% /

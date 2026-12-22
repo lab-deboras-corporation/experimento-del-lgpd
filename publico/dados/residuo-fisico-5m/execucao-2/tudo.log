@@ -1,0 +1,80 @@
+custo: 3.14 h ligada, ~R$ 5.34
+== registro 2026-12-11T14:22:23Z
+server_version|18.7 (Debian 18.7-1.pgdg13+2)
+pgvector|0.8.7
+autovacuum_vacuum_scale_factor|0.2
+autovacuum_vacuum_threshold|50
+checkpoint_timeout|1800
+full_page_writes|on
+max_wal_size|4096
+min_wal_size|2048
+wal_compression|pglz
+wal_level|logical
+wal_recycle|on
+reloptions|fillfactor=80,autovacuum_vacuum_scale_factor=0.02
+migracao_indexador|V006__candidato_doc_validar_check.sql
+candidatura_vinculo|ausente
+toast|pg_toast.pg_toast_24040
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1       193G   57G  137G  30% /
+rc=0 registro 0s
+custo: 3.14 h ligada, ~R$ 5.34
+== escolher 2026-12-11T14:22:24Z
+esquecidos 50000 sondas 20 controles 5
+normalizadas 25
+rc=0 escolher 12s
+custo: 3.14 h ligada, ~R$ 5.34
+== sonda-antes 2026-12-11T14:22:36Z
+{"rotulo": "antes-heap+toast", "assinatura": "heap", "bytes_lidos": 11620728832, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "antes-hnsw", "assinatura": "hnsw", "bytes_lidos": 7991001088, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "antes-pg_wal", "assinatura": "heap", "bytes_lidos": 4815060992, "sondas_com_resto": 15, "sondas_copias": 15, "controles_achados": 4, "de_sondas": 20, "de_controles": 5}
+rc=0 sonda-antes 90s
+custo: 3.17 h ligada, ~R$ 5.39
+== lapide 2026-12-11T14:24:06Z
+lápides: 50000
+rc=0 lapide 6s
+== sonda-0 2026-12-11T14:24:12Z
+{"rotulo": "depois-lapide-heap+toast", "assinatura": "heap", "bytes_lidos": 11620728832, "sondas_com_resto": 19, "sondas_copias": 19, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "depois-lapide-hnsw", "assinatura": "hnsw", "bytes_lidos": 7991001088, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "depois-lapide-pg_wal", "assinatura": "heap", "bytes_lidos": 4815060992, "sondas_com_resto": 20, "sondas_copias": 35, "controles_achados": 4, "de_sondas": 20, "de_controles": 5}
+rc=0 sonda-0 94s
+custo: 3.20 h ligada, ~R$ 5.44
+== vacuum 2026-12-11T14:25:47Z
+teto do VACUUM: 60808 s
+tuples: 49783 removed, 5003994 remain, 0 are dead but not yet removable
+index "candidato_doc_pkey": pages: 28287 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+index "candidato_doc_embedding_hnsw": pages: 2 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+index "candidato_doc_embedding_512_hnsw": pages: 975464 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+pages: 0 removed, 7 remain, 7 scanned (100.00% of total), 0 eagerly scanned
+tuples: 1 removed, 45 remain, 0 are dead but not yet removable
+index "pg_toast_24040_index": pages: 2 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+Time: 2817298.770 ms (46:57.299)
+rc=0 vacuum 2817s
+== sonda-1 2026-12-11T15:12:44Z
+{"rotulo": "depois-vacuum-heap+toast", "assinatura": "heap", "bytes_lidos": 11620728832, "sondas_com_resto": 1, "sondas_copias": 1, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "depois-vacuum-hnsw", "assinatura": "hnsw", "bytes_lidos": 7991001088, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "depois-vacuum-pg_wal", "assinatura": "heap", "bytes_lidos": 4294967296, "sondas_com_resto": 7, "sondas_copias": 7, "controles_achados": 1, "de_sondas": 20, "de_controles": 5}
+rc=0 sonda-1 111s
+custo: 4.01 h ligada, ~R$ 6.82
+== e4-depois 2026-12-11T15:14:35Z
+total: 2310.6 s
+| condição | obrigatório | vagas | recall@50 | IC95 | referência | p50 (s) | p95 (s) | listas curtas | veredito |
+|---|---|---|---|---|---|---|---|---|---|
+| grande | muito | 100 | 0.9976 | [0.9946, 0.9996] | 0.9976 | 0.053173 | 0.082625 | 0 | passa |
+| grande | pouco | 100 | 0.9654 | [0.944, 0.9834] | 0.9654 | 0.066821 | 0.10408 | 0 | passa |
+| pequeno | muito | 100 | 0.9976 | [0.9946, 0.9996] | 0.9976 | 0.047242 | 0.059523 | 0 | passa |
+| pequeno | pouco | 100 | 0.9654 | [0.944, 0.9834] | 0.9654 | 0.064437 | 0.09062 | 0 | passa |
+rc=0 e4-depois 2311s
+custo: 4.65 h ligada, ~R$ 7.91
+== vacuum-full 2026-12-11T15:53:07Z
+disco: livre 140289 MB, precisa ~28391 MB
+teto do VACUUM FULL: 55568 s
+Time: 1945858.115 ms (32:25.858)
+rc=0 vacuum-full 1946s
+== sonda-2 2026-12-11T16:25:33Z
+{"rotulo": "depois-vacuum-full-heap+toast", "assinatura": "heap", "bytes_lidos": 11653595136, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "depois-vacuum-full-hnsw", "assinatura": "hnsw", "bytes_lidos": 7908999168, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "depois-vacuum-full-pg_wal", "assinatura": "heap", "bytes_lidos": 4831838208, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 4, "de_sondas": 20, "de_controles": 5}
+rc=0 sonda-2 126s
+custo: 5.23 h ligada, ~R$ 8.89
+FIM OK 2026-12-11T16:27:39Z

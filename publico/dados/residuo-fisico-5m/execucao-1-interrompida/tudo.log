@@ -1,0 +1,29 @@
+custo: 8.49 h ligada, ~R$ 14.43
+== registro 2026-12-11T11:08:47Z
+server_version|18.7 (Debian 18.7-1.pgdg13+2)
+pgvector|0.8.7
+autovacuum_vacuum_scale_factor|0.2
+autovacuum_vacuum_threshold|50
+checkpoint_timeout|1800
+full_page_writes|on
+max_wal_size|4096
+min_wal_size|2048
+wal_compression|pglz
+wal_level|logical
+wal_recycle|on
+reloptions|fillfactor=80,autovacuum_vacuum_scale_factor=0.02
+migracao_indexador|V006__candidato_doc_validar_check.sql
+candidatura_vinculo|ausente
+toast|pg_toast.pg_toast_24045
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1       193G   57G  137G  30% /
+rc=0 registro 0s
+custo: 8.49 h ligada, ~R$ 14.43
+== escolher 2026-12-11T11:08:48Z
+esquecidos 50000 sondas 20 controles 5
+normalizadas 25
+rc=0 escolher 12s
+custo: 8.50 h ligada, ~R$ 14.45
+== sonda-antes 2026-12-11T11:09:00Z
+rc=1 sonda-antes 1s
+FIM COM FALHA sonda-antes 2026-12-11T11:09:01Z

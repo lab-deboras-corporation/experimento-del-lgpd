@@ -1,0 +1,48 @@
+  grande/muito recall: 10/100
+  grande/muito recall: 20/100
+  grande/muito recall: 30/100
+  grande/muito recall: 40/100
+  grande/muito recall: 50/100
+  grande/muito recall: 60/100
+  grande/muito recall: 70/100
+  grande/muito recall: 80/100
+  grande/muito recall: 90/100
+  grande/muito recall: 100/100
+  grande/pouco recall: 10/100
+  grande/pouco recall: 20/100
+  grande/pouco recall: 30/100
+  grande/pouco recall: 40/100
+  grande/pouco recall: 50/100
+  grande/pouco recall: 60/100
+  grande/pouco recall: 70/100
+  grande/pouco recall: 80/100
+  grande/pouco recall: 90/100
+  grande/pouco recall: 100/100
+  pequeno/muito recall: 10/100
+  pequeno/muito recall: 20/100
+  pequeno/muito recall: 30/100
+  pequeno/muito recall: 40/100
+  pequeno/muito recall: 50/100
+  pequeno/muito recall: 60/100
+  pequeno/muito recall: 70/100
+  pequeno/muito recall: 80/100
+  pequeno/muito recall: 90/100
+  pequeno/muito recall: 100/100
+  pequeno/pouco recall: 10/100
+  pequeno/pouco recall: 20/100
+  pequeno/pouco recall: 30/100
+  pequeno/pouco recall: 40/100
+  pequeno/pouco recall: 50/100
+  pequeno/pouco recall: 60/100
+  pequeno/pouco recall: 70/100
+  pequeno/pouco recall: 80/100
+  pequeno/pouco recall: 90/100
+  pequeno/pouco recall: 100/100
+json: /home/ubuntu/e4-construcao/e4-5m-m24-efc200-b1-ef100.json sha256 e825ade6cecb3e84eb77a277362da54e46cd827d4b86f15bc7c4fbedcf25c869
+total: 2432.4 s
+| condição | obrigatório | vagas | recall@50 | IC95 | referência | p50 (s) | p95 (s) | listas curtas | veredito |
+|---|---|---|---|---|---|---|---|---|---|
+| grande | muito | 100 | 0.978 | [0.9478, 0.9988] | 0.978 | 0.055006 | 0.141659 | sem_candidatos: 2 | passa |
+| grande | pouco | 100 | 0.9478 | [0.9172, 0.9736] | 0.9478 | 0.065761 | 0.106473 | 0 | passa |
+| pequeno | muito | 100 | 0.978 | [0.9478, 0.9988] | 0.978 | 0.04534 | 0.135246 | sem_candidatos: 2 | passa |
+| pequeno | pouco | 100 | 0.9478 | [0.9172, 0.9736] | 0.9478 | 0.067051 | 0.100288 | 0 | passa |

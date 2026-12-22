@@ -1,0 +1,8 @@
+c_r1_unico_1pct_repack	busca	307.9
+c_v1_unico_1pct_vacuum	busca	350.6
+a7_cifra	busca	349.9
+c_r2_cifra_1pct_repack	a7_cifra	354.0
+c_v2_cifra_1pct_vacuum	a7_cifra	415.6
+c_v3_unico_001pct_vacuum	busca	350.3
+c_v4_unico_01pct_vacuum	busca	228.2
+c_r3_unico_001pct_repack	busca	323.1

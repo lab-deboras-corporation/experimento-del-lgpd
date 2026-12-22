@@ -1,0 +1,38 @@
+Timing is on.
+SET
+Time: 0.123 ms
+CREATE TABLE
+Time: 7.927 ms
+DO
+Time: 39.278 ms
+INSERT 0 5000000
+Time: 304197.272 ms (05:04.197)
+DROP TABLE
+Time: 1112.628 ms (00:01.113)
+ALTER TABLE
+Time: 173.887 ms
+ALTER TABLE
+Time: 211304.643 ms (03:31.305)
+INDICES
+SET
+Time: 0.287 ms
+SET
+Time: 0.039 ms
+CREATE INDEX
+Time: 217669.101 ms (03:37.669)
+CREATE INDEX
+Time: 1369219.917 ms (22:49.220)
+ANALYZE
+Time: 55478.050 ms (00:55.478)
+ ?column?  | count 
+-----------+-------
+ particoes |    32
+(1 row)
+
+Time: 8.996 ms
+     ?column?      | count 
+-------------------+-------
+ hnsw_por_particao |    64
+(1 row)
+
+Time: 6.556 ms

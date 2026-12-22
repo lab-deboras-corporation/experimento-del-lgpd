@@ -1,0 +1,48 @@
+  grande/muito recall: 10/100
+  grande/muito recall: 20/100
+  grande/muito recall: 30/100
+  grande/muito recall: 40/100
+  grande/muito recall: 50/100
+  grande/muito recall: 60/100
+  grande/muito recall: 70/100
+  grande/muito recall: 80/100
+  grande/muito recall: 90/100
+  grande/muito recall: 100/100
+  grande/pouco recall: 10/100
+  grande/pouco recall: 20/100
+  grande/pouco recall: 30/100
+  grande/pouco recall: 40/100
+  grande/pouco recall: 50/100
+  grande/pouco recall: 60/100
+  grande/pouco recall: 70/100
+  grande/pouco recall: 80/100
+  grande/pouco recall: 90/100
+  grande/pouco recall: 100/100
+  pequeno/muito recall: 10/100
+  pequeno/muito recall: 20/100
+  pequeno/muito recall: 30/100
+  pequeno/muito recall: 40/100
+  pequeno/muito recall: 50/100
+  pequeno/muito recall: 60/100
+  pequeno/muito recall: 70/100
+  pequeno/muito recall: 80/100
+  pequeno/muito recall: 90/100
+  pequeno/muito recall: 100/100
+  pequeno/pouco recall: 10/100
+  pequeno/pouco recall: 20/100
+  pequeno/pouco recall: 30/100
+  pequeno/pouco recall: 40/100
+  pequeno/pouco recall: 50/100
+  pequeno/pouco recall: 60/100
+  pequeno/pouco recall: 70/100
+  pequeno/pouco recall: 80/100
+  pequeno/pouco recall: 90/100
+  pequeno/pouco recall: 100/100
+json: /home/ubuntu/a7-esquecimento/e4-depois.json sha256 5fd36d8af7216a2e060a3753d54f387a46a46f83224c4b239104ca611e79f966
+total: 2310.6 s
+| condição | obrigatório | vagas | recall@50 | IC95 | referência | p50 (s) | p95 (s) | listas curtas | veredito |
+|---|---|---|---|---|---|---|---|---|---|
+| grande | muito | 100 | 0.9976 | [0.9946, 0.9996] | 0.9976 | 0.053173 | 0.082625 | 0 | passa |
+| grande | pouco | 100 | 0.9654 | [0.944, 0.9834] | 0.9654 | 0.066821 | 0.10408 | 0 | passa |
+| pequeno | muito | 100 | 0.9976 | [0.9946, 0.9996] | 0.9976 | 0.047242 | 0.059523 | 0 | passa |
+| pequeno | pouco | 100 | 0.9654 | [0.944, 0.9834] | 0.9654 | 0.064437 | 0.09062 | 0 | passa |

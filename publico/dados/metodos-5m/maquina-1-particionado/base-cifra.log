@@ -1,0 +1,56 @@
+Timing is on.
+NOTICE:  extension "pgcrypto" already exists, skipping
+CREATE EXTENSION
+Time: 0.232 ms
+SET
+Time: 0.051 ms
+CREATE TABLE
+Time: 7.379 ms
+CHAVES
+INSERT 0 5000000
+Time: 14123.410 ms (00:14.123)
+SELECT 499771
+Time: 4281.684 ms (00:04.282)
+AMOSTRA_CLARA
+SELECT 499771
+Time: 4284.784 ms (00:04.285)
+AMOSTRA_CIFRADA
+SELECT 499771
+Time: 4929.257 ms (00:04.929)
+AMOSTRA_FIM
+       ?column?       | ?column? | ?column? | ?column? 
+----------------------+----------+----------+----------
+ tam_amostra_clara_mb |      268 | cifrada  |      282
+(1 row)
+
+Time: 0.617 ms
+DROP TABLE
+Time: 81.989 ms
+TABELA
+CREATE TABLE
+Time: 2.496 ms
+ALTER TABLE
+Time: 0.774 ms
+INSERT 0 5000000
+Time: 302720.658 ms (05:02.721)
+DROP TABLE
+Time: 942.105 ms
+ALTER TABLE
+Time: 3.585 ms
+ALTER TABLE
+Time: 169537.744 ms (02:49.538)
+CREATE TABLE
+Time: 197.241 ms
+INDICES
+SET
+Time: 0.099 ms
+SET
+Time: 0.046 ms
+CREATE INDEX
+Time: 8194.396 ms (00:08.194)
+CREATE INDEX
+Time: 1590105.402 ms (26:30.105)
+ANALYZE
+Time: 2704.043 ms (00:02.704)
+ANALYZE
+Time: 2053.110 ms (00:02.053)
