@@ -32,18 +32,14 @@ Consequências:
 
 Conferência feita na leitura, antes de qualquer mudança: `sha256sum -c` passou em todos os arquivos do `SHA256SUMS`, e nenhum arquivo do pacote está fora da lista.
 
-## Decisão pendente: qual ensaio a fase 0 roda
+## Decisão tomada: qual ensaio a fase 0 roda
 
-A sessão não tem permissão para criar issues, então a decisão fica registrada aqui e no PR da régua, e não numa issue "Decisão:", como o método pede.
+Decidida pela responsável em 23/12/2026: **opção A**. A fase 0 roda o `ensaio-1m-vetor.sh`, sem mudança, sobre a imagem de `publico/scripts/imagem/`.
 
-O brief pede para subir a imagem de `publico/scripts/imagem/` e rodar o ensaio de computador comum. Isso não é possível só com o que está publicado: `ensaio-computador-comum.sh`, o único ensaio que usa essa imagem, exige as migrações V001 a V006 de `candidato_doc`, que são internas. O `ensaio-1m-vetor.sh` roda só com o pacote, mas foi escrito para outra imagem (`pgvector/pgvector:0.8.7-pg18-trixie`).
+**O `ensaio-computador-comum.sh` não roda só com o pacote público.** Ele depende de seis migrações internas (V001 a V006 do esquema de `candidato_doc`), que não estão no pacote. Por causa disso, fica sem teste nesta frente:
 
-| Opção | A favor | Contra |
-|---|---|---|
-| **A.** `ensaio-1m-vetor.sh`, sem mudança, sobre a imagem de `imagem/` | Só material publicado; exercita a imagem e as sondas; é a base da fase 1 | Não exercita `pg_repack` numa limpeza, cifragem nem partição |
-| **B.** `ensaio-computador-comum.sh`, com migrações reconstruídas a partir dos scripts | Exercita o roteiro inteiro | O esquema seria inventado: um verde não provaria que o pacote publicado roda |
-| **C.** `ensaio-computador-comum.sh`, com as migrações originais publicadas | O mais fiel | Depende de a responsável revisar e publicar seis arquivos internos |
+- **limpeza com `pg_repack`**: a extensão é criada na imagem, mas nenhuma tabela é reescrita com ela;
+- **cifragem por pessoa**: a base cifrada, o descarte da chave e o custo de leitura;
+- **partição**: a tabela em 32 partições e a limpeza partição por partição.
 
-**Critério:** a pergunta da fase é se o pacote publicado roda fora de onde nasceu; vale a opção que responde só com o que está publicado.
-
-**Recomendação: A**, e a régua foi escrita com ela. O resultado dirá que `ensaio-computador-comum.sh` não roda só com o pacote, porque isso já é parte da resposta. A opção C pode entrar depois sem travar a fase 1.
+As migrações não serão reconstruídas a partir dos scripts: o esquema seria inventado, e um verde não provaria que o pacote publicado roda. Publicar as originais está em aberto na [issue 2](https://github.com/lab-deboras-corporation/experimento-del-lgpd/issues/2), que não trava a fase 1.
