@@ -6,17 +6,17 @@ Roteiro e regras de método: [issue 1](https://github.com/lab-deboras-corporatio
 
 | Fase | Situação |
 |---|---|
-| 0 | **Passou, com a confirmação verde no `main`.** Régua no [PR 3](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/3); workflow, executor e [resultado](fase-0/resultado.md) no [PR 5](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/5); [execução que conta](https://github.com/lab-deboras-corporation/experimento-del-lgpd/actions/runs/51490471131) e [confirmação](https://github.com/lab-deboras-corporation/experimento-del-lgpd/actions/runs/51543054399) |
-| 1 a 4 | Não começaram |
+| 0 | **Fechada.** Régua no [PR 3](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/3); workflow, executor e [resultado](fase-0/resultado.md) no [PR 5](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/5); dados da confirmação no [PR 6](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/6). [Execução que conta](https://github.com/lab-deboras-corporation/experimento-del-lgpd/actions/runs/51490471131) e [confirmação no `main`](https://github.com/lab-deboras-corporation/experimento-del-lgpd/actions/runs/51543054399) |
+| 1 | **Régua proposta, sem rodada.** Está no fim de [`publico/regua.md`](../publico/regua.md) |
+| 2 a 4 | Não começaram |
 
-**O que falta na fase 0:** só o merge do PR que traz os dados da confirmação. Ele não dispara rodada nova.
+**O que falta na fase 1:** o merge da régua; o executor e o workflow, testados com sementes de 90 a 98; as vinte execuções; e o resultado.
 
-**Para a fase 1:**
+**O que a fase 0 deixou para a fase 1:**
 
-- A escala de 1 milhão coube no runner nas duas rodadas (2 h 19 min e 2 h 32 min, contra o limite de 5 h 30 min).
-- A `pageinspect` 1.13 está na imagem.
-- Com a mesma semente, o resto na tabela se repete. Cinco execuções só valem como cinco amostras se cada uma tiver a própria semente.
-- O runner sorteado varia em CPU e memória, então tempo de uma execução não se compara com o de outra sem olhar o `runner.txt`.
+- 1 milhão de linhas coube no runner nas duas rodadas (2 h 19 min e 2 h 32 min, contra o limite de 5 h 30 min), e a `pageinspect` 1.13 está na imagem.
+- Com a mesma semente, o resto na tabela se repete. Só semente diferente dá amostra nova.
+- A posição da linha na página prevê as seis contagens de resto da fase 0 (`fase-1/previsao-fase-0.py`). A conta foi feita depois do resultado: é a hipótese que a fase 1 testa, e não uma conclusão.
 
 **Decisões em aberto, que não travam a fase 1:** publicar as migrações originais ([issue 2](https://github.com/lab-deboras-corporation/experimento-del-lgpd/issues/2)) e a errata do README do pacote ([issue 4](https://github.com/lab-deboras-corporation/experimento-del-lgpd/issues/4)).
 
