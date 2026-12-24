@@ -48,6 +48,6 @@ As migrações não serão reconstruídas a partir dos scripts: o esquema seria 
 
 Uma revisão da régua por agentes de IA, com testes de shell e sem banco, achou três limites do `ensaio-1m-vetor.sh`. A régua já conta com eles, e o script não muda:
 
-- **No Linux, ele não esquece ninguém se os ids forem UUID, como manda o `publico/README.md`.** O `UPDATE` com 10.000 ids vira um argumento de 390 KB, e o limite do Linux é 128 KiB. A execução relatada no README foi num Mac. A fase 0 usa ids de 10 caracteres.
+- **No Linux, ele não esquece ninguém se os ids forem UUID, como manda o `publico/README.md`.** O `UPDATE` com 10.000 ids vira um argumento de 390 KB, e o limite do Linux é 128 KiB. A execução relatada no README foi num Mac. A fase 0 usa ids de 10 caracteres. O README do pacote só muda com decisão da responsável, pedida na [issue 4](https://github.com/lab-deboras-corporation/experimento-del-lgpd/issues/4).
 - **Ele termina com código 0 mesmo se o `UPDATE` ou os dois VACUUM falharem.** A régua exige prova de que cada um rodou.
 - **As instruções de subida do README não servem para a imagem de `publico/scripts/imagem/`**, que não inicializa o banco sozinha.
