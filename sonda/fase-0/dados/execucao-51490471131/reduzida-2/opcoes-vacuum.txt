@@ -1,0 +1,2 @@
+vacuum (verbose, index_cleanup on) doc
+vacuum (full) doc

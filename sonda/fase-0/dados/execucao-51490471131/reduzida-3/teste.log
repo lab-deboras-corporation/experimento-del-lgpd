@@ -1,0 +1,18 @@
+{"rotulo": "antes-heap", "assinatura": "heap", "bytes_lidos": 117497856, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "antes-hnsw", "assinatura": "hnsw", "bytes_lidos": 163848192, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "antes-pg_wal", "assinatura": "heap", "bytes_lidos": 285212672, "sondas_com_resto": 20, "sondas_copias": 39, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+UPDATE 10000
+{"rotulo": "depois-update-heap", "assinatura": "heap", "bytes_lidos": 117497856, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "depois-update-hnsw", "assinatura": "hnsw", "bytes_lidos": 163848192, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "depois-update-pg_wal", "assinatura": "heap", "bytes_lidos": 285212672, "sondas_com_resto": 20, "sondas_copias": 39, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+tuples: 10000 removed, 100000 remain, 0 are dead but not yet removable
+index "doc_hnsw": pages: 20001 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+tuples: 0 removed, 0 remain, 0 are dead but not yet removable
+real 814.08
+{"rotulo": "depois-vacuum-heap", "assinatura": "heap", "bytes_lidos": 117497856, "sondas_com_resto": 4, "sondas_copias": 4, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "depois-vacuum-hnsw", "assinatura": "hnsw", "bytes_lidos": 163848192, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "depois-vacuum-pg_wal", "assinatura": "heap", "bytes_lidos": 285212672, "sondas_com_resto": 20, "sondas_copias": 29, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+real 100.99
+{"rotulo": "depois-vacuum-full-heap", "assinatura": "heap", "bytes_lidos": 105332736, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "depois-vacuum-full-hnsw", "assinatura": "hnsw", "bytes_lidos": 147464192, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "depois-vacuum-full-pg_wal", "assinatura": "heap", "bytes_lidos": 285212672, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}

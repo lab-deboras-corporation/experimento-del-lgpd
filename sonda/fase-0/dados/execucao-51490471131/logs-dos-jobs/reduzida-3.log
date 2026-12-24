@@ -1,0 +1,396 @@
+﻿2026-12-24T02:57:58.0739472Z Current runner version: '2.338.2'
+2026-12-24T02:57:58.0761446Z ##[group]Runner Image Provisioner
+2026-12-24T02:57:58.0762195Z Hosted Compute Agent
+2026-12-24T02:57:58.0762720Z Version: 20261111.635
+2026-12-24T02:57:58.0763650Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-24T02:57:58.0764262Z Build Date: 2026-11-11T01:49:01Z
+2026-12-24T02:57:58.0764815Z Worker ID: {0546ee8d-57e1-4924-917f-281c7978183e}
+2026-12-24T02:57:58.0765459Z Region: eastus2
+2026-12-24T02:57:58.0765927Z Cloud: Azure
+2026-12-24T02:57:58.0766423Z ##[endgroup]
+2026-12-24T02:57:58.0768257Z ##[group]Operating System
+2026-12-24T02:57:58.0768807Z Ubuntu
+2026-12-24T02:57:58.0769353Z 24.04.5
+2026-12-24T02:57:58.0769784Z LTS
+2026-12-24T02:57:58.0770269Z ##[endgroup]
+2026-12-24T02:57:58.0770758Z ##[group]Runner Image
+2026-12-24T02:57:58.0771265Z Image: ubuntu-24.04
+2026-12-24T02:57:58.0771775Z Version: 20261129.29.1
+2026-12-24T02:57:58.0772837Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-24T02:57:58.0774179Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-24T02:57:58.0774963Z ##[endgroup]
+2026-12-24T02:57:58.0776011Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T02:57:58.0778082Z Contents: read
+2026-12-24T02:57:58.0778657Z Metadata: read
+2026-12-24T02:57:58.0779141Z ##[endgroup]
+2026-12-24T02:57:58.0781285Z Secret source: Actions
+2026-12-24T02:57:58.0782051Z Cache mode: write
+2026-12-24T02:57:58.0782824Z Prepare workflow directory
+2026-12-24T02:57:58.1043381Z Prepare all required actions
+2026-12-24T02:57:58.1082252Z Getting action download info
+2026-12-24T02:57:58.4291167Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-24T02:57:58.5667012Z Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-24T02:57:58.7508528Z Complete job name: 100 mil linhas, semente 3
+2026-12-24T02:57:58.8196129Z ##[group]Run actions/checkout@v7
+2026-12-24T02:57:58.8197017Z with:
+2026-12-24T02:57:58.8197409Z   fetch-depth: 0
+2026-12-24T02:57:58.8197781Z   persist-credentials: false
+2026-12-24T02:57:58.8198275Z   repository: lab-deboras-corporation/experimento-del-lgpd
+2026-12-24T02:57:58.8201534Z   token: ***
+2026-12-24T02:57:58.8201879Z   ssh-strict: true
+2026-12-24T02:57:58.8202231Z   ssh-user: git
+2026-12-24T02:57:58.8202566Z   clean: true
+2026-12-24T02:57:58.8202919Z   sparse-checkout-cone-mode: true
+2026-12-24T02:57:58.8203334Z   fetch-tags: false
+2026-12-24T02:57:58.8203683Z   show-progress: true
+2026-12-24T02:57:58.8204042Z   lfs: false
+2026-12-24T02:57:58.8204377Z   submodules: false
+2026-12-24T02:57:58.8204728Z   set-safe-directory: true
+2026-12-24T02:57:58.8205127Z   allow-unsafe-pr-checkout: false
+2026-12-24T02:57:58.8205728Z ##[endgroup]
+2026-12-24T02:57:59.4445230Z Syncing repository: lab-deboras-corporation/experimento-del-lgpd
+2026-12-24T02:57:59.4447862Z ##[group]Getting Git version info
+2026-12-24T02:57:59.4448645Z Working directory is '/home/runner/work/experimento-del-lgpd/experimento-del-lgpd'
+2026-12-24T02:57:59.4449709Z [command]/usr/bin/git version
+2026-12-24T02:57:59.4519167Z git version 2.56.1
+2026-12-24T02:57:59.4534913Z ##[endgroup]
+2026-12-24T02:57:59.4553353Z Temporarily overriding HOME='/home/runner/work/_temp/1391b363-4eb1-49ba-821b-55732fc210fe' before making global git config changes
+2026-12-24T02:57:59.4555389Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T02:57:59.4557666Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/experimento-del-lgpd/experimento-del-lgpd
+2026-12-24T02:57:59.4598789Z Deleting the contents of '/home/runner/work/experimento-del-lgpd/experimento-del-lgpd'
+2026-12-24T02:57:59.4600786Z ##[group]Determining repository object format
+2026-12-24T02:57:59.4602069Z ##[endgroup]
+2026-12-24T02:57:59.4603076Z ##[group]Initializing the repository
+2026-12-24T02:57:59.4605586Z [command]/usr/bin/git init /home/runner/work/experimento-del-lgpd/experimento-del-lgpd
+2026-12-24T02:57:59.6413826Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-24T02:57:59.6414883Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-24T02:57:59.6415671Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-24T02:57:59.6416289Z hint: call:
+2026-12-24T02:57:59.6416633Z hint:
+2026-12-24T02:57:59.6417301Z hint: 	git config --global init.defaultBranch <name>
+2026-12-24T02:57:59.6417912Z hint:
+2026-12-24T02:57:59.6418700Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-24T02:57:59.6419710Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-24T02:57:59.6420326Z hint:
+2026-12-24T02:57:59.6420682Z hint: 	git branch -m <name>
+2026-12-24T02:57:59.6421082Z hint:
+2026-12-24T02:57:59.6421665Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-24T02:57:59.6422723Z Initialized empty Git repository in /home/runner/work/experimento-del-lgpd/experimento-del-lgpd/.git/
+2026-12-24T02:57:59.6429565Z [command]/usr/bin/git remote add origin https://github.com/lab-deboras-corporation/experimento-del-lgpd
+2026-12-24T02:57:59.6489034Z ##[endgroup]
+2026-12-24T02:57:59.6489988Z ##[group]Disabling automatic garbage collection
+2026-12-24T02:57:59.6492471Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-24T02:57:59.6636178Z ##[endgroup]
+2026-12-24T02:57:59.6637358Z ##[group]Setting up auth
+2026-12-24T02:57:59.6641650Z Removing SSH command configuration
+2026-12-24T02:57:59.6642758Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T02:57:59.6686176Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T02:57:59.7834425Z Removing HTTP extra header
+2026-12-24T02:57:59.7840148Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T02:57:59.7879385Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T02:57:59.8082628Z Removing includeIf entries pointing to credentials config files
+2026-12-24T02:57:59.8087994Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T02:57:59.8128275Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T02:57:59.8335135Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-5022345a-f2e8-4975-b5c0-a946bb335909.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-24T02:57:59.8377375Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/.git.path /home/runner/work/_temp/git-credentials-5022345a-f2e8-4975-b5c0-a946bb335909.config
+2026-12-24T02:57:59.8413741Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-5022345a-f2e8-4975-b5c0-a946bb335909.config
+2026-12-24T02:57:59.8509452Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-5022345a-f2e8-4975-b5c0-a946bb335909.config
+2026-12-24T02:57:59.8545391Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-5022345a-f2e8-4975-b5c0-a946bb335909.config
+2026-12-24T02:57:59.8580341Z ##[endgroup]
+2026-12-24T02:57:59.8581146Z ##[group]Fetching the repository
+2026-12-24T02:57:59.8585617Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-24T02:58:00.2465855Z From https://github.com/lab-deboras-corporation/experimento-del-lgpd
+2026-12-24T02:58:00.2468402Z  * [new branch]      claude/eloquent-gates-ixe8an -> origin/claude/eloquent-gates-ixe8an
+2026-12-24T02:58:00.2470355Z  * [new branch]      main       -> origin/main
+2026-12-24T02:58:00.2474812Z [command]/usr/bin/git branch --list --remote origin/claude/eloquent-gates-ixe8an
+2026-12-24T02:58:00.2512984Z   origin/claude/eloquent-gates-ixe8an
+2026-12-24T02:58:00.2520669Z [command]/usr/bin/git rev-parse refs/remotes/origin/claude/eloquent-gates-ixe8an
+2026-12-24T02:58:00.2552287Z 41d4f147872c5a0b58c703bcf61635d6ed67d100
+2026-12-24T02:58:00.2560632Z ##[endgroup]
+2026-12-24T02:58:00.2562167Z ##[group]Determining the checkout info
+2026-12-24T02:58:00.2563997Z ##[endgroup]
+2026-12-24T02:58:00.2565024Z [command]/usr/bin/git sparse-checkout disable
+2026-12-24T02:58:00.2627469Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-24T02:58:00.2669481Z ##[group]Checking out the ref
+2026-12-24T02:58:00.2671291Z [command]/usr/bin/git checkout --progress --force -B claude/eloquent-gates-ixe8an refs/remotes/origin/claude/eloquent-gates-ixe8an
+2026-12-24T02:58:00.2797293Z Switched to a new branch 'claude/eloquent-gates-ixe8an'
+2026-12-24T02:58:00.2802055Z branch 'claude/eloquent-gates-ixe8an' set up to track 'origin/claude/eloquent-gates-ixe8an'.
+2026-12-24T02:58:00.2808068Z ##[endgroup]
+2026-12-24T02:58:00.2853537Z [command]/usr/bin/git log -1 --format=%H
+2026-12-24T02:58:00.2886331Z 41d4f147872c5a0b58c703bcf61635d6ed67d100
+2026-12-24T02:58:00.2895525Z ##[group]Removing auth
+2026-12-24T02:58:00.2897020Z Removing SSH command configuration
+2026-12-24T02:58:00.2899004Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T02:58:00.2935909Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T02:58:00.3145247Z Removing HTTP extra header
+2026-12-24T02:58:00.3148888Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T02:58:00.3187770Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T02:58:00.3391116Z Removing includeIf entries pointing to credentials config files
+2026-12-24T02:58:00.3393600Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T02:58:00.3430057Z includeif.gitdir:/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/.git.path
+2026-12-24T02:58:00.3432800Z includeif.gitdir:/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/.git/worktrees/*.path
+2026-12-24T02:58:00.3434789Z includeif.gitdir:/github/workspace/.git.path
+2026-12-24T02:58:00.3436084Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-24T02:58:00.3439984Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/.git.path
+2026-12-24T02:58:00.3470028Z /home/runner/work/_temp/git-credentials-5022345a-f2e8-4975-b5c0-a946bb335909.config
+2026-12-24T02:58:00.3486210Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-5022345a\-f2e8\-4975\-b5c0\-a946bb335909\.config
+2026-12-24T02:58:00.3527225Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/.git/worktrees/*.path
+2026-12-24T02:58:00.3556957Z /home/runner/work/_temp/git-credentials-5022345a-f2e8-4975-b5c0-a946bb335909.config
+2026-12-24T02:58:00.3565324Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-5022345a\-f2e8\-4975\-b5c0\-a946bb335909\.config
+2026-12-24T02:58:00.3604874Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-24T02:58:00.3636484Z /github/runner_temp/git-credentials-5022345a-f2e8-4975-b5c0-a946bb335909.config
+2026-12-24T02:58:00.3643773Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-5022345a\-f2e8\-4975\-b5c0\-a946bb335909\.config
+2026-12-24T02:58:00.3690622Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-24T02:58:00.3720121Z /github/runner_temp/git-credentials-5022345a-f2e8-4975-b5c0-a946bb335909.config
+2026-12-24T02:58:00.3727628Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-5022345a\-f2e8\-4975\-b5c0\-a946bb335909\.config
+2026-12-24T02:58:00.3788055Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T02:58:00.3990845Z Removing credentials config '/home/runner/work/_temp/git-credentials-5022345a-f2e8-4975-b5c0-a946bb335909.config'
+2026-12-24T02:58:00.3999799Z ##[endgroup]
+2026-12-24T02:58:00.4226021Z ##[group]Run sonda/fase-0/integridade.sh
+2026-12-24T02:58:00.4227324Z [36;1msonda/fase-0/integridade.sh[0m
+2026-12-24T02:58:00.4270898Z shell: /usr/bin/bash -e {0}
+2026-12-24T02:58:00.4271712Z ##[endgroup]
+2026-12-24T02:58:00.4485555Z integridade: ok
+2026-12-24T02:58:00.4625384Z ##[group]Run mkdir -p saida; t=$(date +%s)
+2026-12-24T02:58:00.4626481Z [36;1mmkdir -p saida; t=$(date +%s)[0m
+2026-12-24T02:58:00.4628081Z [36;1mdocker build -t pg-fase0 publico/scripts/imagem 2>&1 | tee saida/imagem.log[0m
+2026-12-24T02:58:00.4629567Z [36;1mecho $(($(date +%s) - t)) > saida/imagem-s.txt[0m
+2026-12-24T02:58:00.4672166Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T02:58:00.4673286Z ##[endgroup]
+2026-12-24T02:58:01.2084108Z #0 building with "default" instance using docker driver
+2026-12-24T02:58:01.2085749Z 
+2026-12-24T02:58:01.2086244Z #1 [internal] load build definition from Dockerfile
+2026-12-24T02:58:01.2087499Z #1 transferring dockerfile: 691B done
+2026-12-24T02:58:01.2088340Z #1 DONE 0.1s
+2026-12-24T02:58:01.2088717Z 
+2026-12-24T02:58:01.2089505Z #2 [internal] load metadata for ghcr.io/cloudnative-pg/postgresql:18.7-202611160820-standard-trixie
+2026-12-24T02:58:01.6664709Z #2 DONE 0.6s
+2026-12-24T02:58:01.7817339Z 
+2026-12-24T02:58:01.7818123Z #3 [internal] load .dockerignore
+2026-12-24T02:58:01.7818650Z #3 transferring context:
+2026-12-24T02:58:01.8915138Z #3 transferring context: 2B done
+2026-12-24T02:58:01.8915836Z #3 DONE 0.1s
+2026-12-24T02:58:01.8916004Z 
+2026-12-24T02:58:01.8916724Z #4 [1/2] FROM ghcr.io/cloudnative-pg/postgresql:18.7-202611160820-standard-trixie@sha256:37fdeea29a4d3ed14570f719488ba55bd21e8975eaea864be5ce74d25a9a13de
+2026-12-24T02:58:01.8918426Z #4 resolve ghcr.io/cloudnative-pg/postgresql:18.7-202611160820-standard-trixie@sha256:37fdeea29a4d3ed14570f719488ba55bd21e8975eaea864be5ce74d25a9a13de done
+2026-12-24T02:58:01.8919239Z #4 sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2f9cc375cc2efbd4c0a41 9.44MB / 29.86MB 0.1s
+2026-12-24T02:58:01.8919760Z #4 sha256:c53e69cc6ffc9cc3c52b2f79fa78ef4020aa290b5bde948e8103276f318d3be7 0B / 57.98MB 0.1s
+2026-12-24T02:58:01.8920316Z #4 sha256:7fbf1985e118fb08a69775b8c09366544905ba964c961db0a2e8bdcb2283d98d 0B / 615B 0.1s
+2026-12-24T02:58:01.8920824Z #4 sha256:37fdeea29a4d3ed14570f719488ba55bd21e8975eaea864be5ce74d25a9a13de 2.70kB / 2.70kB done
+2026-12-24T02:58:01.8921331Z #4 sha256:029885b439d5afb1637d56cc2c75bfcf1a2cb2d2c48837537783d4776eb630c7 2.14kB / 2.14kB done
+2026-12-24T02:58:01.8921840Z #4 sha256:16dc168d9da30e8c2d979e6964b94034bfcb8eab3a165e123bc3a2226c5f991a 4.72kB / 4.72kB done
+2026-12-24T02:58:01.9918506Z #4 sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2f9cc375cc2efbd4c0a41 16.78MB / 29.86MB 0.2s
+2026-12-24T02:58:01.9919726Z #4 sha256:7fbf1985e118fb08a69775b8c09366544905ba964c961db0a2e8bdcb2283d98d 615B / 615B 0.1s done
+2026-12-24T02:58:02.2341781Z #4 sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2f9cc375cc2efbd4c0a41 29.86MB / 29.86MB 0.4s
+2026-12-24T02:58:02.2342800Z #4 sha256:c53e69cc6ffc9cc3c52b2f79fa78ef4020aa290b5bde948e8103276f318d3be7 12.58MB / 57.98MB 0.4s
+2026-12-24T02:58:02.2343578Z #4 sha256:4c03d1957116ea30c61d13263196f8f049015fbd3e1220974afccd16b6331625 0B / 137.00MB 0.4s
+2026-12-24T02:58:02.3678894Z #4 sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2f9cc375cc2efbd4c0a41 29.86MB / 29.86MB 0.4s done
+2026-12-24T02:58:02.3679530Z #4 sha256:c53e69cc6ffc9cc3c52b2f79fa78ef4020aa290b5bde948e8103276f318d3be7 24.12MB / 57.98MB 0.5s
+2026-12-24T02:58:02.3682254Z #4 sha256:4c03d1957116ea30c61d13263196f8f049015fbd3e1220974afccd16b6331625 10.49MB / 137.00MB 0.5s
+2026-12-24T02:58:02.3683317Z #4 extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2f9cc375cc2efbd4c0a41 0.1s
+2026-12-24T02:58:02.4792043Z #4 sha256:c53e69cc6ffc9cc3c52b2f79fa78ef4020aa290b5bde948e8103276f318d3be7 31.46MB / 57.98MB 0.6s
+2026-12-24T02:58:02.5801027Z #4 sha256:c53e69cc6ffc9cc3c52b2f79fa78ef4020aa290b5bde948e8103276f318d3be7 41.94MB / 57.98MB 0.7s
+2026-12-24T02:58:02.5802947Z #4 sha256:4c03d1957116ea30c61d13263196f8f049015fbd3e1220974afccd16b6331625 20.97MB / 137.00MB 0.7s
+2026-12-24T02:58:02.6916357Z #4 sha256:c53e69cc6ffc9cc3c52b2f79fa78ef4020aa290b5bde948e8103276f318d3be7 54.53MB / 57.98MB 0.9s
+2026-12-24T02:58:02.6917702Z #4 sha256:4c03d1957116ea30c61d13263196f8f049015fbd3e1220974afccd16b6331625 41.94MB / 137.00MB 0.9s
+2026-12-24T02:58:02.8913447Z #4 sha256:c53e69cc6ffc9cc3c52b2f79fa78ef4020aa290b5bde948e8103276f318d3be7 57.98MB / 57.98MB 1.1s
+2026-12-24T02:58:02.8914584Z #4 sha256:4c03d1957116ea30c61d13263196f8f049015fbd3e1220974afccd16b6331625 62.91MB / 137.00MB 1.1s
+2026-12-24T02:58:03.1067003Z #4 sha256:c53e69cc6ffc9cc3c52b2f79fa78ef4020aa290b5bde948e8103276f318d3be7 57.98MB / 57.98MB 1.2s done
+2026-12-24T02:58:03.1067751Z #4 sha256:4c03d1957116ea30c61d13263196f8f049015fbd3e1220974afccd16b6331625 71.30MB / 137.00MB 1.3s
+2026-12-24T02:58:03.1068414Z #4 extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2f9cc375cc2efbd4c0a41 0.7s done
+2026-12-24T02:58:03.1069060Z #4 extracting sha256:c53e69cc6ffc9cc3c52b2f79fa78ef4020aa290b5bde948e8103276f318d3be7
+2026-12-24T02:58:03.2113778Z #4 sha256:4c03d1957116ea30c61d13263196f8f049015fbd3e1220974afccd16b6331625 83.89MB / 137.00MB 1.4s
+2026-12-24T02:58:03.3331912Z #4 sha256:4c03d1957116ea30c61d13263196f8f049015fbd3e1220974afccd16b6331625 94.37MB / 137.00MB 1.5s
+2026-12-24T02:58:03.4347891Z #4 sha256:4c03d1957116ea30c61d13263196f8f049015fbd3e1220974afccd16b6331625 104.86MB / 137.00MB 1.6s
+2026-12-24T02:58:03.5381367Z #4 sha256:4c03d1957116ea30c61d13263196f8f049015fbd3e1220974afccd16b6331625 115.34MB / 137.00MB 1.7s
+2026-12-24T02:58:03.6534875Z #4 sha256:4c03d1957116ea30c61d13263196f8f049015fbd3e1220974afccd16b6331625 125.83MB / 137.00MB 1.8s
+2026-12-24T02:58:03.7594747Z #4 sha256:4c03d1957116ea30c61d13263196f8f049015fbd3e1220974afccd16b6331625 136.31MB / 137.00MB 1.9s
+2026-12-24T02:58:04.3912178Z #4 sha256:4c03d1957116ea30c61d13263196f8f049015fbd3e1220974afccd16b6331625 137.00MB / 137.00MB 2.6s done
+2026-12-24T02:58:04.6678223Z #4 extracting sha256:c53e69cc6ffc9cc3c52b2f79fa78ef4020aa290b5bde948e8103276f318d3be7 1.4s done
+2026-12-24T02:58:06.6532046Z #4 extracting sha256:7fbf1985e118fb08a69775b8c09366544905ba964c961db0a2e8bdcb2283d98d
+2026-12-24T02:58:06.7969054Z #4 extracting sha256:7fbf1985e118fb08a69775b8c09366544905ba964c961db0a2e8bdcb2283d98d done
+2026-12-24T02:58:06.7988020Z #4 extracting sha256:4c03d1957116ea30c61d13263196f8f049015fbd3e1220974afccd16b6331625
+2026-12-24T02:58:09.3329868Z #4 extracting sha256:4c03d1957116ea30c61d13263196f8f049015fbd3e1220974afccd16b6331625 2.4s done
+2026-12-24T02:58:11.7181763Z #4 DONE 9.9s
+2026-12-24T02:58:11.8698332Z 
+2026-12-24T02:58:11.8699244Z #5 [2/2] RUN apt-get update && apt-get install -y --no-install-recommends postgresql-18-repack && rm -rf /var/lib/apt/lists/*
+2026-12-24T02:58:11.8851243Z #5 0.166 Get:1 http://deb.debian.org/debian trixie InRelease [140 kB]
+2026-12-24T02:58:12.0019319Z #5 0.183 Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+2026-12-24T02:58:12.0020253Z #5 0.188 Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+2026-12-24T02:58:12.0021213Z #5 0.201 Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9679 kB]
+2026-12-24T02:58:12.0022158Z #5 0.259 Get:5 http://deb.debian.org/debian trixie-updates/main amd64 Packages [1108 B]
+2026-12-24T02:58:12.0022873Z #5 0.261 Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [322 kB]
+2026-12-24T02:58:12.0023557Z #5 0.283 Get:7 https://apt.postgresql.org/pub/repos/apt trixie-pgdg InRelease [241 kB]
+2026-12-24T02:58:12.1945571Z #5 0.319 Get:8 https://apt.postgresql.org/pub/repos/apt trixie-pgdg/18 amd64 Packages [4113 B]
+2026-12-24T02:58:12.1946182Z #5 0.325 Get:9 https://apt.postgresql.org/pub/repos/apt trixie-pgdg/main amd64 Packages [1341 kB]
+2026-12-24T02:58:12.7032443Z #5 0.984 Fetched 11.8 MB in 1s (14.2 MB/s)
+2026-12-24T02:58:13.1611561Z #5 0.984 Reading package lists...
+2026-12-24T02:58:13.6269161Z #5 1.459 Reading package lists...
+2026-12-24T02:58:13.7784627Z #5 1.918 Building dependency tree...
+2026-12-24T02:58:13.9204717Z #5 2.059 Reading state information...
+2026-12-24T02:58:13.9205181Z #5 2.201 The following NEW packages will be installed:
+2026-12-24T02:58:14.0708267Z #5 2.201   postgresql-18-repack
+2026-12-24T02:58:14.0854229Z #5 2.366 0 upgraded, 1 newly installed, 0 to remove and 25 not upgraded.
+2026-12-24T02:58:14.0854580Z #5 2.366 Need to get 105 kB of archives.
+2026-12-24T02:58:14.0854886Z #5 2.366 After this operation, 256 kB of additional disk space will be used.
+2026-12-24T02:58:14.0855430Z #5 2.366 Get:1 https://apt.postgresql.org/pub/repos/apt trixie-pgdg/main amd64 postgresql-18-repack amd64 1.5.3-3.pgdg13+1 [105 kB]
+2026-12-24T02:58:14.1953992Z #5 2.476 debconf: unable to initialize frontend: Dialog
+2026-12-24T02:58:14.1954377Z #5 2.476 debconf: (TERM is not set, so the dialog frontend is not usable.)
+2026-12-24T02:58:14.1954706Z #5 2.476 debconf: falling back to frontend: Readline
+2026-12-24T02:58:14.3548407Z #5 2.482 debconf: unable to initialize frontend: Readline
+2026-12-24T02:58:14.3548944Z #5 2.482 debconf: (This frontend requires a controlling tty.)
+2026-12-24T02:58:14.3549415Z #5 2.482 debconf: falling back to frontend: Teletype
+2026-12-24T02:58:14.3549840Z #5 2.485 debconf: unable to initialize frontend: Teletype
+2026-12-24T02:58:14.3550320Z #5 2.485 debconf: (This frontend requires a controlling tty.)
+2026-12-24T02:58:14.3550763Z #5 2.485 debconf: falling back to frontend: Noninteractive
+2026-12-24T02:58:14.6590449Z #5 2.940 Fetched 105 kB in 0s (596 kB/s)
+2026-12-24T02:58:14.7712772Z #5 3.052 Selecting previously unselected package postgresql-18-repack.
+2026-12-24T02:58:14.8874775Z #5 3.052 (Reading database ... 
+2026-12-24T02:58:14.8875201Z (Reading database ... 5%
+2026-12-24T02:58:14.8875488Z (Reading database ... 10%
+2026-12-24T02:58:14.8875763Z (Reading database ... 15%
+2026-12-24T02:58:14.8875945Z (Reading database ... 20%
+2026-12-24T02:58:14.8876118Z (Reading database ... 25%
+2026-12-24T02:58:14.8876305Z (Reading database ... 30%
+2026-12-24T02:58:14.8876481Z (Reading database ... 35%
+2026-12-24T02:58:14.8876668Z (Reading database ... 40%
+2026-12-24T02:58:14.8877119Z (Reading database ... 45%
+2026-12-24T02:58:14.8877299Z (Reading database ... 50%
+2026-12-24T02:58:14.8877473Z (Reading database ... 55%
+2026-12-24T02:58:14.8877767Z (Reading database ... 60%
+2026-12-24T02:58:14.8878001Z (Reading database ... 65%
+2026-12-24T02:58:14.8878175Z (Reading database ... 70%
+2026-12-24T02:58:14.8878350Z (Reading database ... 75%
+2026-12-24T02:58:14.8878521Z (Reading database ... 80%
+2026-12-24T02:58:14.8878691Z (Reading database ... 85%
+2026-12-24T02:58:14.8878856Z (Reading database ... 90%
+2026-12-24T02:58:14.8879026Z (Reading database ... 95%
+2026-12-24T02:58:14.8879409Z (Reading database ... 100%
+2026-12-24T02:58:14.8879675Z (Reading database ... 19745 files and directories currently installed.)
+2026-12-24T02:58:14.8880087Z #5 3.062 Preparing to unpack .../postgresql-18-repack_1.5.3-3.pgdg13+1_amd64.deb ...
+2026-12-24T02:58:14.8880460Z #5 3.063 Unpacking postgresql-18-repack (1.5.3-3.pgdg13+1) ...
+2026-12-24T02:58:14.8880761Z #5 3.084 Setting up postgresql-18-repack (1.5.3-3.pgdg13+1) ...
+2026-12-24T02:58:14.8881353Z #5 3.088 update-alternatives: using /usr/lib/postgresql/18/bin/pg_repack to provide /usr/bin/pg_repack (pg_repack) in auto mode
+2026-12-24T02:58:14.8882127Z #5 3.090 Processing triggers for postgresql-common (295.pgdg13+1) ...
+2026-12-24T02:58:14.8882607Z #5 3.135 debconf: unable to initialize frontend: Dialog
+2026-12-24T02:58:14.8882964Z #5 3.135 debconf: (TERM is not set, so the dialog frontend is not usable.)
+2026-12-24T02:58:14.8883270Z #5 3.135 debconf: falling back to frontend: Readline
+2026-12-24T02:58:14.8883554Z #5 3.140 debconf: unable to initialize frontend: Readline
+2026-12-24T02:58:14.8883856Z #5 3.140 debconf: (This frontend requires a controlling tty.)
+2026-12-24T02:58:14.8884139Z #5 3.140 debconf: falling back to frontend: Teletype
+2026-12-24T02:58:14.8884408Z #5 3.143 debconf: unable to initialize frontend: Teletype
+2026-12-24T02:58:14.8884682Z #5 3.143 debconf: (This frontend requires a controlling tty.)
+2026-12-24T02:58:14.8884967Z #5 3.143 debconf: falling back to frontend: Noninteractive
+2026-12-24T02:58:14.8885567Z #5 3.168 Building PostgreSQL dictionaries from installed myspell/hunspell packages...
+2026-12-24T02:58:14.8885914Z #5 3.168 Removing obsolete dictionary files:
+2026-12-24T02:58:15.0842753Z #5 DONE 3.2s
+2026-12-24T02:58:15.0842965Z 
+2026-12-24T02:58:15.0843077Z #6 exporting to image
+2026-12-24T02:58:15.0843358Z #6 exporting layers
+2026-12-24T02:58:15.5095550Z #6 exporting layers 0.6s done
+2026-12-24T02:58:15.5249369Z #6 writing image sha256:a594d7d723ca2d80505312a5b950e6842af146869c2a7269bc4c50994a4226a0 done
+2026-12-24T02:58:15.5249998Z #6 naming to docker.io/library/pg-fase0 done
+2026-12-24T02:58:15.5250227Z #6 DONE 0.6s
+2026-12-24T02:58:15.5379935Z ##[group]Run python3 -m venv "$RUNNER_TEMP/venv"; . "$RUNNER_TEMP/venv/bin/activate"
+2026-12-24T02:58:15.5380418Z [36;1mpython3 -m venv "$RUNNER_TEMP/venv"; . "$RUNNER_TEMP/venv/bin/activate"[0m
+2026-12-24T02:58:15.5380773Z [36;1mpip install -q -r sonda/fase-0/requisitos.txt[0m
+2026-12-24T02:58:15.5381209Z [36;1msonda/fase-0/rodar.sh "$SEMENTE" "$LINHAS" saida pg-fase0 2>&1 | tee saida/execucao.log[0m
+2026-12-24T02:58:15.5420947Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T02:58:15.5421242Z env:
+2026-12-24T02:58:15.5421407Z   SEMENTE: 3
+2026-12-24T02:58:15.5421567Z   LINHAS: 100000
+2026-12-24T02:58:15.5421729Z   LIMITE_S: 4500
+2026-12-24T02:58:15.5421911Z ##[endgroup]
+2026-12-24T02:58:21.1166403Z == registro do runner
+2026-12-24T02:58:21.2796616Z == vetores (semente 3, 100000 linhas)
+2026-12-24T02:58:22.2718117Z == Postgres
+2026-12-24T02:58:26.1714705Z CREATE DATABASE
+2026-12-24T02:58:26.2108814Z CREATE EXTENSION
+2026-12-24T02:58:26.2164272Z CREATE EXTENSION
+2026-12-24T02:58:26.2202453Z CREATE EXTENSION
+2026-12-24T02:58:26.2210917Z == carga e índice
+2026-12-24T03:00:37.3994359Z == registro do Postgres
+2026-12-24T03:00:37.4783890Z == controle negativo (semente 9, nunca carregada)
+2026-12-24T03:00:37.8867211Z normalizadas 20
+2026-12-24T03:00:37.8900203Z == ensaio-1m-vetor.sh, sem mudança
+2026-12-24T03:00:38.0565181Z esquecidos 10000 sondas 20 controles 5
+2026-12-24T03:00:38.0978300Z normalizadas 25
+2026-12-24T03:00:38.1241613Z pgvector|0.8.7
+2026-12-24T03:00:38.1242577Z off
+2026-12-24T03:00:38.1243941Z off
+2026-12-24T03:00:40.2795407Z {"rotulo": "antes-heap", "assinatura": "heap", "bytes_lidos": 117497856, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+2026-12-24T03:00:41.1421892Z {"rotulo": "antes-hnsw", "assinatura": "hnsw", "bytes_lidos": 163848192, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+2026-12-24T03:00:42.5358632Z {"rotulo": "antes-pg_wal", "assinatura": "heap", "bytes_lidos": 285212672, "sondas_com_resto": 20, "sondas_copias": 39, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+2026-12-24T03:00:42.6635524Z UPDATE 10000
+2026-12-24T03:00:43.5671630Z {"rotulo": "depois-update-heap", "assinatura": "heap", "bytes_lidos": 117497856, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+2026-12-24T03:00:44.4303074Z {"rotulo": "depois-update-hnsw", "assinatura": "hnsw", "bytes_lidos": 163848192, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+2026-12-24T03:00:45.8201017Z {"rotulo": "depois-update-pg_wal", "assinatura": "heap", "bytes_lidos": 285212672, "sondas_com_resto": 20, "sondas_copias": 39, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+2026-12-24T03:14:19.9106265Z tuples: 10000 removed, 100000 remain, 0 are dead but not yet removable
+2026-12-24T03:14:19.9107124Z index "doc_hnsw": pages: 20001 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+2026-12-24T03:14:19.9107706Z tuples: 0 removed, 0 remain, 0 are dead but not yet removable
+2026-12-24T03:14:19.9108088Z real 814.08
+2026-12-24T03:14:21.1009495Z {"rotulo": "depois-vacuum-heap", "assinatura": "heap", "bytes_lidos": 117497856, "sondas_com_resto": 4, "sondas_copias": 4, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+2026-12-24T03:14:22.0110289Z {"rotulo": "depois-vacuum-hnsw", "assinatura": "hnsw", "bytes_lidos": 163848192, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+2026-12-24T03:14:23.3829432Z {"rotulo": "depois-vacuum-pg_wal", "assinatura": "heap", "bytes_lidos": 285212672, "sondas_com_resto": 20, "sondas_copias": 29, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+2026-12-24T03:16:04.3844988Z real 100.99
+2026-12-24T03:16:05.7275516Z {"rotulo": "depois-vacuum-full-heap", "assinatura": "heap", "bytes_lidos": 105332736, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+2026-12-24T03:16:06.5159044Z {"rotulo": "depois-vacuum-full-hnsw", "assinatura": "hnsw", "bytes_lidos": 147464192, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+2026-12-24T03:16:07.8886975Z {"rotulo": "depois-vacuum-full-pg_wal", "assinatura": "heap", "bytes_lidos": 285212672, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+2026-12-24T03:16:12.9104711Z ##[group]Run python3 sonda/fase-0/conferir.py saida reduzida | tee -a "$GITHUB_STEP_SUMMARY"
+2026-12-24T03:16:12.9105235Z [36;1mpython3 sonda/fase-0/conferir.py saida reduzida | tee -a "$GITHUB_STEP_SUMMARY"[0m
+2026-12-24T03:16:12.9143328Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T03:16:12.9143613Z ##[endgroup]
+2026-12-24T03:16:12.9394300Z ### Semente 3, 100000 linhas: passa
+2026-12-24T03:16:12.9394552Z 
+2026-12-24T03:16:12.9394710Z Sondas com resto (controles positivos achados):
+2026-12-24T03:16:12.9394972Z 
+2026-12-24T03:16:12.9395285Z | Momento | Tabela | Índice | WAL |
+2026-12-24T03:16:12.9395503Z |---|---|---|---|
+2026-12-24T03:16:12.9395722Z | antes | 20 de 20 (5/5) | 20 de 20 (5/5) | 20 de 20 (5/5) |
+2026-12-24T03:16:12.9396033Z | depois-update | 20 de 20 (5/5) | 20 de 20 (5/5) | 20 de 20 (5/5) |
+2026-12-24T03:16:12.9396352Z | depois-vacuum | 4 de 20 (5/5) | 0 de 20 (5/5) | 20 de 20 (5/5) |
+2026-12-24T03:16:12.9396722Z | depois-vacuum-full | 0 de 20 (5/5) | 0 de 20 (5/5) | 0 de 20 (5/5) |
+2026-12-24T03:16:12.9397186Z 
+2026-12-24T03:16:12.9397279Z Negativos achados: 0, em 12 leituras.
+2026-12-24T03:16:12.9397418Z 
+2026-12-24T03:16:12.9397720Z Tempos (s): {"carga_s": 16.8, "indice_s": 114.0, "vacuum_analyze_s": 0.2, "vacuum_s": 814.08, "vacuum_full_s": 100.99, "imagem_s": 15, "total_s": 1066}
+2026-12-24T03:16:12.9398070Z 
+2026-12-24T03:16:12.9486676Z ##[group]Run actions/upload-artifact@v7
+2026-12-24T03:16:12.9487065Z with:
+2026-12-24T03:16:12.9487237Z   name: reduzida-3
+2026-12-24T03:16:12.9487404Z   path: saida
+2026-12-24T03:16:12.9487568Z   retention-days: 90
+2026-12-24T03:16:12.9487751Z   if-no-files-found: warn
+2026-12-24T03:16:12.9487943Z   compression-level: 6
+2026-12-24T03:16:12.9488118Z   overwrite: false
+2026-12-24T03:16:12.9488287Z   include-hidden-files: false
+2026-12-24T03:16:12.9488477Z   archive: true
+2026-12-24T03:16:12.9488641Z ##[endgroup]
+2026-12-24T03:16:13.0826499Z With the provided path, there will be 27 files uploaded
+2026-12-24T03:16:13.0831384Z Artifact name is valid!
+2026-12-24T03:16:13.0831676Z Root directory input is valid!
+2026-12-24T03:16:13.2921054Z Uploading artifact: reduzida-3.zip
+2026-12-24T03:16:13.2951958Z Beginning upload of artifact content to blob storage
+2026-12-24T03:16:13.4471225Z Uploaded bytes 11695
+2026-12-24T03:16:13.4578040Z Finished uploading artifact content to blob storage!
+2026-12-24T03:16:13.4578888Z SHA256 digest of uploaded artifact is acfadccc200e48691c1dcd14dab002982302508b4ad79f41342f65f8af3295d7
+2026-12-24T03:16:13.4579499Z Finalizing artifact upload
+2026-12-24T03:16:13.8221509Z Artifact reduzida-3 successfully finalized. Artifact ID 17732817895
+2026-12-24T03:16:13.8222227Z Artifact reduzida-3 has been successfully uploaded! Final size is 11695 bytes. Artifact ID is 17732817895
+2026-12-24T03:16:13.8225058Z Artifact download URL: https://github.com/lab-deboras-corporation/experimento-del-lgpd/actions/runs/51490471131/artifacts/17732817895
+2026-12-24T03:16:13.8415189Z Post job cleanup.
+2026-12-24T03:16:13.9094901Z [command]/usr/bin/git version
+2026-12-24T03:16:13.9132916Z git version 2.56.1
+2026-12-24T03:16:13.9162409Z Temporarily overriding HOME='/home/runner/work/_temp/2a013f31-a194-4114-9849-1f357a3e8188' before making global git config changes
+2026-12-24T03:16:13.9163385Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T03:16:13.9167095Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/experimento-del-lgpd/experimento-del-lgpd
+2026-12-24T03:16:13.9197074Z Removing SSH command configuration
+2026-12-24T03:16:13.9202300Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T03:16:13.9241063Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T03:16:13.9467220Z Removing HTTP extra header
+2026-12-24T03:16:13.9473640Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T03:16:13.9507374Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T03:16:13.9729637Z Removing includeIf entries pointing to credentials config files
+2026-12-24T03:16:13.9742944Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T03:16:13.9781378Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T03:16:14.0140394Z Cleaning up orphan processes

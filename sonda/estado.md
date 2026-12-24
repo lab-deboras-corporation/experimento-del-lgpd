@@ -6,10 +6,16 @@ Roteiro e regras de método: [issue 1](https://github.com/lab-deboras-corporatio
 
 | Fase | Situação |
 |---|---|
-| 0 | Régua escrita em [`publico/regua.md`](../publico/regua.md), à espera do merge. **Nada foi rodado.** |
+| 0 | **Passou nos critérios da régua; falta o merge.** Régua no [PR 3](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/3); workflow, executor e [resultado](fase-0/resultado.md) no [PR 5](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/5); [execução 51490471131](https://github.com/lab-deboras-corporation/experimento-del-lgpd/actions/runs/51490471131) |
 | 1 a 4 | Não começaram |
 
-**O que falta na fase 0:** mesclar a régua; depois, num segundo PR (a regra 1 exige a régua mesclada antes da rodada), o workflow, o `CLAUDE.md`, o resultado em `sonda/fase-0/resultado.md` e os dados brutos ao lado, com os resumos SHA-256; por fim, Actions verde no `main`.
+**O que falta na fase 0:** o merge do PR 5 e o Actions verde no `main`. O merge dispara as rodadas de novo, por cerca de 2 h 20 min: é a execução de confirmação que a régua prevê, e os dados dela também são publicados. Ela terá um registro completo próprio de 1 milhão de linhas; o da primeira ficou incompleto, porque o artefato foi apagado por engano.
+
+**Para a fase 1:** a escala de 1 milhão coube no runner. A `pageinspect` 1.13 está na imagem.
+
+**Decisões em aberto, que não travam a fase 1:** publicar as migrações originais ([issue 2](https://github.com/lab-deboras-corporation/experimento-del-lgpd/issues/2)) e a errata do README do pacote ([issue 4](https://github.com/lab-deboras-corporation/experimento-del-lgpd/issues/4)).
+
+**Testes do executor, que não contam como rodada:** feitos no contêiner da sessão com a semente 8 e 10 ou 20 mil linhas, para achar defeito no executor antes da primeira rodada. A imagem usada foi equivalente à de `publico/scripts/imagem/` (mesma base, mesmo pacote do `pg_repack`), porque o build daqui não tem DNS. O `Dockerfile` como publicado só é montado no Actions.
 
 ## Ambiente da sessão, antes de começar
 
@@ -28,7 +34,7 @@ Consequências:
 
 - O Postgres local é o 16, e o artigo usou o 18.7. Nenhuma medida sai do Postgres local.
 - A `pageinspect` foi conferida só no 16 local. Na imagem do 18.7, que é a que a fase 1 vai usar, a conferência faz parte da régua da fase 0.
-- A rede da sessão recusava `apt.postgresql.org` e `pkg-containers.githubusercontent.com`, de onde a imagem de `publico/scripts/imagem/` baixa pacotes e camadas. A responsável liberou os dois. A imagem **ainda não foi montada**: isso é critério da régua e espera o merge.
+- A rede da sessão recusava `apt.postgresql.org` e `pkg-containers.githubusercontent.com`, de onde a imagem de `publico/scripts/imagem/` baixa pacotes e camadas. A responsável liberou os dois. Mesmo assim, o `docker build` daqui não resolve nomes, e o `Dockerfile` como publicado só é montado no Actions.
 
 Conferência feita na leitura, antes de qualquer mudança: `sha256sum -c` passou em todos os arquivos do `SHA256SUMS`, e nenhum arquivo do pacote está fora da lista.
 
