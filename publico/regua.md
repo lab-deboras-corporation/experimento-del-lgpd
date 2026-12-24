@@ -149,4 +149,42 @@ Pergunta: com o texto cifrado por candidato e a chave descartada, quanto custa e
 - **Mede:** trava por partição, tempo total e por partição, WAL por pessoa, resto, tempo e custo de construir as 32 partições.
 - **Régua:** a do item 1, com a trava de ≤ 60 s medida **por partição**; e a comparação com a célula única do item 1 no mesmo volume.
 
+## Frente "sonda de esquecimento", fase 0: o pacote roda fora de onde nasceu?
 
+Escrita em 23/12/2026, antes de qualquer rodada desta frente. Vale a partir do merge do PR que a acrescenta. Não faz parte das três séries do artigo.
+
+**Pergunta.** O pacote publicado roda num runner do GitHub Actions, só com o que está publicado?
+
+**O que roda.** O `ensaio-1m-vetor.sh`, sem mudança, num Postgres da imagem de `scripts/imagem/`, também sem mudança. O `ensaio-computador-comum.sh` fica fora: ele exige migrações internas que não estão no pacote, e o resultado da fase registra isso como parte da resposta.
+
+**Execuções.**
+- **Reduzida:** cinco execuções com 100 mil linhas, cada uma com vetores, ids e, portanto, sondas diferentes, gerados a partir de uma semente registrada. O script esquece sempre 10.000 linhas, então aqui são 10%, e não 1%.
+- **Capacidade:** uma execução com 1 milhão de linhas. Serve só para saber se a escala cabe no runner.
+
+**Configuração.** A do `publico/README.md`: `full_page_writes=off`, `max_wal_size=4GB`, `maintenance_work_mem=2GB`, `--shm-size=2g`; índice com `m` 24 e `ef_construction` 200.
+
+### Critérios da execução reduzida
+
+A fase passa se todos passam, nas cinco execuções:
+
+1. **Integridade.** Todos os arquivos conferem com o `SHA256SUMS`, e nenhum arquivo do pacote está fora da lista, salvo o próprio `SHA256SUMS`.
+2. **Imagem.** O `Dockerfile` monta. O servidor responde como 18.7, e `vector`, `pg_repack` e `pageinspect` são criadas com `CREATE EXTENSION`. As versões são registradas; uma versão diferente da citada no `Dockerfile` é relatada e não reprova.
+3. **Ensaio completo.** O script termina com código 0, o `UPDATE` atinge 10.000 linhas e saem as 12 leituras (tabela, índice e WAL, em quatro momentos).
+4. **Controles.** 5 de 5 controles na tabela e no índice, nos quatro momentos. Se faltar algum, a leitura não vale e a execução para.
+5. **Sondas antes do esquecimento.** 20 de 20 na tabela e no índice.
+
+**No WAL**, leitura com menos de 5 de 5 controles sai como "sem conclusão", nunca como zero, e não reprova: o WAL recicla segmentos, e os controles podem sair dele sem defeito da sonda.
+
+**O resto depois do VACUUM e do VACUUM FULL é relatado por execução e não reprova.** Esta fase testa o pacote, não o método de limpeza. Se o resultado contradisser o artigo, a diferença é publicada.
+
+### Leitura da execução de capacidade
+
+Não reprova a fase; decide a escala das fases 1 a 3.
+- **Cabe:** termina com os critérios 3 a 5 cumpridos, dentro do limite de 6 h por job e do disco do runner.
+- **Não cabe:** falha por tempo, disco ou memória. O motivo é registrado, e a escala das fases seguintes desce, com o limite declarado.
+
+### Registro obrigatório, em toda execução
+
+Semente; imagem do runner, CPUs, memória e disco livre antes e depois; versões do Postgres e das extensões; `fillfactor` da tabela, `wal_compression`, `full_page_writes`, `max_wal_size`, `maintenance_work_mem`; opções exatas do VACUUM; tamanho da tabela e do índice; duração da montagem da imagem, da carga, do índice, do VACUUM, do VACUUM FULL e do total.
+
+**Limite declarado.** Com 100 mil linhas e 10% esquecidos, as contagens de resto não se comparam com as do artigo (1% de 5 milhões).
