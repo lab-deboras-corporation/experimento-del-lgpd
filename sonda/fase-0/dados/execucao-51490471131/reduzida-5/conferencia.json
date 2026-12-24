@@ -1,0 +1,81 @@
+{
+ "tipo": "reduzida",
+ "falhas": {},
+ "diferencas_de_versao": [],
+ "contagens": {
+  "antes-heap": "20 de 20 (5/5)",
+  "antes-hnsw": "20 de 20 (5/5)",
+  "antes-pg_wal": "20 de 20 (5/5)",
+  "depois-update-heap": "20 de 20 (5/5)",
+  "depois-update-hnsw": "20 de 20 (5/5)",
+  "depois-update-pg_wal": "20 de 20 (5/5)",
+  "depois-vacuum-heap": "4 de 20 (5/5)",
+  "depois-vacuum-hnsw": "0 de 20 (5/5)",
+  "depois-vacuum-pg_wal": "20 de 20 (5/5)",
+  "depois-vacuum-full-heap": "0 de 20 (5/5)",
+  "depois-vacuum-full-hnsw": "0 de 20 (5/5)",
+  "depois-vacuum-full-pg_wal": "0 de 20 (5/5)"
+ },
+ "registro": {
+  "semente": "5",
+  "linhas": "100000",
+  "entrada_sha256": [
+   "fbfe8bebea71079ea35abf346aeb7ac422ba32df59944d2e20f386628e7a09e6  vetores-000.f16",
+   "b641b90997fd18a7048311d9a43ae9f4522a56a3e09421e477fb55e733923927  ids-000.txt"
+  ],
+  "runner": {
+   "imagem": "ubuntu24 20261129.29.1",
+   "cpus": "4",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "memoria_kb": "16367500",
+   "kernel": "7.0.0-1020-azure",
+   "docker": "28.0.4",
+   "python": "Python 3.12.3",
+   "numpy": "2.5.5",
+   "psql": "psql (PostgreSQL) 16.16 (Ubuntu 16.16-1.pgdg24.04+1)",
+   "imagem_postgres": "sha256:75460fb3aec92879c0d96954ef1d1fc37b206e5529ba72323c15cb770e4b9211"
+  },
+  "postgres": {
+   "server_version": "18.7 (Debian 18.7-1.pgdg13+2)",
+   "extensao plpgsql": "1.0",
+   "extensao vector": "0.8.7",
+   "extensao pg_repack": "1.5.3",
+   "extensao pageinspect": "1.13",
+   "fillfactor doc": "100 (padrão)",
+   "slots de replicação": "0",
+   "autovacuum": "on",
+   "checkpoint_timeout": "300 s",
+   "data_checksums": "on",
+   "full_page_writes": "off",
+   "maintenance_work_mem": "2097152 kB",
+   "max_parallel_maintenance_workers": "2",
+   "max_wal_size": "4096 MB",
+   "min_wal_size": "80 MB",
+   "shared_buffers": "16384 8kB",
+   "wal_compression": "off",
+   "wal_level": "replica"
+  },
+  "opcoes_vacuum": [
+   "vacuum (verbose, index_cleanup on) doc",
+   "vacuum (full) doc"
+  ],
+  "tempos": {
+   "carga_s": 24.3,
+   "indice_s": 118.2,
+   "vacuum_analyze_s": 0.2,
+   "vacuum_s": 739.29,
+   "vacuum_full_s": 114.28,
+   "imagem_s": 16,
+   "total_s": 1016
+  },
+  "tabela_e_indice_bytes_antes": "117506048|163848192",
+  "tabela_e_indice_bytes_depois": "105340928|147464192",
+  "disco_livre_kb": {
+   "antes": 88147268,
+   "depois": 87486556,
+   "menor": 87208716
+  },
+  "memoria_disponivel_menor_kb": 12863032
+ },
+ "leitura": "passa"
+}

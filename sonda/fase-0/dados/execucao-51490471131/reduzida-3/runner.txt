@@ -1,0 +1,10 @@
+imagem=ubuntu24 20261129.29.1
+cpus=4
+cpu=AMD EPYC 9V74 80-Core Processor
+memoria_kb=16367504
+kernel=7.0.0-1020-azure
+docker=28.0.4
+python=Python 3.12.3
+numpy=2.5.5
+psql=psql (PostgreSQL) 16.16 (Ubuntu 16.16-1.pgdg24.04+1)
+imagem_postgres=sha256:a594d7d723ca2d80505312a5b950e6842af146869c2a7269bc4c50994a4226a0

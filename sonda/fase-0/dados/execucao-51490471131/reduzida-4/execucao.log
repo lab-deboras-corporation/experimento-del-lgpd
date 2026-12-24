@@ -1,0 +1,35 @@
+== registro do runner
+== vetores (semente 4, 100000 linhas)
+== Postgres
+CREATE DATABASE
+CREATE EXTENSION
+CREATE EXTENSION
+CREATE EXTENSION
+== carga e índice
+== registro do Postgres
+== controle negativo (semente 9, nunca carregada)
+normalizadas 20
+== ensaio-1m-vetor.sh, sem mudança
+esquecidos 10000 sondas 20 controles 5
+normalizadas 25
+pgvector|0.8.7
+off
+off
+{"rotulo": "antes-heap", "assinatura": "heap", "bytes_lidos": 117497856, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "antes-hnsw", "assinatura": "hnsw", "bytes_lidos": 163848192, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "antes-pg_wal", "assinatura": "heap", "bytes_lidos": 285212672, "sondas_com_resto": 20, "sondas_copias": 40, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+UPDATE 10000
+{"rotulo": "depois-update-heap", "assinatura": "heap", "bytes_lidos": 117497856, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "depois-update-hnsw", "assinatura": "hnsw", "bytes_lidos": 163848192, "sondas_com_resto": 20, "sondas_copias": 20, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "depois-update-pg_wal", "assinatura": "heap", "bytes_lidos": 285212672, "sondas_com_resto": 20, "sondas_copias": 40, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+tuples: 10000 removed, 100000 remain, 0 are dead but not yet removable
+index "doc_hnsw": pages: 20001 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+tuples: 0 removed, 0 remain, 0 are dead but not yet removable
+real 809.38
+{"rotulo": "depois-vacuum-heap", "assinatura": "heap", "bytes_lidos": 117497856, "sondas_com_resto": 6, "sondas_copias": 6, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "depois-vacuum-hnsw", "assinatura": "hnsw", "bytes_lidos": 163848192, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "depois-vacuum-pg_wal", "assinatura": "heap", "bytes_lidos": 285212672, "sondas_com_resto": 20, "sondas_copias": 32, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+real 102.82
+{"rotulo": "depois-vacuum-full-heap", "assinatura": "heap", "bytes_lidos": 105332736, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "depois-vacuum-full-hnsw", "assinatura": "hnsw", "bytes_lidos": 147464192, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "depois-vacuum-full-pg_wal", "assinatura": "heap", "bytes_lidos": 285212672, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
