@@ -1,0 +1,66 @@
+# Fase 0 da sonda de esquecimento. A régua está em publico/regua.md; o roteiro, na issue 1.
+# Dispara por push, e não por pull_request: assim o filtro de caminhos olha só o que o push mudou, e publicar o resultado
+# não repete as rodadas.
+name: Fase 0
+on:
+  push:
+    branches: [main, "claude/**"]
+    paths:
+      - .github/workflows/fase-0.yml
+      - publico/scripts/**
+      - sonda/fase-0/*.py
+      - sonda/fase-0/*.sh
+      - sonda/fase-0/desvio/**
+      - sonda/fase-0/requisitos.txt
+permissions:
+  contents: read
+jobs:
+  reduzida:
+    name: 100 mil linhas, semente ${{ matrix.semente }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy: # uma de cada vez: se uma reprova, as seguintes não começam
+      max-parallel: 1
+      fail-fast: true
+      matrix:
+        semente: [1, 2, 3, 4, 5]
+    steps: &passos
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # o critério 1 compara com o commit da publicação
+          persist-credentials: false
+      - name: Integridade do pacote
+        run: sonda/fase-0/integridade.sh
+      - name: Montar a imagem
+        run: |
+          mkdir -p saida; t=$(date +%s)
+          docker build -t pg-fase0 publico/scripts/imagem 2>&1 | tee saida/imagem.log
+          echo $(($(date +%s) - t)) > saida/imagem-s.txt
+        shell: bash
+      - name: Rodar o ensaio
+        id: ensaio
+        env:
+          SEMENTE: ${{ matrix.semente || 6 }}
+          LINHAS: ${{ matrix.semente && 100000 || 1000000 }}
+          LIMITE_S: ${{ matrix.semente && 4500 || 19800 }} # na reduzida, para antes do limite do job e salva os logs
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"; . "$RUNNER_TEMP/venv/bin/activate"
+          pip install -q -r sonda/fase-0/requisitos.txt
+          sonda/fase-0/rodar.sh "$SEMENTE" "$LINHAS" saida pg-fase0 2>&1 | tee saida/execucao.log
+        shell: bash
+        continue-on-error: true # quem decide é a conferência
+      - name: Conferir contra a régua
+        if: always()
+        run: python3 sonda/fase-0/conferir.py saida ${{ matrix.semente && 'reduzida' || 'capacidade' }} | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ${{ matrix.semente && format('reduzida-{0}', matrix.semente) || 'capacidade' }}
+          path: saida
+          retention-days: 90
+  capacidade:
+    name: 1 milhão de linhas, só capacidade
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps: *passos

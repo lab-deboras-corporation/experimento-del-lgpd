@@ -1,0 +1,17 @@
+#!/bin/bash
+# Entra no PATH na frente do python3 de verdade (PY_REAL) só durante o ensaio-1m-vetor.sh, que segue sem mudança.
+# Em `python3 -I sonda.py procurar SONDAS CLASSE ROTULO - ...`, os mesmos bytes vão também para uma segunda execução do
+# sonda.py, que procura os negativos (NEG_BASE) e os 5 controles positivos. As leituras saem em NEG_SAIDA.
+# Qualquer outra chamada passa direto.
+set -uo pipefail
+if [ "${3:-}" != procurar ]; then exec "$PY_REAL" "$@"; fi
+sonda=$2 positivos=$4 classe=$5 rotulo=$6
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+"$PY_REAL" -I -c 'import json, sys
+n = json.load(open(sys.argv[1])); n["controles"] = json.load(open(sys.argv[2]))["controles"]
+json.dump(n, open(sys.argv[3], "w"))' "$NEG_BASE" "$positivos" "$tmp/negativos.json" || exit 4
+mkfifo "$tmp/fluxo"
+"$PY_REAL" -I "$sonda" procurar "$tmp/negativos.json" "$classe" "$rotulo" - < "$tmp/fluxo" >> "$NEG_SAIDA" & neg=$!
+tee "$tmp/fluxo" | "$PY_REAL" "$@"; rc=$?
+wait $neg || { echo "a leitura do controle negativo falhou em $rotulo" >&2; exit 4; }
+exit $rc

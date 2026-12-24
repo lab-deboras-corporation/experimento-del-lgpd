@@ -6,10 +6,12 @@ Roteiro e regras de método: [issue 1](https://github.com/lab-deboras-corporatio
 
 | Fase | Situação |
 |---|---|
-| 0 | Régua escrita em [`publico/regua.md`](../publico/regua.md), à espera do merge. **Nada foi rodado.** |
+| 0 | Régua mesclada ([PR 3](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/3)). Workflow e executor em `sonda/fase-0/`; rodada em andamento no Actions. |
 | 1 a 4 | Não começaram |
 
-**O que falta na fase 0:** mesclar a régua; depois, num segundo PR (a regra 1 exige a régua mesclada antes da rodada), o workflow, o `CLAUDE.md`, o resultado em `sonda/fase-0/resultado.md` e os dados brutos ao lado, com os resumos SHA-256; por fim, Actions verde no `main`.
+**O que falta na fase 0:** o resultado em `sonda/fase-0/resultado.md`, com os dados brutos e os resumos SHA-256 ao lado; o merge; e o Actions verde no `main`.
+
+**Testes do executor, que não contam como rodada:** feitos no contêiner da sessão com a semente 8 e 10 ou 20 mil linhas, para achar defeito no executor antes da primeira rodada. A imagem usada foi equivalente à de `publico/scripts/imagem/` (mesma base, mesmo pacote do `pg_repack`), porque o build daqui não tem DNS. O `Dockerfile` como publicado só é montado no Actions.
 
 ## Ambiente da sessão, antes de começar
 
@@ -28,7 +30,7 @@ Consequências:
 
 - O Postgres local é o 16, e o artigo usou o 18.7. Nenhuma medida sai do Postgres local.
 - A `pageinspect` foi conferida só no 16 local. Na imagem do 18.7, que é a que a fase 1 vai usar, a conferência faz parte da régua da fase 0.
-- A rede da sessão recusava `apt.postgresql.org` e `pkg-containers.githubusercontent.com`, de onde a imagem de `publico/scripts/imagem/` baixa pacotes e camadas. A responsável liberou os dois. A imagem **ainda não foi montada**: isso é critério da régua e espera o merge.
+- A rede da sessão recusava `apt.postgresql.org` e `pkg-containers.githubusercontent.com`, de onde a imagem de `publico/scripts/imagem/` baixa pacotes e camadas. A responsável liberou os dois. Mesmo assim, o `docker build` daqui não resolve nomes, e o `Dockerfile` como publicado só é montado no Actions.
 
 Conferência feita na leitura, antes de qualquer mudança: `sha256sum -c` passou em todos os arquivos do `SHA256SUMS`, e nenhum arquivo do pacote está fora da lista.
 
