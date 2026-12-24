@@ -7,10 +7,10 @@ Roteiro e regras de método: [issue 1](https://github.com/lab-deboras-corporatio
 | Fase | Situação |
 |---|---|
 | 0 | **Fechada.** Régua no [PR 3](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/3); workflow, executor e [resultado](fase-0/resultado.md) no [PR 5](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/5); dados da confirmação no [PR 6](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/6). [Execução que conta](https://github.com/lab-deboras-corporation/experimento-del-lgpd/actions/runs/51490471131) e [confirmação no `main`](https://github.com/lab-deboras-corporation/experimento-del-lgpd/actions/runs/51543054399) |
-| 1 | **Régua proposta, sem rodada.** Está no fim de [`publico/regua.md`](../publico/regua.md) |
+| 1 | **Rodada em curso.** Régua no [PR 7](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/7); executor, conferência e veredito em `fase-1/`; execuções no [workflow da fase 1](https://github.com/lab-deboras-corporation/experimento-del-lgpd/actions/workflows/fase-1.yml) |
 | 2 a 4 | Não começaram |
 
-**O que falta na fase 1:** o merge da régua; o executor e o workflow, testados com sementes de 90 a 98; as vinte execuções; e o resultado.
+**O que falta na fase 1:** as vinte execuções (as quatro da semente 11 primeiro) e o PR do resultado. A rodada só dispara quando `fase-1/rodada.json` muda.
 
 **O que a fase 0 deixou para a fase 1:**
 
