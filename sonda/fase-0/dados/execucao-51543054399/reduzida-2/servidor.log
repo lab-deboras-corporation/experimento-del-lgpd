@@ -1,0 +1,50 @@
+2026-12-24 08:31:46.133 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-24 08:31:46.134 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-24 08:31:46.134 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-24 08:31:46.134 UTC [1] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5432"
+2026-12-24 08:31:46.139 UTC [25] LOG:  database system was shut down at 2026-12-24 08:31:45 UTC
+2026-12-24 08:31:46.142 UTC [1] LOG:  database system is ready to accept connections
+2026-12-24 08:31:46.679 UTC [32] NOTICE:  extension "vector" already exists, skipping
+2026-12-24 08:33:06.211 UTC [36] LOG:  skipping vacuum of "doc" --- lock not available
+2026-12-24 08:34:06.218 UTC [39] LOG:  skipping vacuum of "doc" --- lock not available
+2026-12-24 08:34:30.399 UTC [23] LOG:  checkpoint starting: immediate force wait
+2026-12-24 08:34:30.944 UTC [23] LOG:  checkpoint complete: wrote 15438 buffers (94.2%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 16 recycled; write=0.069 s, sync=0.472 s, total=0.545 s; sync files=319, longest=0.263 s, average=0.002 s; distance=257115 kB, estimate=257115 kB; lsn=0/112CA9C0, redo lsn=0/112CA968
+2026-12-24 08:34:34.701 UTC [23] LOG:  checkpoint starting: immediate force wait
+2026-12-24 08:34:34.895 UTC [23] LOG:  checkpoint complete: wrote 7805 buffers (47.6%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.036 s, sync=0.157 s, total=0.194 s; sync files=7, longest=0.155 s, average=0.023 s; distance=1484 kB, estimate=231552 kB; lsn=0/1143DDB8, redo lsn=0/1143DD60
+2026-12-24 08:34:38.529 UTC [128] INFO:  vacuuming "diag.public.doc"
+2026-12-24 08:34:38.586 UTC [128] INFO:  launched 1 parallel vacuum worker for index vacuuming (planned: 1)
+2026-12-24 08:34:38.586 UTC [128] CONTEXT:  while scanning relation "public.doc"
+2026-12-24 08:39:34.045 UTC [23] LOG:  checkpoint starting: time
+2026-12-24 08:40:12.937 UTC [23] LOG:  checkpoint complete: wrote 22 buffers (0.1%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=38.761 s, sync=0.130 s, total=38.892 s; sync files=3, longest=0.129 s, average=0.044 s; distance=23225 kB, estimate=210719 kB; lsn=0/12DACB80, redo lsn=0/12AEC458
+2026-12-24 08:44:34.218 UTC [23] LOG:  checkpoint starting: time
+2026-12-24 08:45:06.185 UTC [23] LOG:  checkpoint complete: wrote 18 buffers (0.1%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=31.751 s, sync=0.214 s, total=31.967 s; sync files=1, longest=0.214 s, average=0.214 s; distance=20685 kB, estimate=191716 kB; lsn=0/14108340, redo lsn=0/13F1F9A8
+2026-12-24 08:46:52.976 UTC [128] INFO:  finished vacuuming "diag.public.doc": index scans: 1
+	pages: 0 removed, 14336 remain, 14336 scanned (100.00% of total), 0 eagerly scanned
+	tuples: 10000 removed, 100000 remain, 0 are dead but not yet removable
+	removable cutoff: 774, which was 0 XIDs old when operation ended
+	frozen: 0 pages from table (0.00% of total) had 0 tuples frozen
+	visibility map: 7417 pages set all-visible, 0 pages set all-frozen (0 were all-visible)
+	index scan needed: 7417 pages from table (51.74% of total) had 10000 dead item identifiers removed
+	index "doc_pkey": pages: 388 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+	index "doc_hnsw": pages: 20001 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+	avg read rate: 831.471 MB/s, avg write rate: 7.443 MB/s
+	buffer usage: 477155947 hits, 78165927 reads, 699682 dirtied
+	WAL usage: 760633 records, 0 full page images, 63949455 bytes, 807 buffers full
+	system usage: CPU: user: 0.07 s, system: 0.06 s, elapsed: 734.44 s
+2026-12-24 08:46:52.976 UTC [128] INFO:  vacuuming "diag.pg_toast.pg_toast_16797"
+2026-12-24 08:46:52.976 UTC [128] INFO:  finished vacuuming "diag.pg_toast.pg_toast_16797": index scans: 0
+	pages: 0 removed, 0 remain, 0 scanned (100.00% of total), 0 eagerly scanned
+	tuples: 0 removed, 0 remain, 0 are dead but not yet removable
+	removable cutoff: 774, which was 0 XIDs old when operation ended
+	new relfrozenxid: 774, which is 3 XIDs ahead of previous value
+	frozen: 0 pages from table (100.00% of total) had 0 tuples frozen
+	visibility map: 0 pages set all-visible, 0 pages set all-frozen (0 were all-visible)
+	index scan not needed: 0 pages from table (100.00% of total) had 0 dead item identifiers removed
+	avg read rate: 240.721 MB/s, avg write rate: 0.000 MB/s
+	buffer usage: 22 hits, 11 reads, 0 dirtied
+	WAL usage: 1 records, 0 full page images, 258 bytes, 0 buffers full
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-24 08:46:53.009 UTC [23] LOG:  checkpoint starting: immediate force wait
+2026-12-24 08:46:53.390 UTC [23] LOG:  checkpoint complete: wrote 8068 buffers (49.2%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=0.038 s, sync=0.341 s, total=0.381 s; sync files=5, longest=0.179 s, average=0.069 s; distance=22440 kB, estimate=174788 kB; lsn=0/15509A00, redo lsn=0/155099A8
+2026-12-24 08:48:49.953 UTC [23] LOG:  checkpoint starting: immediate force wait
+2026-12-24 08:48:50.117 UTC [23] LOG:  checkpoint complete: wrote 16236 buffers (99.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 13 recycled; write=0.065 s, sync=0.096 s, total=0.164 s; sync files=27, longest=0.093 s, average=0.004 s; distance=224046 kB, estimate=224046 kB; lsn=0/22FD5528, redo lsn=0/22FD54D0

@@ -1,0 +1,10 @@
+imagem=ubuntu24 20261129.29.1
+cpus=4
+cpu=Intel(R) Xeon(R) 6975P-C
+memoria_kb=16078396
+kernel=7.0.0-1018-aws
+docker=28.0.4
+python=Python 3.12.3
+numpy=2.5.5
+psql=psql (PostgreSQL) 16.16 (Ubuntu 16.16-1.pgdg24.04+1)
+imagem_postgres=sha256:64a3eba0f5c18e0b5c0bd5624a942cf465c2153ed1c7c214ffcc1399f96edc99

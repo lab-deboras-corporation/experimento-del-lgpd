@@ -1,0 +1,18 @@
+server_version|18.7 (Debian 18.7-1.pgdg13+2)
+extensao plpgsql|1.0
+extensao vector|0.8.7
+extensao pg_repack|1.5.3
+extensao pageinspect|1.13
+fillfactor doc|100 (padrão)
+slots de replicação|0
+autovacuum|on
+checkpoint_timeout|300 s
+data_checksums|on
+full_page_writes|off
+maintenance_work_mem|2097152 kB
+max_parallel_maintenance_workers|2
+max_wal_size|4096 MB
+min_wal_size|80 MB
+shared_buffers|16384 8kB
+wal_compression|off
+wal_level|replica
