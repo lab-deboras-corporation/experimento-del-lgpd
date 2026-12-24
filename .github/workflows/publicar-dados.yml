@@ -7,7 +7,7 @@ on:
 permissions:
   actions: read
 jobs:
-  ler: # leitura 1
+  ler: # leitura 2
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
