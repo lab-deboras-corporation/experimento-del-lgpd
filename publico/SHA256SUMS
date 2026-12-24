@@ -156,7 +156,7 @@ f109a148fd418164c19470f1fda5a65431352296ed3549b1cbb554cf1adfa45d  ./dados/residu
 3b19943dfd9c61f8264ca301a969a131cc4f253a9ae0ded8e374d32b9757c24f  ./dados/residuo-fisico-5m/execucao-2/tudo.log
 2396f178a4330c075ef6df392ee6a689889db9b8476212870dedca0275c22539  ./dados/residuo-fisico-5m/execucao-2/vacuum-full.log
 b98b2e5165fbe6ee511d144be8180c29ca97cbf8370c66b875159924e0f8d39a  ./dados/residuo-fisico-5m/execucao-2/vacuum.log
-ba8834de9cb9e69d355fbb2917c6d0dc4182623712a183d71dc12c0207625e5e  ./regua.md
+e9ce25f275b4f545dfd3996f3b84bed580aa76ef2cf5ed62368a17acc6d0a889  ./regua.md
 94ef6e7b7b318d2fde9dc27efbfbad2c492980f79abbd6151228d31705aada2a  ./scripts/biblioteca-metodos.sh
 df7900f91e113cf35abb080413357d770e998f19c8927ec343048d4294b60005  ./scripts/ensaio-1m-vetor.sh
 94d7d226ced26f6e2baf5ab8deb159515c380b2d934fbb7d5b48dde01a211cab  ./scripts/ensaio-computador-comum.sh

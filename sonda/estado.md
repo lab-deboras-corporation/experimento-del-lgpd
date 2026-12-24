@@ -9,7 +9,7 @@ Roteiro e regras de método: [issue 1](https://github.com/lab-deboras-corporatio
 | 0 | Régua escrita em [`publico/regua.md`](../publico/regua.md), à espera do merge. **Nada foi rodado.** |
 | 1 a 4 | Não começaram |
 
-**O que falta na fase 0:** mesclar a régua; depois, num segundo PR, o workflow, o `CLAUDE.md` e o resultado em `sonda/fase-0/resultado.md`; por fim, Actions verde no `main`.
+**O que falta na fase 0:** mesclar a régua; depois, num segundo PR (a regra 1 exige a régua mesclada antes da rodada), o workflow, o `CLAUDE.md`, o resultado em `sonda/fase-0/resultado.md` e os dados brutos ao lado, com os resumos SHA-256; por fim, Actions verde no `main`.
 
 ## Ambiente da sessão, antes de começar
 
@@ -43,3 +43,11 @@ Decidida pela responsável em 23/12/2026: **opção A**. A fase 0 roda o `ensaio
 - **partição**: a tabela em 32 partições e a limpeza partição por partição.
 
 As migrações não serão reconstruídas a partir dos scripts: o esquema seria inventado, e um verde não provaria que o pacote publicado roda. Publicar as originais está em aberto na [issue 2](https://github.com/lab-deboras-corporation/experimento-del-lgpd/issues/2), que não trava a fase 1.
+
+## O que a leitura do pacote já mostrou, antes da rodada
+
+Uma revisão da régua por agentes de IA, com testes de shell e sem banco, achou três limites do `ensaio-1m-vetor.sh`. A régua já conta com eles, e o script não muda:
+
+- **No Linux, ele não esquece ninguém se os ids forem UUID, como manda o `publico/README.md`.** O `UPDATE` com 10.000 ids vira um argumento de 390 KB, e o limite do Linux é 128 KiB. A execução relatada no README foi num Mac. A fase 0 usa ids de 10 caracteres.
+- **Ele termina com código 0 mesmo se o `UPDATE` ou os dois VACUUM falharem.** A régua exige prova de que cada um rodou.
+- **As instruções de subida do README não servem para a imagem de `publico/scripts/imagem/`**, que não inicializa o banco sozinha.
