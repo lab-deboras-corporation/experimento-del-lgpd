@@ -1,0 +1,102 @@
+{
+ "celula": "B",
+ "semente": 15,
+ "linhas": 1000000,
+ "esquecidos": 10000,
+ "tempos": {
+  "dados": 18.86,
+  "subida": 3.37,
+  "carga": 245.06,
+  "indice": 1839.2,
+  "analyze": 0.26,
+  "marca": 0.28,
+  "assinaturas": 0.05,
+  "leitura_antes": 64.05,
+  "esquecimento": 1.03,
+  "leitura_depois_update": 61.45,
+  "previsao": 16.43,
+  "vacuum": 6399.93,
+  "leitura_depois_vacuum": 61.59,
+  "conferencia_paginas": 16.3,
+  "total": 8727.9
+ },
+ "leituras_paginas": {
+  "depois-update": 46,
+  "depois-vacuum": 46
+ },
+ "runner": {
+  "imagem": "ubuntu24 20261129.29.1",
+  "cpus": 4,
+  "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+  "memoria_kb": 16366484,
+  "kernel": "7.0.0-1020-azure",
+  "docker": "28.0.4",
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "imagem_postgres": "sha256:b126d9971cd3f2c5db59c212783062fbe345f45917b16d5de2a6064ba5c67284"
+ },
+ "disco_livre_antes_kb": 88144860,
+ "entrada_sha256": {
+  "vetores-000.f16": "2dde9a41252141be1a753a4c60cbd8fc31d7581a89d276b0880bca3f8bb1a0b1",
+  "ids-000.txt": "d62662a0be91fd7542e339488fdab1eb13660289c53de235f55510b7631b7a5e",
+  "textos": "f7f5ae759da8cfdc478e5715dfb7e95a0eb43589a6ddae8dbc035b7b34462813"
+ },
+ "postgres": {
+  "autovacuum": "on",
+  "checkpoint_timeout": "1800 s",
+  "data_checksums": "on",
+  "full_page_writes": "on",
+  "maintenance_work_mem": "2097152 kB",
+  "max_parallel_maintenance_workers": "2",
+  "max_wal_size": "4096 MB",
+  "min_wal_size": "2048 MB",
+  "server_version": "18.7 (Debian 18.7-1.pgdg13+2)",
+  "shared_buffers": "16384 8kB",
+  "wal_compression": "pglz",
+  "wal_level": "logical",
+  "wal_recycle": "on"
+ },
+ "extensoes": {
+  "plpgsql": "1.0",
+  "vector": "0.8.7",
+  "pg_repack": "1.5.3",
+  "pageinspect": "1.13"
+ },
+ "opcoes_tabela": [
+  "fillfactor=80",
+  "autovacuum_enabled=false"
+ ],
+ "opcoes_vacuum": "vacuum (verbose, index_cleanup on) doc",
+ "linhas_marcadas": 25,
+ "tamanhos_bytes": {
+  "antes": {
+   "tabela": 2320891904,
+   "toast": 0,
+   "indice": 1638408192
+  },
+  "depois-update": {
+   "tabela": 2320891904,
+   "toast": 0,
+   "indice": 1638408192
+  },
+  "depois-vacuum": {
+   "tabela": 2320891904,
+   "toast": 0,
+   "indice": 1638408192
+  }
+ },
+ "contadores_antes_do_esquecimento": {
+  "vacuum": 0,
+  "autovacuum": 0
+ },
+ "linhas_esquecidas": 10000,
+ "previsao_sha256": "200f00757f292df4d2703b5bdcb001a72216a182f973d8fa3df208aa81335eac",
+ "slots_de_replicacao": 0,
+ "outras_transacoes_abertas": 0,
+ "contadores_no_fim": {
+  "vacuum": 1,
+  "autovacuum": 0
+ },
+ "codigo": 0,
+ "disco_livre_depois_kb": 79951748
+}

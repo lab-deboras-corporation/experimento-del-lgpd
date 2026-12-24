@@ -1,0 +1,52 @@
+2026-12-24 16:54:56.531 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-24 16:54:56.531 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-24 16:54:56.531 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-24 16:54:56.532 UTC [1] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5432"
+2026-12-24 16:54:56.535 UTC [25] LOG:  database system was shut down at 2026-12-24 16:54:55 UTC
+2026-12-24 16:54:56.539 UTC [1] LOG:  database system is ready to accept connections
+2026-12-24 17:24:56.529 UTC [23] LOG:  checkpoint starting: time
+2026-12-24 17:27:41.866 UTC [23] LOG:  checkpoint complete: wrote 607 buffers (3.7%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 103 recycled; write=159.145 s, sync=6.132 s, total=165.338 s; sync files=120, longest=4.269 s, average=0.052 s; distance=1687076 kB, estimate=1687076 kB; lsn=0/C3F7DF98, redo lsn=0/6873CB28
+2026-12-24 17:27:41.867 UTC [23] LOG:  checkpoint starting: immediate force wait
+2026-12-24 17:27:42.372 UTC [23] LOG:  checkpoint complete: wrote 13623 buffers (83.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 91 recycled; write=0.060 s, sync=0.429 s, total=0.506 s; sync files=14, longest=0.389 s, average=0.031 s; distance=1499397 kB, estimate=1668308 kB; lsn=0/C3F7E0B8, redo lsn=0/C3F7E028
+2026-12-24 17:28:14.007 UTC [23] LOG:  checkpoint starting: immediate force wait
+2026-12-24 17:28:14.595 UTC [23] LOG:  checkpoint complete: wrote 14019 buffers (85.6%), wrote 1 SLRU buffers; 0 WAL file(s) added, 1 removed, 5 recycled; write=0.071 s, sync=0.512 s, total=0.589 s; sync files=8, longest=0.175 s, average=0.064 s; distance=83184 kB, estimate=1509795 kB; lsn=0/C90BA3E0, redo lsn=0/C90BA388
+2026-12-24 17:28:54.120 UTC [29] INFO:  vacuuming "postgres.public.doc"
+2026-12-24 17:29:15.086 UTC [29] INFO:  launched 1 parallel vacuum worker for index vacuuming (planned: 1)
+2026-12-24 17:29:15.086 UTC [29] CONTEXT:  while scanning relation "public.doc"
+2026-12-24 17:36:13.535 UTC [23] LOG:  checkpoint starting: wal
+2026-12-24 17:36:18.227 UTC [23] LOG:  checkpoint complete: wrote 4 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 134 recycled; write=4.007 s, sync=0.492 s, total=4.692 s; sync files=10, longest=0.438 s, average=0.050 s; distance=2194759 kB, estimate=2194759 kB; lsn=1/4F71C6C0, redo lsn=1/4F00C138
+2026-12-24 18:06:13.696 UTC [23] LOG:  checkpoint starting: time
+2026-12-24 18:06:21.174 UTC [23] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 76 recycled; write=7.112 s, sync=0.345 s, total=7.479 s; sync files=2, longest=0.233 s, average=0.173 s; distance=1260911 kB, estimate=2101374 kB; lsn=1/9CE827F8, redo lsn=1/9BF67FC0
+2026-12-24 18:36:13.417 UTC [23] LOG:  checkpoint starting: time
+2026-12-24 18:36:18.642 UTC [23] LOG:  checkpoint complete: wrote 5 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 82 recycled; write=4.808 s, sync=0.348 s, total=5.226 s; sync files=2, longest=0.178 s, average=0.174 s; distance=1343838 kB, estimate=2025621 kB; lsn=1/EEAD4FD8, redo lsn=1/EDFBFA98
+2026-12-24 19:06:13.614 UTC [23] LOG:  checkpoint starting: time
+2026-12-24 19:06:20.053 UTC [23] LOG:  checkpoint complete: wrote 4 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 83 recycled; write=6.110 s, sync=0.309 s, total=6.440 s; sync files=2, longest=0.180 s, average=0.155 s; distance=1353948 kB, estimate=1958453 kB; lsn=2/417D41D8, redo lsn=2/409F6E70
+2026-12-24 19:22:42.254 UTC [29] INFO:  finished vacuuming "postgres.public.doc": index scans: 1
+	pages: 0 removed, 283392 remain, 283392 scanned (100.00% of total), 0 eagerly scanned
+	tuples: 9986 removed, 1000000 remain, 0 are dead but not yet removable
+	removable cutoff: 781, which was 0 XIDs old when operation ended
+	new relfrozenxid: 756, which is 1 XIDs ahead of previous value
+	frozen: 9879 pages from table (3.49% of total) had 35629 tuples frozen
+	visibility map: 283331 pages set all-visible, 9879 pages set all-frozen (0 were all-visible)
+	index scan needed: 9879 pages from table (3.49% of total) had 10000 dead item identifiers removed
+	index "doc_pkey": pages: 4923 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+	index "doc_hnsw": pages: 200001 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+	avg read rate: 1548.875 MB/s, avg write rate: 2.726 MB/s
+	buffer usage: 498088667 hits, 1353718391 reads, 2382873 dirtied
+	WAL usage: 2463430 records, 1086806 full page images, 7479492237 bytes, 8924 buffers full
+	system usage: CPU: user: 12.49 s, system: 1.00 s, elapsed: 6828.13 s
+2026-12-24 19:22:42.254 UTC [29] INFO:  vacuuming "postgres.pg_toast.pg_toast_16796"
+2026-12-24 19:22:42.254 UTC [29] INFO:  finished vacuuming "postgres.pg_toast.pg_toast_16796": index scans: 0
+	pages: 0 removed, 0 remain, 0 scanned (100.00% of total), 0 eagerly scanned
+	tuples: 0 removed, 0 remain, 0 are dead but not yet removable
+	removable cutoff: 781, which was 0 XIDs old when operation ended
+	new relfrozenxid: 781, which is 26 XIDs ahead of previous value
+	frozen: 0 pages from table (100.00% of total) had 0 tuples frozen
+	visibility map: 0 pages set all-visible, 0 pages set all-frozen (0 were all-visible)
+	index scan not needed: 0 pages from table (100.00% of total) had 0 dead item identifiers removed
+	avg read rate: 77.736 MB/s, avg write rate: 19.434 MB/s
+	buffer usage: 22 hits, 4 reads, 1 dirtied
+	WAL usage: 2 records, 1 full page images, 1340 bytes, 0 buffers full
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-24 19:22:42.255 UTC [23] LOG:  checkpoint starting: immediate force wait
+2026-12-24 19:22:43.320 UTC [23] LOG:  checkpoint complete: wrote 9352 buffers (57.1%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 72 recycled; write=0.050 s, sync=1.001 s, total=1.066 s; sync files=9, longest=0.312 s, average=0.112 s; distance=1183408 kB, estimate=1880949 kB; lsn=2/88DA3018, redo lsn=2/88DA2FC0

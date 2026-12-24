@@ -1,0 +1,54 @@
+{
+ "celula": "B",
+ "semente": 14,
+ "linhas": 1000000,
+ "situacao": "vale",
+ "para_a_rodada": [],
+ "entrada_sha256": {
+  "vetores-000.f16": "6b5e9d0f2a8ae72fb6342a2148fab27acdbcbdd94c32a9481baf7111f1467a5e",
+  "ids-000.txt": "0371148963fa1ef0032add93e2ec16566340c76edfea6812d5d51dadeed7d4bd",
+  "textos": "e4b3e85334516575ef761a691a07a868be8bdcc10f769d3dc8086b7348015ec7"
+ },
+ "falhas": {},
+ "sondas_com_resto": {
+  "antes-tabela heap": 20,
+  "antes-tabela texto": 20,
+  "antes-indice hnsw": 20,
+  "depois-update-tabela heap": 20,
+  "depois-update-tabela texto": 20,
+  "depois-update-indice hnsw": 20,
+  "depois-vacuum-tabela heap": 20,
+  "depois-vacuum-tabela texto": 19,
+  "depois-vacuum-indice hnsw": 0
+ },
+ "copias": {
+  "antes-tabela heap": 40,
+  "antes-tabela texto": 39,
+  "antes-indice hnsw": 20,
+  "depois-update-tabela heap": 40,
+  "depois-update-tabela texto": 39,
+  "depois-update-indice hnsw": 20,
+  "depois-vacuum-tabela heap": 39,
+  "depois-vacuum-tabela texto": 38,
+  "depois-vacuum-indice hnsw": 0
+ },
+ "menor_disco_livre_kb": 80064824,
+ "menor_memoria_disponivel_kb": 12806968,
+ "tempos": {
+  "dados": 14.71,
+  "subida": 7.87,
+  "carga": 186.59,
+  "indice": 1675.93,
+  "analyze": 0.24,
+  "marca": 0.25,
+  "assinaturas": 0.23,
+  "leitura_antes": 42.89,
+  "esquecimento": 1.16,
+  "leitura_depois_update": 37.55,
+  "previsao": 8.74,
+  "vacuum": 6703.72,
+  "leitura_depois_vacuum": 37.46,
+  "conferencia_paginas": 8.71,
+  "total": 8726.1
+ }
+}

@@ -1,0 +1,30 @@
+INFO:  vacuuming "postgres.public.doc"
+INFO:  launched 1 parallel vacuum worker for index vacuuming (planned: 1)
+INFO:  finished vacuuming "postgres.public.doc": index scans: 1
+pages: 0 removed, 283456 remain, 283456 scanned (100.00% of total), 0 eagerly scanned
+tuples: 9989 removed, 1000000 remain, 0 are dead but not yet removable
+removable cutoff: 781, which was 0 XIDs old when operation ended
+new relfrozenxid: 756, which is 1 XIDs ahead of previous value
+frozen: 9864 pages from table (3.48% of total) had 35436 tuples frozen
+visibility map: 283440 pages set all-visible, 9864 pages set all-frozen (0 were all-visible)
+index scan needed: 9864 pages from table (3.48% of total) had 10000 dead item identifiers removed
+index "doc_pkey": pages: 4792 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+index "doc_hnsw": pages: 200001 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+avg read rate: 1700.601 MB/s, avg write rate: 3.010 MB/s
+buffer usage: 494291645 hits, 1346007585 reads, 2382694 dirtied
+WAL usage: 2461963 records, 1039054 full page images, 7136670108 bytes, 11712 buffers full
+system usage: CPU: user: 15.04 s, system: 1.23 s, elapsed: 6183.50 s
+INFO:  vacuuming "postgres.pg_toast.pg_toast_16796"
+INFO:  finished vacuuming "postgres.pg_toast.pg_toast_16796": index scans: 0
+pages: 0 removed, 0 remain, 0 scanned (100.00% of total), 0 eagerly scanned
+tuples: 0 removed, 0 remain, 0 are dead but not yet removable
+removable cutoff: 781, which was 0 XIDs old when operation ended
+new relfrozenxid: 781, which is 26 XIDs ahead of previous value
+frozen: 0 pages from table (100.00% of total) had 0 tuples frozen
+visibility map: 0 pages set all-visible, 0 pages set all-frozen (0 were all-visible)
+index scan not needed: 0 pages from table (100.00% of total) had 0 dead item identifiers removed
+avg read rate: 65.240 MB/s, avg write rate: 16.310 MB/s
+buffer usage: 22 hits, 4 reads, 1 dirtied
+WAL usage: 2 records, 1 full page images, 1340 bytes, 0 buffers full
+system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+VACUUM

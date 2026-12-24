@@ -1,0 +1,6 @@
+{"rotulo": "antes-tabela", "assinatura": "heap", "bytes_lidos": 2320891904, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "antes-indice", "assinatura": "hnsw", "bytes_lidos": 1638408192, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "depois-update-tabela", "assinatura": "heap", "bytes_lidos": 2320891904, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "depois-update-indice", "assinatura": "hnsw", "bytes_lidos": 1638408192, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "depois-vacuum-tabela", "assinatura": "heap", "bytes_lidos": 2320891904, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}
+{"rotulo": "depois-vacuum-indice", "assinatura": "hnsw", "bytes_lidos": 1638408192, "sondas_com_resto": 0, "sondas_copias": 0, "controles_achados": 5, "de_sondas": 20, "de_controles": 5}

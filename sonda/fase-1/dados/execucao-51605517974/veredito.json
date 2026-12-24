@@ -1,0 +1,159 @@
+{
+ "execucoes_validas": 20,
+ "resto_na_tabela": {
+  "A": [
+   6,
+   7,
+   4,
+   8,
+   4
+  ],
+  "B": [
+   20,
+   19,
+   19,
+   20,
+   20
+  ],
+  "C": [
+   6,
+   7,
+   4,
+   8,
+   4
+  ],
+  "D": [
+   20,
+   19,
+   19,
+   20,
+   20
+  ]
+ },
+ "H1, a marca": {
+  "leitura": "confirmada",
+  "conta": {
+   "B menos A": [
+    14,
+    12,
+    15,
+    12,
+    16
+   ],
+   "D menos C": [
+    14,
+    12,
+    15,
+    12,
+    16
+   ]
+  }
+ },
+ "H2, a posição": {
+  "leitura": "confirmada",
+  "conta": {
+   "A sobra": [
+    29,
+    29
+   ],
+   "A apagada": [
+    71,
+    71
+   ],
+   "B sobra": [
+    182,
+    182
+   ],
+   "B apagada": [
+    6,
+    6
+   ],
+   "C sobra": [
+    29,
+    29
+   ],
+   "C apagada": [
+    71,
+    71
+   ],
+   "D sobra": [
+    182,
+    182
+   ],
+   "D apagada": [
+    6,
+    6
+   ]
+  }
+ },
+ "H3, a geração morta": {
+  "leitura": "descartada",
+  "conta": {
+   "B": {
+    "copias": {
+     "marcada": 179,
+     "anterior": 3
+    },
+    "sondas": {
+     "marcada": 95,
+     "anterior+marcada": 2,
+     "anterior": 1
+    }
+   },
+   "D": {
+    "copias": {
+     "marcada": 179,
+     "anterior": 3
+    },
+    "sondas": {
+     "marcada": 95,
+     "anterior+marcada": 2,
+     "anterior": 1
+    }
+   }
+  }
+ },
+ "Fator 1, VACUUM ANALYZE antes": {
+  "leitura": "sem efeito detectado",
+  "conta": {
+   "C menos A": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "D menos B": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "A posição é o caminho da marca": {
+  "leitura": "sim",
+  "conta": {
+   "B": [
+    96,
+    98
+   ],
+   "D": [
+    96,
+    98
+   ]
+  }
+ },
+ "O 1 de 20 da segunda série": {
+  "leitura": "não reproduzido: continua sem causa",
+  "conta": [
+   6,
+   7,
+   4,
+   8,
+   4
+  ]
+ },
+ "erros_da_previsao": []
+}

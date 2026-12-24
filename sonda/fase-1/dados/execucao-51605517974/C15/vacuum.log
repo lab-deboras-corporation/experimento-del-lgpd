@@ -1,0 +1,29 @@
+INFO:  vacuuming "postgres.public.doc"
+INFO:  launched 1 parallel vacuum worker for index vacuuming (planned: 1)
+INFO:  finished vacuuming "postgres.public.doc": index scans: 1
+pages: 0 removed, 283312 remain, 92322 scanned (32.59% of total), 0 eagerly scanned
+tuples: 9986 removed, 1001238 remain, 0 are dead but not yet removable
+removable cutoff: 782, which was 0 XIDs old when operation ended
+frozen: 9886 pages from table (3.49% of total) had 35551 tuples frozen
+visibility map: 9886 pages set all-visible, 9886 pages set all-frozen (0 were all-visible)
+index scan needed: 9886 pages from table (3.49% of total) had 10000 dead item identifiers removed
+index "doc_pkey": pages: 4805 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+index "doc_hnsw": pages: 200001 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+avg read rate: 1598.952 MB/s, avg write rate: 2.508 MB/s
+buffer usage: 496390720 hits, 1352132166 reads, 2120720 dirtied
+WAL usage: 2200236 records, 751868 full page images, 5445933525 bytes, 15776 buffers full
+system usage: CPU: user: 1.26 s, system: 0.16 s, elapsed: 6606.53 s
+INFO:  vacuuming "postgres.pg_toast.pg_toast_16796"
+INFO:  finished vacuuming "postgres.pg_toast.pg_toast_16796": index scans: 0
+pages: 0 removed, 0 remain, 0 scanned (100.00% of total), 0 eagerly scanned
+tuples: 0 removed, 0 remain, 0 are dead but not yet removable
+removable cutoff: 782, which was 0 XIDs old when operation ended
+new relfrozenxid: 782, which is 11 XIDs ahead of previous value
+frozen: 0 pages from table (100.00% of total) had 0 tuples frozen
+visibility map: 0 pages set all-visible, 0 pages set all-frozen (0 were all-visible)
+index scan not needed: 0 pages from table (100.00% of total) had 0 dead item identifiers removed
+avg read rate: 198.623 MB/s, avg write rate: 0.000 MB/s
+buffer usage: 9 hits, 3 reads, 0 dirtied
+WAL usage: 1 records, 0 full page images, 258 bytes, 0 buffers full
+system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+VACUUM

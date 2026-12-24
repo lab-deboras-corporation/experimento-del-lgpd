@@ -1,0 +1,30 @@
+INFO:  vacuuming "postgres.public.doc"
+INFO:  launched 1 parallel vacuum worker for index vacuuming (planned: 1)
+INFO:  finished vacuuming "postgres.public.doc": index scans: 1
+pages: 0 removed, 283520 remain, 283520 scanned (100.00% of total), 0 eagerly scanned
+tuples: 9991 removed, 1000000 remain, 0 are dead but not yet removable
+removable cutoff: 783, which was 0 XIDs old when operation ended
+new relfrozenxid: 756, which is 1 XIDs ahead of previous value
+frozen: 9862 pages from table (3.48% of total) had 35475 tuples frozen
+visibility map: 283499 pages set all-visible, 9862 pages set all-frozen (0 were all-visible)
+index scan needed: 9867 pages from table (3.48% of total) had 10005 dead item identifiers removed
+index "doc_pkey": pages: 4837 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+index "doc_hnsw": pages: 200002 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+avg read rate: 2293.022 MB/s, avg write rate: 4.036 MB/s
+buffer usage: 499468118 hits, 1358882459 reads, 2391813 dirtied
+WAL usage: 2472326 records, 929577 full page images, 6365011737 bytes, 10524 buffers full
+system usage: CPU: user: 9.50 s, system: 0.93 s, elapsed: 4629.81 s
+INFO:  vacuuming "postgres.pg_toast.pg_toast_16796"
+INFO:  finished vacuuming "postgres.pg_toast.pg_toast_16796": index scans: 0
+pages: 0 removed, 0 remain, 0 scanned (100.00% of total), 0 eagerly scanned
+tuples: 0 removed, 0 remain, 0 are dead but not yet removable
+removable cutoff: 783, which was 0 XIDs old when operation ended
+new relfrozenxid: 783, which is 28 XIDs ahead of previous value
+frozen: 0 pages from table (100.00% of total) had 0 tuples frozen
+visibility map: 0 pages set all-visible, 0 pages set all-frozen (0 were all-visible)
+index scan not needed: 0 pages from table (100.00% of total) had 0 dead item identifiers removed
+avg read rate: 98.270 MB/s, avg write rate: 24.568 MB/s
+buffer usage: 22 hits, 4 reads, 1 dirtied
+WAL usage: 2 records, 1 full page images, 1376 bytes, 0 buffers full
+system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+VACUUM
