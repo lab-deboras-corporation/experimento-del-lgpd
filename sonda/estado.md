@@ -6,10 +6,14 @@ Roteiro e regras de método: [issue 1](https://github.com/lab-deboras-corporatio
 
 | Fase | Situação |
 |---|---|
-| 0 | Régua mesclada ([PR 3](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/3)). Workflow e executor em `sonda/fase-0/`; rodada em andamento no Actions. |
+| 0 | **Passou nos critérios da régua; falta o merge.** Régua no [PR 3](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/3); workflow, executor e [resultado](fase-0/resultado.md) no [PR 5](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/5); [execução 51490471131](https://github.com/lab-deboras-corporation/experimento-del-lgpd/actions/runs/51490471131) |
 | 1 a 4 | Não começaram |
 
-**O que falta na fase 0:** o resultado em `sonda/fase-0/resultado.md`, com os dados brutos e os resumos SHA-256 ao lado; o merge; e o Actions verde no `main`.
+**O que falta na fase 0:** o merge do PR 5 e o Actions verde no `main`. O merge dispara as rodadas de novo, por cerca de 2 h 20 min: é a execução de confirmação que a régua prevê, e os dados dela também são publicados. Ela terá um registro completo próprio de 1 milhão de linhas; o da primeira ficou incompleto, porque o artefato foi apagado por engano.
+
+**Para a fase 1:** a escala de 1 milhão coube no runner. A `pageinspect` 1.13 está na imagem.
+
+**Decisões em aberto, que não travam a fase 1:** publicar as migrações originais ([issue 2](https://github.com/lab-deboras-corporation/experimento-del-lgpd/issues/2)) e a errata do README do pacote ([issue 4](https://github.com/lab-deboras-corporation/experimento-del-lgpd/issues/4)).
 
 **Testes do executor, que não contam como rodada:** feitos no contêiner da sessão com a semente 8 e 10 ou 20 mil linhas, para achar defeito no executor antes da primeira rodada. A imagem usada foi equivalente à de `publico/scripts/imagem/` (mesma base, mesmo pacote do `pg_repack`), porque o build daqui não tem DNS. O `Dockerfile` como publicado só é montado no Actions.
 
