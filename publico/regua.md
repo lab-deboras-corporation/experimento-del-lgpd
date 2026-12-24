@@ -165,6 +165,7 @@ O `publico/README.md` não basta para rodar o script nesta imagem e em Linux. S�
 2. **Gerador.** É o do README, com o número de linhas e a semente como parâmetros.
 3. **Subida do banco.** As instruções do README são para outra imagem, que se inicializa sozinha. Nesta, o workflow faz o `initdb` (usuário `postgres`, autenticação `trust`), libera a conexão vinda do host, define `listen_addresses` e `PGDATA`, publica a porta só em 127.0.0.1 e cria o banco `diag`.
 4. **Log do servidor** com `log_min_messages=info`, para guardar as mensagens que o script filtra.
+5. **Leitura do controle negativo.** O script passa pelos quatro momentos sem parar, então um desvio na chamada do `python3` entrega os mesmos bytes a uma segunda execução do `sonda.py`, que procura os negativos. O script e o `sonda.py` não mudam.
 
 **Configuração.** A do README: `full_page_writes=off`, `max_wal_size=4GB`, `maintenance_work_mem=2GB`, `--shm-size=2g`; índice com `m` 24 e `ef_construction` 200. O resto fica no padrão do 18.7.
 
@@ -188,8 +189,9 @@ A fase passa se todos passam, nas cinco execuções:
    - do VACUUM, a linha `tuples:` da tabela, com remoções, e a linha do índice `doc_hnsw`;
    - do VACUUM FULL, o arquivo da tabela e o do índice (`pg_relation_filepath`) diferentes dos lidos antes do script.
 4. **Controles.** 5 de 5 na tabela e no índice, nos quatro momentos. Se faltar algum, a leitura não vale, a execução reprova e as que ainda não começaram não começam. O script só para sozinho na leitura de antes do esquecimento; nas outras três, o workflow confere depois do ensaio.
-5. **Sondas antes do esquecimento.** 20 de 20 na tabela e no índice.
-6. **Registro.** Todos os campos do registro obrigatório estão presentes.
+5. **Controle negativo.** 20 ids no mesmo formato, com os vetores deles, saídos do mesmo gerador com a semente 9, que nunca é carregada em nenhuma execução (linhas 1 a 20). A sonda procura a assinatura do vetor, como faz com os demais; a do índice é normalizada pelo próprio banco, sem gravar nada. Têm de dar **0 de 20 na tabela, no índice e no WAL, nos quatro momentos**. Se algum aparecer, a leitura não vale, a execução reprova e as que ainda não começaram não começam. As 12 leituras negativas leem o mesmo número de bytes que as do script e procuram também os 5 controles positivos, que têm de dar o mesmo resultado nas duas: um zero de leitura que não funcionou não vale. A exceção do WAL, abaixo, não se aplica aos negativos.
+6. **Sondas antes do esquecimento.** 20 de 20 na tabela e no índice.
+7. **Registro.** Todos os campos do registro obrigatório estão presentes.
 
 **No WAL, exceção à regra 2 da frente (controle positivo obrigatório).** Com menos de 5 de 5 controles, sonda achada é publicada como mínimo ("pelo menos N de 20"), e zero sonda sai como "sem conclusão", nunca como zero. Não reprova nem para a rodada: o WAL recicla segmentos, e os controles podem sair dele sem defeito da sonda. Leitura com zero bytes é falha e reprova pelo critério 3.
 
@@ -199,7 +201,7 @@ A fase passa se todos passam, nas cinco execuções:
 
 Não reprova a fase; decide a escala da fase 1. As réguas das fases 2 e 3 decidem a delas, porque backup e réplica gastam mais disco.
 
-- **Cabe:** cumpre os critérios 3 a 5, e o ensaio inteiro (carga, índice e script) leva até 5 h 30 min.
+- **Cabe:** cumpre os critérios 3 a 6, e o ensaio inteiro (carga, índice e script) leva até 5 h 30 min.
 - **Não cabe:** passa desse tempo, ou falha por disco ou memória. A escala desce para a primeira que couber entre 500 mil, 250 mil e 100 mil linhas, com o limite declarado.
 - **Sem conclusão:** falha por outro motivo. A causa é registrada, e a escala não fica decidida.
 
