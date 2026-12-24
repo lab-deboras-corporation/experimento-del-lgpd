@@ -1,0 +1,82 @@
+{
+ "tipo": "capacidade",
+ "falhas": {},
+ "diferencas_de_versao": [],
+ "contagens": {
+  "antes-heap": "20 de 20 (5/5)",
+  "antes-hnsw": "20 de 20 (5/5)",
+  "antes-pg_wal": "19 de 20 (5/5)",
+  "depois-update-heap": "20 de 20 (5/5)",
+  "depois-update-hnsw": "20 de 20 (5/5)",
+  "depois-update-pg_wal": "19 de 20 (5/5)",
+  "depois-vacuum-heap": "7 de 20 (5/5)",
+  "depois-vacuum-hnsw": "0 de 20 (5/5)",
+  "depois-vacuum-pg_wal": "pelo menos 19 de 20 (4/5)",
+  "depois-vacuum-full-heap": "0 de 20 (5/5)",
+  "depois-vacuum-full-hnsw": "0 de 20 (5/5)",
+  "depois-vacuum-full-pg_wal": "0 de 20 (5/5)"
+ },
+ "registro": {
+  "semente": "6",
+  "linhas": "1000000",
+  "entrada_sha256": [
+   "52e93f8153c36730a93d1274c7fff1e66031413b76de4990f7b1f0d647eb20df  vetores-000.f16",
+   "7f9396c4528b9a38765a1aa36295e19cee2b18734bb0f1a1f4ddd51bb8709235  ids-000.txt"
+  ],
+  "runner": {
+   "imagem": "ubuntu24 20261129.29.1",
+   "cpus": "4",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "memoria_kb": "16078396",
+   "kernel": "7.0.0-1018-aws",
+   "docker": "28.0.4",
+   "python": "Python 3.12.3",
+   "numpy": "2.5.5",
+   "psql": "psql (PostgreSQL) 16.16 (Ubuntu 16.16-1.pgdg24.04+1)",
+   "imagem_postgres": "sha256:64a3eba0f5c18e0b5c0bd5624a942cf465c2153ed1c7c214ffcc1399f96edc99"
+  },
+  "postgres": {
+   "server_version": "18.7 (Debian 18.7-1.pgdg13+2)",
+   "extensao plpgsql": "1.0",
+   "extensao vector": "0.8.7",
+   "extensao pg_repack": "1.5.3",
+   "extensao pageinspect": "1.13",
+   "fillfactor doc": "100 (padrão)",
+   "slots de replicação": "0",
+   "autovacuum": "on",
+   "checkpoint_timeout": "300 s",
+   "data_checksums": "on",
+   "full_page_writes": "off",
+   "maintenance_work_mem": "2097152 kB",
+   "max_parallel_maintenance_workers": "2",
+   "max_wal_size": "4096 MB",
+   "min_wal_size": "80 MB",
+   "shared_buffers": "16384 8kB",
+   "wal_compression": "off",
+   "wal_level": "replica"
+  },
+  "opcoes_vacuum": [
+   "vacuum (verbose, index_cleanup on) doc",
+   "vacuum (full) doc"
+  ],
+  "tempos": {
+   "carga_s": 149.0,
+   "indice_s": 1789.5,
+   "vacuum_analyze_s": 5.2,
+   "vacuum_s": 5250.97,
+   "vacuum_full_s": 1764.16,
+   "imagem_s": 15,
+   "total_s": 9112
+  },
+  "tabela_e_indice_bytes_antes": "1171095552|1638408192",
+  "tabela_e_indice_bytes_depois": "1158594560|1622024192",
+  "disco_livre_kb": {
+   "antes": 91505152,
+   "depois": 86305360,
+   "menor": 83612820
+  },
+  "memoria_disponivel_menor_kb": 11715104
+ },
+ "leitura": "cabe",
+ "motivo": ""
+}

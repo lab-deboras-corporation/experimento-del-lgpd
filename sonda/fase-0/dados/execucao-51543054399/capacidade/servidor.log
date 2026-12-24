@@ -1,0 +1,122 @@
+2026-12-24 08:13:05.400 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-24 08:13:05.400 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-24 08:13:05.400 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-24 08:13:05.400 UTC [1] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5432"
+2026-12-24 08:13:05.402 UTC [25] LOG:  database system was shut down at 2026-12-24 08:13:05 UTC
+2026-12-24 08:13:05.404 UTC [1] LOG:  database system is ready to accept connections
+2026-12-24 08:13:06.365 UTC [32] NOTICE:  extension "vector" already exists, skipping
+2026-12-24 08:16:25.524 UTC [42] LOG:  skipping vacuum of "doc" --- lock not available
+2026-12-24 08:17:25.543 UTC [45] LOG:  skipping vacuum of "doc" --- lock not available
+2026-12-24 08:18:05.281 UTC [23] LOG:  checkpoint starting: time
+2026-12-24 08:18:25.562 UTC [48] LOG:  skipping vacuum of "doc" --- lock not available
+2026-12-24 08:19:25.581 UTC [51] LOG:  skipping vacuum of "doc" --- lock not available
+2026-12-24 08:20:25.601 UTC [54] LOG:  skipping vacuum of "doc" --- lock not available
+2026-12-24 08:21:25.619 UTC [57] LOG:  skipping vacuum of "doc" --- lock not available
+2026-12-24 08:22:25.638 UTC [60] LOG:  skipping vacuum of "doc" --- lock not available
+2026-12-24 08:22:35.073 UTC [23] LOG:  checkpoint complete: wrote 6712 buffers (41.0%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 68 recycled; write=269.780 s, sync=0.007 s, total=269.792 s; sync files=319, longest=0.004 s, average=0.001 s; distance=1120574 kB, estimate=1120574 kB; lsn=0/45F155C8, redo lsn=0/45E03418
+2026-12-24 08:23:05.103 UTC [23] LOG:  checkpoint starting: time
+2026-12-24 08:23:25.657 UTC [63] LOG:  skipping vacuum of "doc" --- lock not available
+2026-12-24 08:24:25.677 UTC [66] LOG:  skipping vacuum of "doc" --- lock not available
+2026-12-24 08:25:25.696 UTC [69] LOG:  skipping vacuum of "doc" --- lock not available
+2026-12-24 08:26:25.715 UTC [72] LOG:  skipping vacuum of "doc" --- lock not available
+2026-12-24 08:27:25.735 UTC [75] LOG:  skipping vacuum of "doc" --- lock not available
+2026-12-24 08:27:35.052 UTC [23] LOG:  checkpoint complete: wrote 463 buffers (2.8%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=269.948 s, sync=0.001 s, total=269.949 s; sync files=1, longest=0.001 s, average=0.001 s; distance=1209 kB, estimate=1008637 kB; lsn=0/46027060, redo lsn=0/45F318B0
+2026-12-24 08:28:05.082 UTC [23] LOG:  checkpoint starting: time
+2026-12-24 08:28:25.754 UTC [78] LOG:  skipping vacuum of "doc" --- lock not available
+2026-12-24 08:29:25.774 UTC [81] LOG:  skipping vacuum of "doc" --- lock not available
+2026-12-24 08:30:25.792 UTC [84] LOG:  skipping vacuum of "doc" --- lock not available
+2026-12-24 08:31:25.811 UTC [87] LOG:  skipping vacuum of "doc" --- lock not available
+2026-12-24 08:32:25.837 UTC [90] LOG:  skipping vacuum of "doc" --- lock not available
+2026-12-24 08:32:35.036 UTC [23] LOG:  checkpoint complete: wrote 32 buffers (0.2%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=269.948 s, sync=0.005 s, total=269.954 s; sync files=1, longest=0.005 s, average=0.005 s; distance=1094 kB, estimate=907883 kB; lsn=0/46130C58, redo lsn=0/460433D8
+2026-12-24 08:33:05.066 UTC [23] LOG:  checkpoint starting: time
+2026-12-24 08:33:25.849 UTC [93] LOG:  skipping vacuum of "doc" --- lock not available
+2026-12-24 08:34:25.868 UTC [96] LOG:  skipping vacuum of "doc" --- lock not available
+2026-12-24 08:35:25.887 UTC [99] LOG:  skipping vacuum of "doc" --- lock not available
+2026-12-24 08:36:25.907 UTC [102] LOG:  skipping vacuum of "doc" --- lock not available
+2026-12-24 08:37:25.926 UTC [105] LOG:  skipping vacuum of "doc" --- lock not available
+2026-12-24 08:37:35.044 UTC [23] LOG:  checkpoint complete: wrote 2271 buffers (13.9%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=269.970 s, sync=0.003 s, total=269.978 s; sync files=1, longest=0.003 s, average=0.003 s; distance=1054 kB, estimate=817200 kB; lsn=0/462334D0, redo lsn=0/4614AD38
+2026-12-24 08:38:05.073 UTC [23] LOG:  checkpoint starting: time
+2026-12-24 08:38:25.945 UTC [108] LOG:  skipping vacuum of "doc" --- lock not available
+2026-12-24 08:39:25.964 UTC [111] LOG:  skipping vacuum of "doc" --- lock not available
+2026-12-24 08:40:25.984 UTC [114] LOG:  skipping vacuum of "doc" --- lock not available
+2026-12-24 08:41:26.004 UTC [117] LOG:  skipping vacuum of "doc" --- lock not available
+2026-12-24 08:42:26.025 UTC [120] LOG:  skipping vacuum of "doc" --- lock not available
+2026-12-24 08:42:35.061 UTC [23] LOG:  checkpoint complete: wrote 3245 buffers (19.8%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=269.987 s, sync=0.001 s, total=269.988 s; sync files=2, longest=0.001 s, average=0.001 s; distance=1033 kB, estimate=735583 kB; lsn=0/4632D1C8, redo lsn=0/4624D400
+2026-12-24 08:43:05.091 UTC [23] LOG:  checkpoint starting: time
+2026-12-24 08:43:26.043 UTC [123] LOG:  skipping vacuum of "doc" --- lock not available
+2026-12-24 08:44:26.062 UTC [126] LOG:  skipping vacuum of "doc" --- lock not available
+2026-12-24 08:45:26.083 UTC [129] LOG:  skipping vacuum of "doc" --- lock not available
+2026-12-24 08:45:37.341 UTC [23] LOG:  checkpoint complete: wrote 27 buffers (0.2%), wrote 0 SLRU buffers; 1 WAL file(s) added, 0 removed, 0 recycled; write=147.000 s, sync=5.173 s, total=152.250 s; sync files=5, longest=3.018 s, average=1.035 s; distance=994 kB, estimate=662124 kB; lsn=0/9BDF7108, redo lsn=0/46345D30
+2026-12-24 08:45:37.341 UTC [23] LOG:  checkpoint starting: immediate force wait
+2026-12-24 08:45:37.829 UTC [23] LOG:  checkpoint complete: wrote 12916 buffers (78.8%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 85 recycled; write=0.039 s, sync=0.440 s, total=0.488 s; sync files=17, longest=0.438 s, average=0.026 s; distance=1403589 kB, estimate=1403589 kB; lsn=0/9BDF71D8, redo lsn=0/9BDF7180
+2026-12-24 08:46:08.899 UTC [23] LOG:  checkpoint starting: immediate force wait
+2026-12-24 08:46:08.998 UTC [23] LOG:  checkpoint complete: wrote 13228 buffers (80.7%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.046 s, sync=0.053 s, total=0.099 s; sync files=8, longest=0.041 s, average=0.007 s; distance=1486 kB, estimate=1263378 kB; lsn=0/9BF6AD00, redo lsn=0/9BF6ACA8
+2026-12-24 08:46:40.328 UTC [362] INFO:  vacuuming "diag.public.doc"
+2026-12-24 08:46:40.503 UTC [362] INFO:  launched 1 parallel vacuum worker for index vacuuming (planned: 1)
+2026-12-24 08:46:40.503 UTC [362] CONTEXT:  while scanning relation "public.doc"
+2026-12-24 08:51:08.068 UTC [23] LOG:  checkpoint starting: time
+2026-12-24 08:51:11.600 UTC [23] LOG:  checkpoint complete: wrote 2 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=3.506 s, sync=0.026 s, total=3.533 s; sync files=5, longest=0.014 s, average=0.006 s; distance=8045 kB, estimate=1137845 kB; lsn=0/9C75CD90, redo lsn=0/9C746388
+2026-12-24 08:56:08.475 UTC [23] LOG:  checkpoint starting: time
+2026-12-24 08:56:12.405 UTC [23] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=3.907 s, sync=0.022 s, total=3.930 s; sync files=2, longest=0.014 s, average=0.011 s; distance=7447 kB, estimate=1024805 kB; lsn=0/9CEA4930, redo lsn=0/9CE8C1F0
+2026-12-24 09:01:08.440 UTC [23] LOG:  checkpoint starting: time
+2026-12-24 09:01:13.562 UTC [23] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=5.110 s, sync=0.013 s, total=5.123 s; sync files=2, longest=0.007 s, average=0.007 s; distance=7767 kB, estimate=923101 kB; lsn=0/9D642BB0, redo lsn=0/9D621FD8
+2026-12-24 09:06:08.452 UTC [23] LOG:  checkpoint starting: time
+2026-12-24 09:06:13.064 UTC [23] LOG:  checkpoint complete: wrote 1 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=4.608 s, sync=0.004 s, total=4.613 s; sync files=2, longest=0.002 s, average=0.002 s; distance=7867 kB, estimate=831578 kB; lsn=0/9DDEFCA0, redo lsn=0/9DDD0C90
+2026-12-24 09:11:08.322 UTC [23] LOG:  checkpoint starting: time
+2026-12-24 09:11:12.163 UTC [23] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=3.807 s, sync=0.034 s, total=3.841 s; sync files=2, longest=0.023 s, average=0.017 s; distance=7997 kB, estimate=749220 kB; lsn=0/9E5B8498, redo lsn=0/9E5A0350
+2026-12-24 09:16:08.324 UTC [23] LOG:  checkpoint starting: time
+2026-12-24 09:16:13.564 UTC [23] LOG:  checkpoint complete: wrote 2 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=5.208 s, sync=0.031 s, total=5.240 s; sync files=2, longest=0.022 s, average=0.016 s; distance=8202 kB, estimate=675118 kB; lsn=0/9EDC9508, redo lsn=0/9EDA2CC8
+2026-12-24 09:21:08.542 UTC [23] LOG:  checkpoint starting: time
+2026-12-24 09:21:13.876 UTC [23] LOG:  checkpoint complete: wrote 2 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 1 removed, 0 recycled; write=5.308 s, sync=0.024 s, total=5.335 s; sync files=2, longest=0.015 s, average=0.012 s; distance=8599 kB, estimate=608466 kB; lsn=0/9F62F800, redo lsn=0/9F608B10
+2026-12-24 09:26:08.170 UTC [23] LOG:  checkpoint starting: time
+2026-12-24 09:26:11.983 UTC [23] LOG:  checkpoint complete: wrote 2 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=3.807 s, sync=0.006 s, total=3.813 s; sync files=2, longest=0.004 s, average=0.003 s; distance=8907 kB, estimate=548510 kB; lsn=0/9FED9F78, redo lsn=0/9FEBBAB0
+2026-12-24 09:31:08.668 UTC [23] LOG:  checkpoint starting: time
+2026-12-24 09:31:13.619 UTC [23] LOG:  checkpoint complete: wrote 1 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 1 removed, 0 recycled; write=4.909 s, sync=0.041 s, total=4.951 s; sync files=2, longest=0.024 s, average=0.021 s; distance=8764 kB, estimate=494536 kB; lsn=0/A076C5B0, redo lsn=0/A074AB48
+2026-12-24 09:36:08.690 UTC [23] LOG:  checkpoint starting: time
+2026-12-24 09:36:14.230 UTC [23] LOG:  checkpoint complete: wrote 2 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=5.509 s, sync=0.030 s, total=5.540 s; sync files=2, longest=0.020 s, average=0.015 s; distance=8846 kB, estimate=445967 kB; lsn=0/A101AC88, redo lsn=0/A0FEE5D8
+2026-12-24 09:41:08.456 UTC [23] LOG:  checkpoint starting: time
+2026-12-24 09:41:13.587 UTC [23] LOG:  checkpoint complete: wrote 2 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 1 removed, 0 recycled; write=5.109 s, sync=0.021 s, total=5.132 s; sync files=2, longest=0.014 s, average=0.011 s; distance=9250 kB, estimate=402295 kB; lsn=0/A1920178, redo lsn=0/A18F6E50
+2026-12-24 09:46:08.345 UTC [23] LOG:  checkpoint starting: time
+2026-12-24 09:46:12.868 UTC [23] LOG:  checkpoint complete: wrote 2 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 1 removed, 0 recycled; write=4.507 s, sync=0.014 s, total=4.524 s; sync files=2, longest=0.009 s, average=0.007 s; distance=9350 kB, estimate=363000 kB; lsn=0/A223C758, redo lsn=0/A2218760
+2026-12-24 09:51:08.321 UTC [23] LOG:  checkpoint starting: time
+2026-12-24 09:51:12.074 UTC [23] LOG:  checkpoint complete: wrote 2 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=3.706 s, sync=0.046 s, total=3.753 s; sync files=2, longest=0.032 s, average=0.023 s; distance=9627 kB, estimate=327663 kB; lsn=0/A2B9DFC8, redo lsn=0/A2B7F648
+2026-12-24 09:56:08.237 UTC [23] LOG:  checkpoint starting: time
+2026-12-24 09:56:12.379 UTC [23] LOG:  checkpoint complete: wrote 2 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 1 removed, 0 recycled; write=4.108 s, sync=0.034 s, total=4.143 s; sync files=2, longest=0.023 s, average=0.017 s; distance=9841 kB, estimate=295881 kB; lsn=0/A353F5E8, redo lsn=0/A351BB78
+2026-12-24 10:01:08.271 UTC [23] LOG:  checkpoint starting: time
+2026-12-24 10:01:14.713 UTC [23] LOG:  checkpoint complete: wrote 2 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=6.410 s, sync=0.032 s, total=6.442 s; sync files=2, longest=0.024 s, average=0.016 s; distance=9858 kB, estimate=267279 kB; lsn=0/A3EF45F8, redo lsn=0/A3EBC418
+2026-12-24 10:06:08.295 UTC [23] LOG:  checkpoint starting: time
+2026-12-24 10:06:13.017 UTC [23] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 1 removed, 0 recycled; write=4.708 s, sync=0.014 s, total=4.723 s; sync files=2, longest=0.009 s, average=0.007 s; distance=10066 kB, estimate=241557 kB; lsn=0/A48B7F70, redo lsn=0/A4890D20
+2026-12-24 10:11:08.292 UTC [23] LOG:  checkpoint starting: time
+2026-12-24 10:11:13.805 UTC [23] LOG:  checkpoint complete: wrote 1 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 1 removed, 0 recycled; write=5.509 s, sync=0.003 s, total=5.514 s; sync files=2, longest=0.002 s, average=0.002 s; distance=9499 kB, estimate=218351 kB; lsn=0/A5205118, redo lsn=0/A51D7C08
+2026-12-24 10:14:11.281 UTC [362] INFO:  finished vacuuming "diag.public.doc": index scans: 1
+	pages: 0 removed, 142912 remain, 96533 scanned (67.55% of total), 0 eagerly scanned
+	tuples: 10000 removed, 999872 remain, 0 are dead but not yet removable
+	removable cutoff: 774, which was 0 XIDs old when operation ended
+	frozen: 0 pages from table (0.00% of total) had 0 tuples frozen
+	visibility map: 9688 pages set all-visible, 0 pages set all-frozen (0 were all-visible)
+	index scan needed: 9688 pages from table (6.78% of total) had 10000 dead item identifiers removed
+	index "doc_pkey": pages: 3853 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+	index "doc_hnsw": pages: 200001 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+	avg read rate: 2031.670 MB/s, avg write rate: 3.149 MB/s
+	buffer usage: 502154834 hits, 1365530227 reads, 2116621 dirtied
+	WAL usage: 2196834 records, 0 full page images, 165303699 bytes, 118 buffers full
+	system usage: CPU: user: 0.20 s, system: 0.05 s, elapsed: 5250.95 s
+2026-12-24 10:14:11.282 UTC [362] INFO:  vacuuming "diag.pg_toast.pg_toast_16797"
+2026-12-24 10:14:11.282 UTC [362] INFO:  finished vacuuming "diag.pg_toast.pg_toast_16797": index scans: 0
+	pages: 0 removed, 0 remain, 0 scanned (100.00% of total), 0 eagerly scanned
+	tuples: 0 removed, 0 remain, 0 are dead but not yet removable
+	removable cutoff: 774, which was 0 XIDs old when operation ended
+	new relfrozenxid: 774, which is 3 XIDs ahead of previous value
+	frozen: 0 pages from table (100.00% of total) had 0 tuples frozen
+	visibility map: 0 pages set all-visible, 0 pages set all-frozen (0 were all-visible)
+	index scan not needed: 0 pages from table (100.00% of total) had 0 dead item identifiers removed
+	avg read rate: 505.515 MB/s, avg write rate: 0.000 MB/s
+	buffer usage: 22 hits, 11 reads, 0 dirtied
+	WAL usage: 1 records, 0 full page images, 258 bytes, 0 buffers full
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-24 10:14:11.303 UTC [23] LOG:  checkpoint starting: immediate force wait
+2026-12-24 10:14:11.426 UTC [23] LOG:  checkpoint complete: wrote 9708 buffers (59.3%), wrote 0 SLRU buffers; 0 WAL file(s) added, 1 removed, 0 recycled; write=0.035 s, sync=0.086 s, total=0.123 s; sync files=7, longest=0.035 s, average=0.013 s; distance=20073 kB, estimate=198524 kB; lsn=0/A6572348, redo lsn=0/A65722F0
+2026-12-24 10:19:11.526 UTC [23] LOG:  checkpoint starting: time
+2026-12-24 10:19:14.442 UTC [23] LOG:  checkpoint complete: wrote 29 buffers (0.2%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 66 recycled; write=2.909 s, sync=0.001 s, total=2.916 s; sync files=27, longest=0.001 s, average=0.001 s; distance=1076905 kB, estimate=1076905 kB; lsn=0/E811CC00, redo lsn=0/E811CA70
+2026-12-24 10:44:04.706 UTC [23] LOG:  checkpoint starting: immediate force wait
+2026-12-24 10:44:11.227 UTC [23] LOG:  checkpoint complete: wrote 16236 buffers (99.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 84 recycled; write=0.047 s, sync=6.467 s, total=6.522 s; sync files=8, longest=3.850 s, average=0.809 s; distance=1380343 kB, estimate=1380343 kB; lsn=1/3C51A730, redo lsn=1/3C51A6D8

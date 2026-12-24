@@ -6,12 +6,17 @@ Roteiro e regras de método: [issue 1](https://github.com/lab-deboras-corporatio
 
 | Fase | Situação |
 |---|---|
-| 0 | **Passou nos critérios da régua; falta o merge.** Régua no [PR 3](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/3); workflow, executor e [resultado](fase-0/resultado.md) no [PR 5](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/5); [execução 51490471131](https://github.com/lab-deboras-corporation/experimento-del-lgpd/actions/runs/51490471131) |
+| 0 | **Passou, com a confirmação verde no `main`.** Régua no [PR 3](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/3); workflow, executor e [resultado](fase-0/resultado.md) no [PR 5](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/5); [execução que conta](https://github.com/lab-deboras-corporation/experimento-del-lgpd/actions/runs/51490471131) e [confirmação](https://github.com/lab-deboras-corporation/experimento-del-lgpd/actions/runs/51543054399) |
 | 1 a 4 | Não começaram |
 
-**O que falta na fase 0:** o merge do PR 5 e o Actions verde no `main`. O merge dispara as rodadas de novo, por cerca de 2 h 20 min: é a execução de confirmação que a régua prevê, e os dados dela também são publicados. Ela terá um registro completo próprio de 1 milhão de linhas; o da primeira ficou incompleto, porque o artefato foi apagado por engano.
+**O que falta na fase 0:** só o merge do PR que traz os dados da confirmação. Ele não dispara rodada nova.
 
-**Para a fase 1:** a escala de 1 milhão coube no runner. A `pageinspect` 1.13 está na imagem.
+**Para a fase 1:**
+
+- A escala de 1 milhão coube no runner nas duas rodadas (2 h 19 min e 2 h 32 min, contra o limite de 5 h 30 min).
+- A `pageinspect` 1.13 está na imagem.
+- Com a mesma semente, o resto na tabela se repete. Cinco execuções só valem como cinco amostras se cada uma tiver a própria semente.
+- O runner sorteado varia em CPU e memória, então tempo de uma execução não se compara com o de outra sem olhar o `runner.txt`.
 
 **Decisões em aberto, que não travam a fase 1:** publicar as migrações originais ([issue 2](https://github.com/lab-deboras-corporation/experimento-del-lgpd/issues/2)) e a errata do README do pacote ([issue 4](https://github.com/lab-deboras-corporation/experimento-del-lgpd/issues/4)).
 
