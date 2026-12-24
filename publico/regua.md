@@ -214,3 +214,130 @@ Não reprova a fase; decide a escala da fase 1. As réguas das fases 2 e 3 decid
 - **Logs:** o do script e o do servidor, publicados também quando a execução falha.
 
 **Limite declarado.** Com 100 mil linhas e 10% esquecidos, as contagens de resto não se comparam com as do artigo (1% de 5 milhões).
+
+## Frente "sonda de esquecimento", fase 1: por que o resto na tabela variou de 1 a 20 de 20?
+
+Escrita em 24/12/2026, antes de qualquer rodada da fase 1. Vale a partir do merge do PR que a acrescenta; o merge aprova também as escolhas declaradas abaixo.
+
+**Pergunta.** Na seção 5.3 do artigo, o resto na tabela depois do VACUUM foi de 1 de 20 numa série e de 20 de 20 em outra, sem causa confirmada. A marca gravada no texto antes do esquecimento explica a diferença? E por qual mecanismo?
+
+### O que já se sabia ao escrever esta régua
+
+A hipótese do mecanismo não nasceu às cegas. Depois da fase 0, uma conta sobre os dados publicados dela, sem rodada nova, previu as seis contagens de resto na tabela só pela posição da linha na página: 2, 6, 4, 6, 4 e 7 de 20, iguais às observadas (`sonda/fase-1/previsao-fase-0.py`). Essa conta foi feita **depois** de ver o resultado e não vale como prova. A fase 1 a testa com sementes, tabela e preparação novas, e com a previsão gravada antes do VACUUM.
+
+Dois registros da terceira série também já apontam uma direção: com a marca, o vetor e o texto marcado aparecem 33 vezes cada, antes e depois do VACUUM, o que pesa contra H3, abaixo; e a base recriada, sem marca, deu 4 de 20.
+
+**O que H2 espera**, por uma conta sem banco que imita as páginas desta tabela (`sonda/fase-1/previsao-celulas.py`):
+
+| | Sem marca (A e C) | Com marca (B e D) |
+|---|---|---|
+| Sondas com resto, de 20 | cerca de 6 | 19 ou 20 |
+| Cópias que sobram e são anteriores à marca | não se aplica | cerca de 2% |
+
+Ou seja, espera-se H1 e H2 confirmadas e H3 descartada. Se sair diferente, é a hipótese que está errada, e o resultado é publicado como saiu.
+
+### Hipóteses
+
+- **H1, a marca.** Gravar a marca no texto das sondas antes do esquecimento aumenta o resto na tabela depois do VACUUM.
+- **H2, a posição.** O VACUUM só apaga os bytes que uma linha viva passa a ocupar quando a página é compactada. Uma cópia sobra quando nenhuma linha viva vai parar em cima dela. Se H2 vale, a marca aumenta o resto porque depois da versão marcada só costumam vir versões anuladas, pequenas demais para alcançar o vetor.
+- **H3, a geração morta.** É a hipótese como a seção 5.3 a escreveu: o resto vem das versões mortas que a marca deixou, isto é, das versões **anteriores** à marca.
+
+### Desenho
+
+Quatro células, dois fatores:
+
+| | Sem marca | Com marca |
+|---|---|---|
+| **Sem `VACUUM ANALYZE` antes** | A | B |
+| **Com `VACUUM ANALYZE` antes** | C | D |
+
+Cinco execuções por célula, com as sementes 11 a 15: vinte execuções. A mesma semente dá os mesmos dados e as mesmas 20 sondas nas quatro células, então a comparação é feita dentro da semente. São cinco conjuntos de sondas, e não vinte.
+
+Passos de cada execução, em contêiner e `initdb` novos, na imagem de `scripts/imagem/`:
+
+1. **Carga** de 1 milhão de linhas em `doc (id uuid, texto text, v halfvec(512))`, com chave primária em `id`. O texto é sintético, de letras de a a z sem acento, com tamanho uniforme entre 200 e 900, para a linha caber na página sem ir para a área TOAST e dar cerca de 3,5 linhas por página, como na tabela do artigo (3,52).
+2. **Índice** HNSW em `v` (`halfvec_cosine_ops`, `m` 24, `ef_construction` 200) e `ANALYZE`, nas quatro células.
+3. **Fator 1:** `VACUUM ANALYZE doc`, só em C e D.
+4. **Fator 2:** só em B e D, a marca, com o comando do roteiro da terceira série: armazenamento `external` no texto e `texto || ' ' || md5(...)` nas 25 linhas (20 sondas e 5 controles), num `UPDATE` só.
+5. **Leitura das 25 linhas** pelo banco, para obter as assinaturas, nas quatro células. A terceira série também leu as linhas depois da marca, e uma leitura pode compactar a página.
+6. **Esquecimento** de 10.000 linhas (1%), em lotes de 1.000: texto e vetor viram `NULL`.
+7. **Retrato das páginas** e gravação da previsão.
+8. **`VACUUM (VERBOSE, INDEX_CLEANUP ON) doc`** e segundo retrato.
+
+As sondas de bytes leem a tabela com a TOAST e o índice em três momentos: antes do esquecimento, depois do `UPDATE` e depois do VACUUM, sempre com `CHECKPOINT` antes. Usam o `sonda2.py` publicado, sem mudança: 20 sondas (as primeiras pelo `sha256` do id), 5 controles, assinatura de 64 bytes do vetor e, em B e D, a da marca.
+
+**Configuração.** A registrada nas séries de 5 milhões: `fillfactor` 80, `wal_compression=pglz`, `full_page_writes=on`, `wal_level=logical`, `max_wal_size=4GB`, `min_wal_size=2GB`, `checkpoint_timeout=30min`. Por causa do tamanho do runner, `maintenance_work_mem` é 2 GB, e o resto fica no padrão do 18.7, inclusive `shared_buffers` (128 MB; 12 GB na terceira série) e `max_parallel_maintenance_workers` (2; 8 na terceira série). O contêiner usa `--shm-size=2g`. O autovacuum fica desligado na tabela, porque sozinho ele faria o papel do fator 1. Nenhuma outra sessão escreve ou mantém transação aberta.
+
+### Leitura das páginas
+
+Para cada cópia da assinatura do vetor achada na tabela depois do `UPDATE`, registra-se a página e a posição, com `get_raw_page` e `heap_page_items` da `pageinspect`: ponteiros, início e tamanho de cada linha, e quais estão vivas. Essas funções não compactam a página. A previsão, a origem e as contas de H2 e H3 usam só as cópias das 20 sondas; as dos controles entram só no critério 7.
+
+- **Previsão, por cópia.** Linha viva é ponteiro normal com `t_xmax` igual a 0. Se a página tem linha morta a remover, as vivas são empacotadas no fim da página, na ordem dos ponteiros, com o tamanho arredondado para múltiplo de 8. Se não tem, ficam onde estão. A cópia é prevista como **apagada** se alguma linha viva, na posição final, cobre ao menos um dos 64 bytes; senão, **sobra**. A previsão é gravada em arquivo, com o SHA-256 impresso no log, antes de o VACUUM começar.
+- **Conferência.** Depois do VACUUM, cada cópia prevista é procurada na mesma página e na mesma posição.
+- **Origem.** Em B e D, cada cópia é classificada como **marcada** (a marca está no lugar esperado antes do vetor), **anterior à marca** (o texto original está nesse lugar, sem a marca) ou **indeterminada** (o trecho foi sobrescrito).
+- **Vizinha.** Em B e D, registra-se, por sonda com resto, se há linha viva com vetor gravada depois da versão marcada na mesma página.
+
+### Validade de cada execução
+
+A execução vale se todos passam:
+
+1. **Integridade e imagem**, como na fase 0: pacote igual ao publicado, Postgres 18.7, extensões criadas.
+2. **Controles positivos:** 5 de 5 na tabela e no índice, nos três momentos; em B e D, também na assinatura da marca.
+3. **Controle negativo:** 20 ids no mesmo formato, da semente 99, nunca carregada: 0 de 20 na tabela e no índice, nos três momentos. Essa leitura lê o mesmo número de bytes que a principal e procura também os 5 controles positivos, que têm de dar 5 de 5: um zero de leitura que não funcionou não vale.
+4. **Sondas antes do esquecimento:** 20 de 20 na tabela e no índice; em B e D, também na marca.
+5. **Tratamento aplicado:** antes do esquecimento, a contagem de VACUUM da tabela é 0 em A e B e 1 em C e D; a marca atualizou 25 linhas em B e D; o autovacuum não rodou na tabela.
+6. **Ação completa:** 10.000 linhas atualizadas; o VACUUM terminou, com 0 versões "mortas mas ainda não removíveis".
+7. **Leitura das páginas completa:** o número de cópias nos retratos é igual ao da sonda de bytes no mesmo momento, e a área TOAST está vazia nos três momentos.
+8. **Registro** completo.
+
+**Se uma execução não vale:**
+
+- Por 2, 3 ou 4, **a rodada para**: nenhuma execução nova começa, as que estão em curso terminam e são publicadas, e a retomada depende de uma issue "Decisão:".
+- Por 1, 5, 6, 7 ou 8, ela é publicada e repetida uma vez, com a mesma semente, sem olhar a contagem de resto. Se a segunda também não vale, as hipóteses que dependem dela saem inconclusivas.
+
+### Como se decide
+
+`D` é a contagem de sondas com resto na tabela, depois do VACUUM, com marca menos sem marca, na mesma semente e no mesmo nível do fator 1. São dez valores, mas a evidência é de cinco pares: o segundo nível do fator 1 usa os mesmos dados e serve de conferência. O relatório não soma as cópias de A com as de C, nem as de B com as de D.
+
+| Pergunta | Confirmada | Descartada | Senão |
+|---|---|---|---|
+| **H1, a marca** | `D` ≥ 5 nos dez pares | mediana de `D` < 5 nos dois níveis do fator 1 | inconclusiva |
+| **H2, a posição** | em cada uma das quatro células, somadas as cinco sementes, a previsão acerta ao menos 95% das cópias previstas como "sobra" **e** ao menos 95% das previstas como "apagada" | em alguma célula, um dos dois acertos fica abaixo de 80% | inconclusiva |
+| **H3, a geração morta** | em B e em D, somadas as cinco sementes, mais da metade das cópias que sobram é anterior à marca | em B e em D, menos da metade | inconclusiva |
+
+- **Por que 5:** é um quarto das sondas e fica abaixo dos 19 que separam as duas séries. A variação da fase 0 (2 a 7 de 20) é entre sementes e não entra em `D`, medido dentro da semente.
+- **Classe pequena em H2:** numa célula, a classe com menos de 10 cópias é publicada e sai da conta, e a outra decide. Com 10 a 19 cópias, um erro é tolerado. H2 só é confirmada se as duas classes tiverem ao menos 10 cópias em A e em C, que são o teste dela; B e D conferem sobretudo que as cópias marcadas ficam.
+- **Conta de H3:** anteriores divididas por anteriores mais marcadas. As indeterminadas são publicadas à parte; se passam de 10% das cópias que sobram em B ou em D, H3 é inconclusiva.
+- **O `VACUUM ANALYZE` (fator 1)** "muda o resto" se a diferença, com menos sem, tem o mesmo sinal e tamanho de pelo menos 5 nas cinco sementes, com marca ou sem ela. Senão, "sem efeito detectado". H2 prevê que não haja efeito, pelo limite declarado abaixo.
+
+**O que se conclui sobre a seção 5.3:**
+
+- **H1 e H2 confirmadas:** a marca aumenta o resto, e o mecanismo está identificado, neste desenho e nesta escala. A posição só é dada como o caminho da marca se, em B e D, ao menos 90% das sondas com resto não tiverem linha viva com vetor depois da versão marcada.
+- **O 1 de 20 da segunda série** só conta como reproduzido se alguma semente de A der 0 ou 1. Senão, o resultado diz que esse extremo continua sem causa: por H2, sem marca, 1 ou menos sai em cerca de 1% dos casos.
+- **Só H1 confirmada:** a causa está achada; o mecanismo, não.
+- **Só H2 confirmada:** a posição prevê o resto de cada execução, mas a marca não explica a diferença entre as séries.
+- **H1 e H2 não confirmadas:** a variação continua sem causa.
+- **H3** responde à hipótese como a seção 5.3 a escreveu, e o veredito dela é dado à parte, em qualquer caso.
+- Todo erro da previsão é listado, com a página. O resto é dado por execução, nas vinte.
+
+### Execuções
+
+- **Ordem:** as quatro células da semente 11 rodam primeiro. As outras dezesseis só começam se as quatro valerem. A contagem de resto não entra nessa decisão.
+- **O que conta:** a primeira execução válida de cada par célula e semente. Além do caso previsto na validade, só se repete, com a mesma semente, a que parou antes da leitura de depois do VACUUM, por causa externa ou por defeito do executor. Toda tentativa entra no resultado, com link e motivo.
+- **Sem repetição no `main`:** a fase 0 mostrou que a mesma semente dá as mesmas contagens. Rodar de novo no merge não traria amostra nova.
+- **Limite:** 5 h 30 min por execução. Se alguma não couber, a rodada para, e a escala vira uma issue "Decisão:".
+- **Teste do executor:** depois do merge desta régua, com sementes de 90 a 98 e até 20 mil linhas. Não conta como rodada, e o resultado diz o que foi visto nele.
+
+### Registro obrigatório, em toda execução
+
+- **Pedido pela issue 1:** `fillfactor` e demais opções da tabela, opções exatas do VACUUM, corte de remoção (e quantas transações atrás) e slots de replicação.
+- **Entrada, runner, Postgres, tamanhos, tempos e logs:** os mesmos campos da fase 0, com a saída completa do VACUUM.
+- **Páginas:** a previsão, os dois retratos e a conferência, em arquivo.
+
+### Limites declarados
+
+- **WAL e VACUUM FULL ficam fora.** A pergunta é sobre a tabela depois do VACUUM; o WAL é das fases 2 e 3.
+- **O fator 1 quase não tem como agir.** A tabela recém-carregada não tem versão morta, então o `VACUUM ANALYZE` não tem o que compactar: espera-se C igual a A, e D quase igual a B. "Sem efeito" vale só para esse caso e não descarta o `VACUUM ANALYZE` numa tabela com versões mortas acumuladas, como a do artigo. O fator fica porque a seção 8 e a issue 1 pedem o 2 por 2.
+- **O corte de remoção não é testado.** Na terceira série, um processo escrevia durante o VACUUM, e o corte ficou 26.730 transações atrás. Aqui não há escrita ao mesmo tempo. Se H1 e H2 forem confirmadas, a marca basta para produzir a diferença, mas isso não prova que foi a única causa em 5 milhões.
+- **A tabela não é a do artigo.** Ela imita o número de linhas por página e o `fillfactor`, sem as outras colunas e sem o histórico de atualizações da base original, que não está no pacote.
+- **1 milhão de linhas, e não 5.** H2 trata de cada página, então não deveria depender da escala; onde a versão marcada vai parar, quando não cabe na própria página, pode depender.
