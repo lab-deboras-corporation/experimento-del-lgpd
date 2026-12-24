@@ -1,0 +1,53 @@
+# Estado da frente "sonda de esquecimento"
+
+Roteiro e regras de método: [issue 1](https://github.com/lab-deboras-corporation/experimento-del-lgpd/issues/1). Uma fase por vez; a sessão não mescla.
+
+## Onde estamos
+
+| Fase | Situação |
+|---|---|
+| 0 | Régua escrita em [`publico/regua.md`](../publico/regua.md), à espera do merge. **Nada foi rodado.** |
+| 1 a 4 | Não começaram |
+
+**O que falta na fase 0:** mesclar a régua; depois, num segundo PR (a regra 1 exige a régua mesclada antes da rodada), o workflow, o `CLAUDE.md`, o resultado em `sonda/fase-0/resultado.md` e os dados brutos ao lado, com os resumos SHA-256; por fim, Actions verde no `main`.
+
+## Ambiente da sessão, antes de começar
+
+Conferido em 23/12/2026 (horário de Brasília), num contêiner de nuvem. É onde o código é escrito; as rodadas que valem acontecem no runner do Actions, que registra o próprio ambiente.
+
+| Item | Encontrado |
+|---|---|
+| Sistema | Ubuntu 24.04.5, kernel 6.18.44, x86_64, 4 CPUs, 15 GiB de memória, 60 GB livres em disco |
+| Python | 3.13.18 (`python3`); 3.11 e 3.12 também instalados |
+| PostgreSQL | 16.16, cliente e servidor; o cluster `16/main` existe e estava parado |
+| Docker | **Não estava rodando.** Cliente 29.10.1 e Compose 5.8.1 instalados; o daemon sobe com `dockerd` (testado e desligado em seguida) |
+| `pageinspect` | **Disponível**, versão 1.12: `CREATE EXTENSION` funcionou num cluster 16 descartável |
+| `vector` e `pg_repack` | Não disponíveis no Postgres local |
+
+Consequências:
+
+- O Postgres local é o 16, e o artigo usou o 18.7. Nenhuma medida sai do Postgres local.
+- A `pageinspect` foi conferida só no 16 local. Na imagem do 18.7, que é a que a fase 1 vai usar, a conferência faz parte da régua da fase 0.
+- A rede da sessão recusava `apt.postgresql.org` e `pkg-containers.githubusercontent.com`, de onde a imagem de `publico/scripts/imagem/` baixa pacotes e camadas. A responsável liberou os dois. A imagem **ainda não foi montada**: isso é critério da régua e espera o merge.
+
+Conferência feita na leitura, antes de qualquer mudança: `sha256sum -c` passou em todos os arquivos do `SHA256SUMS`, e nenhum arquivo do pacote está fora da lista.
+
+## Decisão tomada: qual ensaio a fase 0 roda
+
+Decidida pela responsável em 23/12/2026: **opção A**. A fase 0 roda o `ensaio-1m-vetor.sh`, sem mudança, sobre a imagem de `publico/scripts/imagem/`.
+
+**O `ensaio-computador-comum.sh` não roda só com o pacote público.** Ele depende de seis migrações internas (V001 a V006 do esquema de `candidato_doc`), que não estão no pacote. Por causa disso, fica sem teste nesta frente:
+
+- **limpeza com `pg_repack`**: a extensão é criada na imagem, mas nenhuma tabela é reescrita com ela;
+- **cifragem por pessoa**: a base cifrada, o descarte da chave e o custo de leitura;
+- **partição**: a tabela em 32 partições e a limpeza partição por partição.
+
+As migrações não serão reconstruídas a partir dos scripts: o esquema seria inventado, e um verde não provaria que o pacote publicado roda. Publicar as originais está em aberto na [issue 2](https://github.com/lab-deboras-corporation/experimento-del-lgpd/issues/2), que não trava a fase 1.
+
+## O que a leitura do pacote já mostrou, antes da rodada
+
+Uma revisão da régua por agentes de IA, com testes de shell e sem banco, achou três limites do `ensaio-1m-vetor.sh`. A régua já conta com eles, e o script não muda:
+
+- **No Linux, ele não esquece ninguém se os ids forem UUID, como manda o `publico/README.md`.** O `UPDATE` com 10.000 ids vira um argumento de 390 KB, e o limite do Linux é 128 KiB. A execução relatada no README foi num Mac. A fase 0 usa ids de 10 caracteres. O README do pacote só muda com decisão da responsável, pedida na [issue 4](https://github.com/lab-deboras-corporation/experimento-del-lgpd/issues/4).
+- **Ele termina com código 0 mesmo se o `UPDATE` ou os dois VACUUM falharem.** A régua exige prova de que cada um rodou.
+- **As instruções de subida do README não servem para a imagem de `publico/scripts/imagem/`**, que não inicializa o banco sozinha.

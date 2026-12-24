@@ -149,4 +149,68 @@ Pergunta: com o texto cifrado por candidato e a chave descartada, quanto custa e
 - **Mede:** trava por partição, tempo total e por partição, WAL por pessoa, resto, tempo e custo de construir as 32 partições.
 - **Régua:** a do item 1, com a trava de ≤ 60 s medida **por partição**; e a comparação com a célula única do item 1 no mesmo volume.
 
+## Frente "sonda de esquecimento", fase 0: o pacote roda fora de onde nasceu?
 
+Escrita em 23/12/2026, antes de qualquer rodada desta frente. Vale a partir do merge do PR que a acrescenta; o merge aprova também as exceções declaradas abaixo. Não faz parte das três séries do artigo.
+
+**Pergunta.** O pacote publicado roda num runner do GitHub Actions, e com quais adaptações?
+
+**O que roda.** O `ensaio-1m-vetor.sh`, sem mudança, num Postgres da imagem de `scripts/imagem/`, também sem mudança. O `ensaio-computador-comum.sh` fica fora: ele exige migrações internas que não estão no pacote, e o resultado da fase registra isso como parte da resposta.
+
+### Adaptações previstas
+
+O `publico/README.md` não basta para rodar o script nesta imagem e em Linux. São estas as adaptações, e só estas; o resultado lista todo código que não veio do pacote, e um verde quer dizer "roda com estas adaptações":
+
+1. **Ids curtos.** O README usa UUID. No Linux, um argumento de comando não passa de 128 KiB, e o `UPDATE` com 10.000 UUIDs tem 390 KB: ele não executa, e o script segue e termina com código 0. Aqui os ids são sintéticos, únicos e de 10 caracteres (a semente seguida do número da linha), o que mantém o script intacto. O resultado relata o defeito.
+2. **Gerador.** É o do README, com o número de linhas e a semente como parâmetros.
+3. **Subida do banco.** As instruções do README são para outra imagem, que se inicializa sozinha. Nesta, o workflow faz o `initdb` (usuário `postgres`, autenticação `trust`), libera a conexão vinda do host, define `listen_addresses` e `PGDATA`, publica a porta só em 127.0.0.1 e cria o banco `diag`.
+4. **Log do servidor** com `log_min_messages=info`, para guardar as mensagens que o script filtra.
+5. **Leitura do controle negativo.** O script passa pelos quatro momentos sem parar, então um desvio na chamada do `python3` entrega os mesmos bytes a uma segunda execução do `sonda.py`, que procura os negativos. O script e o `sonda.py` não mudam.
+
+**Configuração.** A do README: `full_page_writes=off`, `max_wal_size=4GB`, `maintenance_work_mem=2GB`, `--shm-size=2g`; índice com `m` 24 e `ef_construction` 200. O resto fica no padrão do 18.7.
+
+### Execuções
+
+- **Reduzida:** cinco execuções com 100 mil linhas, sementes 1 a 5, em sequência. Cada semente dá vetores, ids e sondas diferentes. O script esquece sempre 10.000 linhas, então aqui são 10%, e não 1%.
+- **Capacidade:** uma execução com 1 milhão de linhas, semente 6. **Exceção à regra 3 da frente (cinco execuções por célula):** é uma só, porque mede tempo e disco. As contagens de resto dela vão no dado bruto e não sustentam conclusão.
+
+Cada execução usa contêiner, `initdb` e pasta de trabalho novos; só a imagem montada pode ser reaproveitada.
+
+**Repetição.** Conta a primeira execução completa do workflow no PR do resultado; a do `main` confirma e também é publicada. Só se repete, com a mesma semente, a execução que falhou por causa externa ao pacote e antes da primeira leitura das sondas. Toda tentativa entra no resultado, com link e motivo.
+
+### Critérios da execução reduzida
+
+A fase passa se todos passam, nas cinco execuções:
+
+1. **Integridade.** Todos os arquivos conferem com o `SHA256SUMS`; nenhum arquivo do pacote está fora da lista, salvo o próprio `SHA256SUMS`; e `publico/scripts` e `publico/dados` estão iguais aos do commit `68d0462`, o da publicação.
+2. **Imagem.** O `Dockerfile` monta. O servidor responde como 18.7 (outro valor reprova), e `vector`, `pg_repack` e `pageinspect` são criadas com `CREATE EXTENSION`. As referências são `vector` 0.8.7 (registro do ensaio original) e `pg_repack` 1.5.3 (`Dockerfile`); diferença nas extensões é relatada e não reprova.
+3. **Ensaio completo.** O script termina com código 0 e saem as 12 leituras (tabela, índice e WAL, em quatro momentos), todas com bytes lidos. O código 0 não basta, porque o script não propaga falha do `UPDATE` nem dos dois VACUUM. É preciso também:
+   - `UPDATE 10000` no log;
+   - do VACUUM, a linha `tuples:` da tabela, com remoções, e a linha do índice `doc_hnsw`;
+   - do VACUUM FULL, o arquivo da tabela e o do índice (`pg_relation_filepath`) diferentes dos lidos antes do script.
+4. **Controles.** 5 de 5 na tabela e no índice, nos quatro momentos. Se faltar algum, a leitura não vale, a execução reprova e as que ainda não começaram não começam. O script só para sozinho na leitura de antes do esquecimento; nas outras três, o workflow confere depois do ensaio.
+5. **Controle negativo.** 20 ids no mesmo formato, com os vetores deles, saídos do mesmo gerador com a semente 9, que nunca é carregada em nenhuma execução (linhas 1 a 20). A sonda procura a assinatura do vetor, como faz com os demais; a do índice é normalizada pelo próprio banco, sem gravar nada. Têm de dar **0 de 20 na tabela, no índice e no WAL, nos quatro momentos**. Se algum aparecer, a leitura não vale, a execução reprova e as que ainda não começaram não começam. As 12 leituras negativas leem o mesmo número de bytes que as do script e procuram também os 5 controles positivos, que têm de dar o mesmo resultado nas duas: um zero de leitura que não funcionou não vale. A exceção do WAL, abaixo, não se aplica aos negativos.
+6. **Sondas antes do esquecimento.** 20 de 20 na tabela e no índice.
+7. **Registro.** Todos os campos do registro obrigatório estão presentes.
+
+**No WAL, exceção à regra 2 da frente (controle positivo obrigatório).** Com menos de 5 de 5 controles, sonda achada é publicada como mínimo ("pelo menos N de 20"), e zero sonda sai como "sem conclusão", nunca como zero. Não reprova nem para a rodada: o WAL recicla segmentos, e os controles podem sair dele sem defeito da sonda. Leitura com zero bytes é falha e reprova pelo critério 3.
+
+**O resto depois do VACUUM e do VACUUM FULL é relatado por execução e não reprova.** Esta fase testa o pacote, não o método de limpeza. Se o resultado contradisser o artigo, a diferença é publicada.
+
+### Leitura da execução de capacidade
+
+Não reprova a fase; decide a escala da fase 1. As réguas das fases 2 e 3 decidem a delas, porque backup e réplica gastam mais disco.
+
+- **Cabe:** cumpre os critérios 3 a 6, e o ensaio inteiro (carga, índice e script) leva até 5 h 30 min.
+- **Não cabe:** passa desse tempo, ou falha por disco ou memória. A escala desce para a primeira que couber entre 500 mil, 250 mil e 100 mil linhas, com o limite declarado.
+- **Sem conclusão:** falha por outro motivo. A causa é registrada, e a escala não fica decidida.
+
+### Registro obrigatório, em toda execução
+
+- **Entrada:** semente, versão do numpy e SHA-256 dos arquivos de vetores e de ids.
+- **Runner:** imagem, CPUs, memória, disco livre antes e depois, e o menor disco livre e a menor memória disponível durante o ensaio, por amostragem.
+- **Postgres:** versões do servidor e das extensões; `fillfactor` da tabela; `wal_compression`, `full_page_writes`, `wal_level`, `min_wal_size`, `max_wal_size`, `checkpoint_timeout`, `shared_buffers`, `maintenance_work_mem`, `max_parallel_maintenance_workers`; opções exatas do VACUUM; slots de replicação.
+- **Tamanho e tempo:** tamanho da tabela e do índice; duração da montagem da imagem, da carga, do índice, do VACUUM, do VACUUM FULL e do total.
+- **Logs:** o do script e o do servidor, publicados também quando a execução falha.
+
+**Limite declarado.** Com 100 mil linhas e 10% esquecidos, as contagens de resto não se comparam com as do artigo (1% de 5 milhões).
