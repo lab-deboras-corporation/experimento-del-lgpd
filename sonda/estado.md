@@ -7,16 +7,16 @@ Roteiro e regras de método: [issue 1](https://github.com/lab-deboras-corporatio
 | Fase | Situação |
 |---|---|
 | 0 | **Fechada.** Régua no [PR 3](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/3); workflow, executor e [resultado](fase-0/resultado.md) no [PR 5](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/5); dados da confirmação no [PR 6](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/6). [Execução que conta](https://github.com/lab-deboras-corporation/experimento-del-lgpd/actions/runs/51490471131) e [confirmação no `main`](https://github.com/lab-deboras-corporation/experimento-del-lgpd/actions/runs/51543054399) |
-| 1 | **Rodada em curso.** Régua no [PR 7](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/7); executor, conferência e veredito em `fase-1/`; execuções no [workflow da fase 1](https://github.com/lab-deboras-corporation/experimento-del-lgpd/actions/workflows/fase-1.yml) |
+| 1 | **Rodada feita, resultado em revisão.** Régua no [PR 7](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/7); [resultado](fase-1/resultado.md): em 1 milhão de linhas, a marca basta para deixar resto em 19 ou 20 de 20; a posição na página prevê o que sobra; a "geração morta" foi descartada; o 1 de 20 continua sem causa. [Execução](https://github.com/lab-deboras-corporation/experimento-del-lgpd/actions/runs/51605517974), 20 de 20 válidas |
 | 2 a 4 | Não começaram |
 
-**O que falta na fase 1:** as vinte execuções (as quatro da semente 11 primeiro) e o PR do resultado. A rodada só dispara quando `fase-1/rodada.json` muda.
+**O que falta na fase 1:** o merge do PR do resultado. Depois dele, a fase 2 começa pela régua.
 
 **O que a fase 0 deixou para a fase 1:**
 
 - 1 milhão de linhas coube no runner nas duas rodadas (2 h 19 min e 2 h 32 min, contra o limite de 5 h 30 min), e a `pageinspect` 1.13 está na imagem.
 - Com a mesma semente, o resto na tabela se repete. Só semente diferente dá amostra nova.
-- A posição da linha na página prevê as seis contagens de resto da fase 0 (`fase-1/previsao-fase-0.py`). A conta foi feita depois do resultado: é a hipótese que a fase 1 testa, e não uma conclusão.
+- A posição da linha na página prevê as seis contagens de resto da fase 0 (`fase-1/previsao-fase-0.py`). A conta foi feita depois do resultado; a fase 1 a testou com dados novos e a confirmou.
 
 **Decisões em aberto, que não travam a fase 1:** publicar as migrações originais ([issue 2](https://github.com/lab-deboras-corporation/experimento-del-lgpd/issues/2)) e a errata do README do pacote ([issue 4](https://github.com/lab-deboras-corporation/experimento-del-lgpd/issues/4)).
 

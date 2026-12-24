@@ -1,0 +1,15 @@
+== dados 16:54:23
+== subida 16:54:35
+== carga 16:54:42
+== indice 16:56:58
+== analyze 17:22:27
+== marca 17:22:28
+== assinaturas 17:22:28
+== leitura_antes 17:22:28
+== esquecimento 17:23:03
+== leitura_depois_update 17:23:04
+== previsao 17:23:34
+sha256 da previsão, antes do VACUUM: d05f4381134f5459b2dab55f22823e654b566c591adc3036b41e9a5fe6401770
+== vacuum 17:23:41
+== leitura_depois_vacuum 18:40:51
+== conferencia_paginas 18:41:21
