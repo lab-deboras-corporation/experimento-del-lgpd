@@ -99,10 +99,11 @@ class Execucao(f2.Execucao):
 
     # ---- leitura
     def ler(self, n, parte, fluxos, onde=None, **extras):
-        """Uma linha em leituras.jsonl: quais assinaturas aparecem na união dos `fluxos` [(processo, transformar)]. `onde` dá o arquivo e a posição de cada cópia."""
+        """Uma linha em leituras.jsonl: quais assinaturas aparecem na união dos `fluxos` [(abrir, transformar)]. `onde` dá o arquivo e a posição de cada cópia.
+        Um fluxo só abre quando o anterior acabou: com dois docker exec no mesmo contêiner, o que termina sem ter sido lido prende o outro."""
         achados, lidos = collections.defaultdict(list), 0
-        for processo, transformar in fluxos:
-            with processo: a, k = leitor.procurar(transformar(processo.stdout), self.padroes)
+        for abrir, transformar in fluxos:
+            with abrir() as processo: a, k = leitor.procurar(transformar(processo.stdout), self.padroes)
             if processo.returncode: raise RuntimeError(f"a leitura falhou: leitura {n}, {self.lado}, {parte}")
             lidos += k
             for chave, ps in a.items(): achados[chave] += ps
@@ -115,7 +116,7 @@ class Execucao(f2.Execucao):
         def onde(p):
             i = int(np.searchsorted(limites, p, "right")); c, t = arquivos[min(i, len(arquivos) - 1)]; base = re.sub(r"(_[a-z]+)?(\.\d+)?$", "", c)
             return (relacoes[base] + c[len(base):] if base in relacoes else c), int(p - limites[min(i, len(arquivos) - 1)] + t)
-        self.ler(n, parte, [(self.cat("$PGDATA", [c for c, _ in arquivos]), lambda f: f)], onde, listados=int(limites[-1]))
+        self.ler(n, parte, [(lambda: self.cat("$PGDATA", [c for c, _ in arquivos]), lambda f: f)], onde, listados=int(limites[-1]))
     def ler_outros(self, n, relacoes):
         """Um arquivo pode sumir entre a lista e a leitura: o nome vai para o registro, e todos são lidos de novo."""
         sumidos = []
@@ -131,7 +132,7 @@ class Execucao(f2.Execucao):
         """Todos os segmentos, sem os cabeçalhos de página, e as imagens de página que o pg_waldump descomprime do WAL escrito até `posicao`."""
         segmentos = [s for s in self.sh("ls $PGDATA/pg_wal").split() if f2.SEGMENTO.fullmatch(s)]
         self.sh(f"rm -rf /tmp/imagens; pg_waldump -q -p $PGDATA/pg_wal --save-fullpage=/tmp/imagens -s {lsn(segmento(segmentos[0]))} -e {lsn(posicao)}")
-        self.ler(n, "pg_wal", [(self.cat("$PGDATA/pg_wal", segmentos), leitor.SemCabecalhos), (self.fluxo("find /tmp/imagens -type f -print0 | sort -z | xargs -0 -r cat"), lambda f: f)], segmentos=len(segmentos))
+        self.ler(n, "pg_wal", [(lambda: self.cat("$PGDATA/pg_wal", segmentos), leitor.SemCabecalhos), (lambda: self.fluxo("find /tmp/imagens -type f -print0 | sort -z | xargs -0 -r cat"), lambda f: f)], segmentos=len(segmentos))
     def ler_lado(self, n, posicao):
         relacoes = self.partes_do_backup(); partes = self.separar("$PGDATA", relacoes)      # os caminhos, perguntados a este lado
         nomes = dict(zip(relacoes["tabela"] + relacoes["indice"], ("doc", "toast", "doc_hnsw")))
