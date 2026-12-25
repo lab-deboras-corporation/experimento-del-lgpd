@@ -25,6 +25,10 @@ SQL_REDO = "select (redo_lsn - '0/0')::bigint from pg_control_checkpoint()"
 
 def lsn(n): return f"{n >> 32:X}/{n & 0xFFFFFFFF:X}"
 def segmento(nome): return (int(nome[8:16], 16) << 32) + int(nome[16:], 16) * SEGMENTO        # onde o arquivo do WAL começa
+def nome_do_segmento(posicao): return f"00000001{posicao >> 32:08X}{(posicao & 0xFFFFFFFF) // SEGMENTO:08X}"
+def waldump(opcoes, inicio, fim):
+    """O comando, com o primeiro e o último segmento: sem eles, o pg_waldump mede o segmento pelo primeiro arquivo da pasta, que pode ser um futuro, ainda vazio."""
+    return f"pg_waldump {opcoes} -p $PGDATA/pg_wal -s {lsn(inicio)} -e {lsn(fim)} {nome_do_segmento(inicio)} {nome_do_segmento(fim - 1)}"
 def valor(bd, q, p=None): return bd.execute(q, p).fetchone()[0]
 
 class Execucao(f2.Execucao):
@@ -138,7 +142,7 @@ class Execucao(f2.Execucao):
     def ler_pg_wal(self, n, posicao):
         """Todos os segmentos, sem os cabeçalhos de página, e as imagens de página que o pg_waldump descomprime do WAL escrito até `posicao`."""
         segmentos = [s for s in self.sh("ls $PGDATA/pg_wal").split() if f2.SEGMENTO.fullmatch(s)]
-        self.sh(f"rm -rf /tmp/imagens; pg_waldump -q -p $PGDATA/pg_wal --save-fullpage=/tmp/imagens -s {lsn(segmento(segmentos[0]))} -e {lsn(posicao)}")
+        self.sh(f"rm -rf /tmp/imagens; {waldump('-q --save-fullpage=/tmp/imagens', segmento(segmentos[0]), posicao)}")
         self.ler(n, "pg_wal", [(lambda: self.cat("$PGDATA/pg_wal", segmentos), leitor.SemCabecalhos), (lambda: self.fluxo("find /tmp/imagens -type f -print0 | sort -z | xargs -0 -r cat"), lambda f: f)], segmentos=len(segmentos))
     def ler_lado(self, n, posicao):
         relacoes = self.partes_do_backup(); partes = self.separar("$PGDATA", relacoes)      # os caminhos, perguntados a este lado
@@ -203,7 +207,7 @@ class Execucao(f2.Execucao):
         m, tipos, redos, paginas, passadas = self.reg["marcos"], {}, [], collections.defaultdict(list), {"PRUNE_VACUUM_SCAN": [], "PRUNE_VACUUM_CLEANUP": []}
         alvo, updates = re.compile(rf"rel \d+/\d+/{self.reg['filenode']} (?:fork main )?blk (\d+)( FPW)?"), 0
         with self.em("replica"):
-            with self.fluxo(f"pg_waldump -p $PGDATA/pg_wal -s {lsn(m['antes_do_update'])} -e {lsn(m['depois_da_limpeza'])}") as p:
+            with self.fluxo(waldump("", m["antes_do_update"], m["depois_da_limpeza"])) as p:
                 for l in map(bytes.decode, p.stdout):
                     r = re.match(r"rmgr: (\S+).*? lsn: (\w+)/(\w+),.*? desc: ([\w+]+)", l)
                     if not r: raise RuntimeError(f"linha do pg_waldump fora do formato: {l[:200]}")
@@ -217,7 +221,7 @@ class Execucao(f2.Execucao):
                         if imagem or tipo in passadas: paginas[bloco].append(tipo + ("+imagem" if imagem else ""))
             if p.returncode: raise RuntimeError("o pg_waldump não leu o trecho até o fim")
             for nome, inicio in (("trecho", "antes_do_update"), ("limpeza", "antes_da_limpeza")):
-                with open(f"{self.saida}/wal-{nome}.txt", "w") as f: f.write(self.sh(f"pg_waldump -p $PGDATA/pg_wal --stats=record -s {lsn(m[inicio])} -e {lsn(m['depois_da_limpeza'])}") + "\n")
+                with open(f"{self.saida}/wal-{nome}.txt", "w") as f: f.write(self.sh(waldump("--stats=record", m[inicio], m["depois_da_limpeza"])) + "\n")
         podadas = collections.Counter(" > ".join(x) for x in paginas.values() if any(t.startswith("PRUNE_VACUUM") for t in x))
         self.reg["trecho"] = {"tipos": tipos, "checkpoint_redo": redos, "updates_na_tabela": updates, "paginas_podadas": dict(podadas),
                               "passadas": {k: {"registros": len(v), "primeiro": min(v, default=None), "ultimo": max(v, default=None)} for k, v in passadas.items()}}
