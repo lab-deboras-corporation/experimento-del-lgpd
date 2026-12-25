@@ -477,3 +477,132 @@ Os campos da fase 1, mais: `archive_command`, segmentos arquivados e falhas; por
 - **Um só volume de tráfego.** Com mais escrita, o resto na tabela tende a sumir antes; com menos, a durar mais.
 - **Só o repositório, e não o disco.** Apagar um arquivo não sobrescreve os blocos dele. Também ficam fora: armazenamento com versões ou cópias, retrato de disco, backup incremental, e WAL ou backup comprimido ou cifrado, em que esta sonda não veria o dado mesmo com ele lá.
 - **Não se testa restauração.** A assinatura prova que os bytes estão no backup. Um backup anterior ao pedido tem a linha ainda viva, mas restaurá-la não faz parte da medida.
+
+## Frente "sonda de esquecimento", fase 3: a réplica guarda o que o primário já limpou?
+
+Escrita em 25/12/2026, antes de qualquer rodada da fase 3. Vale a partir do merge do PR que a acrescenta; o merge aprova também as escolhas declaradas abaixo.
+
+**Pergunta.** O artigo não mediu réplica (seção 8). Numa réplica física por streaming, a assinatura de quem foi esquecido some junto com a do primário? O método de limpeza muda a resposta?
+
+### O que já se sabia ao escrever esta régua
+
+- **Das fases 1 e 2:** depois do `VACUUM`, o índice zera e sobra resto na tabela, no espaço livre da página; depois do `VACUUM FULL`, a tabela e o índice zeram.
+- **Do código do Postgres 18.7**, lido em 25/12/2026. Quando uma página muda pela primeira vez depois de um checkpoint, ela vai inteira para o WAL, **menos o espaço livre**. A réplica restaura essa imagem e preenche o espaço livre com zeros (`RestoreBlockImage`, em `xlogreader.c`). O primário não faz isso: o resto continua na página dele. Sem a imagem, a réplica refaz a mesma limpeza sobre a própria cópia da página.
+- **Um checkpoint antes do `VACUUM` não basta.** Com `data_checksums` ligado, a primeira passada do `VACUUM` marca a linha velha como morta antes de podar a página, e essa marca já grava a imagem, com a linha velha dentro (`FPI_FOR_HINT`). A poda vem depois, sem imagem, e a réplica a refaz na própria cópia. Se o checkpoint cai **entre a primeira e a segunda passada**, a imagem sai na segunda, já com o resto no espaço livre. Testes em 25/12/2026, com até 20 mil linhas e sem esquecer ninguém, mostraram as duas ordens nos tipos de registro do WAL.
+- **Dos testes de ferramentas**, em 25/12/2026, com 20 mil linhas e **sem esquecer ninguém**: a réplica criada com `pg_basebackup` nasce com o arquivo da tabela igual ao do primário; com a aplicação pausada, ela continua recebendo WAL; e o `CHECKPOINT` da réplica só grava as páginas em disco depois de aplicar um checkpoint do primário.
+
+**O que se espera:** as quatro hipóteses confirmadas. Elas saíram da leitura do código, e não de dado. Por essa leitura, H1 quase não tem como falhar: a réplica refaz a mesma mudança ou recebe a página sem o espaço livre. Na leitura 4, espera-se a réplica com menos resto que o primário também em S, porque o tráfego vem depois de um checkpoint. Se sair diferente, é a leitura que está errada, e o resultado é publicado como saiu.
+
+### Hipóteses
+
+- **H1, réplica em dia não guarda a mais.** Depois de aplicar a limpeza, toda sonda que aparece na tabela ou no índice da réplica aparece também no mesmo lugar do primário.
+- **H2, sem checkpoint, sobra o mesmo.** Se não há checkpoint entre o esquecimento e o fim do `VACUUM`, a tabela da réplica fica com as mesmas sondas da tabela do primário.
+- **H3, com checkpoint no meio da limpeza, a réplica fica mais limpa.** Se um checkpoint cai entre a primeira e a segunda passada do `VACUUM` pela tabela, a tabela da réplica zera, e a do primário não.
+- **H4, réplica atrasada guarda tudo.** Enquanto não aplica a limpeza, a réplica tem as 20 sondas na tabela e no índice, com o primário já limpo.
+
+### Desenho
+
+Três células, cinco execuções cada, com as sementes 31 a 35: **quinze execuções**.
+
+| Célula | Checkpoint, do esquecimento ao fim da limpeza | Limpeza |
+|---|---|---|
+| **S** | nenhum | `VACUUM (VERBOSE, INDEX_CLEANUP ON) doc` |
+| **C** | um, durante o `VACUUM`, quando `pg_stat_progress_vacuum` mostra `vacuuming indexes` | `VACUUM (VERBOSE, INDEX_CLEANUP ON) doc` |
+| **F** | nenhum | `VACUUM (FULL, VERBOSE) doc` |
+
+Não há célula com `CHECKPOINT` e `VACUUM FULL`: ele grava a tabela e o índice em arquivos novos, e o checkpoint não muda o que entra neles.
+
+Cada execução usa dois contêineres e um `initdb` novos, na imagem de `scripts/imagem/`, no mesmo runner. A ordem é esta:
+
+1. **Primário.** Carga de 100 mil linhas na tabela da fase 1, com o mesmo gerador; índice HNSW (`m` 24, `ef_construction` 200); `ANALYZE`. E a tabela `controle`, à parte, com cópias do texto e do vetor das 5 linhas de controle.
+2. **Réplica.** `pg_basebackup -X stream -R --checkpoint=fast` a partir do primário; streaming assíncrono, sem slot, com `hot_standby_feedback` desligado.
+3. **Leitura 1, antes.**
+4. **Esquecimento.** `CHECKPOINT` no primário e, em seguida, o `UPDATE` de 1.000 linhas (1%), num lote, com texto e vetor em `NULL`. Sem esse `CHECKPOINT`, o da réplica na leitura 2 não teria o que usar e não gravaria em disco as páginas já com o esquecimento.
+5. **Pausa.** Quando a réplica já aplicou o passo 4, a aplicação do WAL nela é pausada (`pg_wal_replay_pause`). Ela continua recebendo. A limpeza só começa quando `pg_get_wal_replay_pause_state()` responde `paused`.
+6. **Limpeza** no primário. Na célula C, outra conexão pede o `CHECKPOINT` assim que a fase vira `vacuuming indexes`.
+7. **Leitura 2, réplica atrasada.**
+8. **Retomada.** A réplica volta a aplicar e alcança o primário.
+9. **Leitura 3, réplica em dia.**
+10. **Tráfego.** `UPDATE` que inverte o texto de 10 mil linhas (10%), sorteadas com o gerador do numpy e a semente `[semente, 3]`, sem sondas, controles nem linhas esquecidas.
+11. **Leitura 4, depois do tráfego,** com a réplica em dia.
+
+**Antes de cada leitura:** `CHECKPOINT` no primário; a tabela `controle` é regravada com o mesmo texto, para haver controle no WAL recente dos dois lados; espera-se a réplica receber tudo e, fora da leitura 2, aplicar tudo; e `CHECKPOINT` na réplica.
+
+**Do esquecimento ao fim da leitura 3,** nenhum comando além dele e da limpeza lê ou grava a tabela `doc` por SQL, nos dois lados: até uma consulta pode podar a página e mudar qual registro leva a imagem dela. As 1.000 linhas são conferidas pela contagem que o próprio `UPDATE` devolve.
+
+**Todo `CHECKPOINT` do primário** só é pedido depois de a réplica receber o WAL escrito até ali. Sem slot, ele pode reciclar segmentos que ela ainda não recebeu.
+
+**Posição do primário** é sempre a de inserção (`pg_current_wal_insert_lsn`), lida uma vez em cada ponto. A de gravação não serve: o `VACUUM` pode terminar antes de o fim dele estar gravado.
+
+**Configuração.** A da fase 1 nos dois lados (`fillfactor` 80, `full_page_writes=on`, `wal_compression=pglz`, `wal_level=logical`, `max_wal_size=4GB`, `min_wal_size=2GB`, `checkpoint_timeout=30min`, `maintenance_work_mem=2GB`, autovacuum desligado na tabela), com `data_checksums` ligado, que é o padrão do 18. Sem arquivamento.
+
+### Leitura
+
+- **Sondas, controles e assinaturas:** como na fase 2. 20 sondas e 5 controles positivos, escolhidos pelo `sonda2.py` publicado, e 20 ids negativos da semente 99. Vetor, vetor normalizado e as 32 últimas letras do texto. Uma sonda "tem resto" se ao menos uma assinatura aparece.
+- **O que se lê,** dos dois lados e nos quatro momentos: a tabela (com a TOAST), o índice, o `pg_wal` inteiro e os outros arquivos do diretório de dados. O caminho da tabela e do índice é perguntado a cada lado, em cada leitura: em F, na leitura 2, os dois lados têm arquivos diferentes. Se um dos outros arquivos some entre a lista e a leitura, o nome vai para o registro, e eles são listados e lidos de novo; isso não invalida.
+- **Leitor.** O da fase 2, que diz quais sondas aparecem em cada lugar. Aqui ele também dá a posição de cada cópia no arquivo da tabela.
+
+### Validade de cada execução
+
+A execução vale se todos passam:
+
+1. **Integridade e imagem**, como nas fases anteriores, com a mesma versão nos dois lados.
+2. **Controles positivos,** dos dois lados e nos quatro momentos: 5 de 5 pelo vetor e pelo texto na tabela, no `pg_wal` e nos outros arquivos; 5 de 5 pelo vetor normalizado no índice. No `pg_wal` e nos outros arquivos, eles vêm da tabela `controle`.
+3. **Controle negativo:** 0 de 20 em todas as leituras.
+4. **Sondas antes do pedido:** na leitura 1, 20 de 20 dos dois lados, pelo vetor e pelo texto na tabela e pelo vetor normalizado no índice.
+5. **Ação completa:** 1.000 linhas esquecidas; a limpeza terminou, com 0 versões "mortas mas ainda não removíveis"; 10 mil linhas de tráfego.
+6. **Fator aplicado:** contado com `pg_waldump` no `pg_wal` da réplica, na leitura 2 e antes do `CHECKPOINT` dela, da posição logo antes do `UPDATE` até a do fim da limpeza. Em S e F, nenhum registro `CHECKPOINT_REDO`. Em C, exatamente um, depois do último `PRUNE_VACUUM_SCAN` da tabela `doc` e antes do primeiro `PRUNE_VACUUM_CLEANUP` dela. É na réplica porque, no primário, o `CHECKPOINT` de C recicla o começo do trecho. Leitura do trecho com erro reprova.
+7. **Réplica no estado certo:** em recuperação e em streaming nos quatro momentos, sem conflito de recuperação. Nas leituras 1, 3 e 4, a posição aplicada é igual ou maior que a do primário depois da regravação da `controle`. Na leitura 2, pausada, isso vale para a posição recebida, e a aplicada fica entre a do fim do `UPDATE` e a do começo da limpeza. Em cada leitura, o `redo_lsn` da réplica (`pg_control_checkpoint`) avança com o `CHECKPOINT` dela e passa a ser o do último checkpoint do primário que ela aplicou: na leitura 2, o do passo 4; nas outras, o da própria leitura.
+8. **Leitor conferido:** na tabela e no índice, dos dois lados, a contagem de cada assinatura é igual à do `sonda2.py`.
+9. **Registro** completo.
+
+**Se uma execução não vale:** por 2, 3 ou 4, a rodada para, as que estão em curso terminam, e a retomada depende de uma issue "Decisão:". Por outro critério, ela é publicada e repetida uma vez, com a mesma semente, sem olhar a contagem de resto; se a segunda também não vale, as hipóteses que dependem dela não podem sair confirmadas: saem descartadas, se as válidas já bastam para a coluna "Descartada", ou inconclusivas.
+
+**Caso que esta régua não preveja:** se aparecer antes do disparo, vira issue "Decisão:" antes dele. Se aparecer depois, a execução é publicada, e a leitura dela também depende de uma issue.
+
+### Como se decide
+
+| Pergunta | Confirmada | Descartada | Senão |
+|---|---|---|---|
+| **H1, réplica em dia** | nas quinze, nas leituras 3 e 4, nenhuma sonda aparece na tabela ou no índice da réplica sem aparecer no mesmo lugar do primário | em ao menos uma execução válida, uma sonda aparece só na réplica | inconclusiva |
+| **H2, sem checkpoint** | nas cinco de S, na leitura 3, o conjunto de sondas com resto na tabela é o mesmo dos dois lados, e tem ao menos uma | em três ou mais, os conjuntos diferem | inconclusiva |
+| **H3, com checkpoint no meio** | nas cinco de C, na leitura 3, a tabela da réplica dá 0 de 20, e a do primário, ao menos 1 | em três ou mais, a tabela da réplica tem resto | inconclusiva |
+| **H4, réplica atrasada** | nas quinze, na leitura 2, a réplica dá 20 de 20 na tabela e no índice, e o primário, 0 de 20 no índice e, em F, 0 de 20 também na tabela | em três ou mais, a réplica dá menos de 20 na tabela ou no índice | inconclusiva |
+
+- **As três células com a mesma semente têm os mesmos dados e as mesmas sondas.** H1 e H4 são conferidas em quinze execuções, mas são cinco conjuntos de sondas em três condições, e não quinze amostras. H2 e H3 usam os mesmos cinco conjuntos.
+- **Publicado ao lado de H2 e H3:** se as cópias estão nas mesmas posições do arquivo dos dois lados; e quantas páginas podadas da tabela tiveram imagem antes da poda, na poda, na segunda passada ou em nenhuma.
+- **Sem hipótese, só publicado:** a contagem nos dois lados e nos quatro momentos, por lugar, inclusive no `pg_wal` e nos outros arquivos; quantas sondas o tráfego tirou de cada lado; quantas imagens de página a limpeza gravou; e quanto tempo a réplica levou para alcançar o primário.
+
+**O que se conclui sobre o artigo:**
+
+- **H1 confirmada:** depois que as páginas vão para o disco, a réplica em dia não guarda sonda que o primário não guarde. O prazo dela ainda soma o atraso, o tempo até gravar as páginas (que depende de aplicar um checkpoint do primário, aqui forçado e não medido) e o WAL dela, que é outra contagem. O relatório diz em quantas das quinze o primário ainda tinha resto, porque só nessas há sonda a comparar.
+- **H1 descartada:** limpar o primário não basta, e o resultado diz em que lugar e em que momento sobrou.
+- **H2 e H3 confirmadas:** nesta configuração, o resto na réplica depende de um checkpoint cair no meio da limpeza, o que ninguém agenda pensando em esquecimento.
+- **H2 ou H3 descartada:** naquele caso, a leitura do código está errada, e o resultado diz de que lado sobrou mais e qual registro do WAL levou a imagem das páginas.
+- **Se, numa execução válida, na leitura 3 ou 4, uma sonda está só na tabela do primário:** zero na réplica não prova zero no primário, e uma sonda precisa ler os dois.
+- **H4 confirmada:** o prazo do esquecimento inclui o atraso da réplica. **Descartada:** ela perdeu dado sem aplicar a limpeza, e a leitura do código está errada.
+- **O que sair inconclusivo** é publicado, e nada se afirma sobre o artigo naquele ponto.
+
+### Execuções
+
+- **Ordem:** as três da semente 31 primeiro. As outras doze só começam se as três valerem. A contagem de resto não entra nessa decisão.
+- **O que conta:** a primeira execução válida de cada par célula e semente. Além do caso previsto na validade, só se repete, com a mesma semente, a que parou antes da leitura 4, por causa externa ou por defeito do executor. Toda tentativa entra no resultado, com link e motivo.
+- **Sem repetição no `main`**, como nas fases 1 e 2.
+- **Limite:** 5 h 30 min por execução. Se alguma não couber, a rodada para, e a escala vira uma issue "Decisão:".
+- **Teste do executor:** depois do merge desta régua, com sementes de 90 a 98 e até 20 mil linhas. Não conta como rodada, e o resultado diz o que foi visto nele.
+
+### Registro obrigatório, em toda execução
+
+Os campos da fase 1, dos dois lados, mais: `data_checksums`, `hot_standby_feedback` e slots; em cada leitura, as posições do WAL do primário, e a recebida e a aplicada na réplica; `num_timed`, `num_requested` e `num_done` do primário, antes do esquecimento, antes da limpeza e depois dela; o tamanho de cada parte lida; as imagens de página e os bytes de WAL da limpeza, por tipo de registro, no mesmo trecho do critério 6; e a saída completa dela.
+
+### Limites declarados
+
+- **100 mil linhas, e não 1 milhão.** A célula S precisa de um `VACUUM` sem checkpoint no meio. Em 1 milhão, na fase 1, ele levou mais de uma hora, e o checkpoint por tempo é de 30 minutos.
+- **5 milhões.** Lá, um `VACUUM` atravessa vários checkpoints. Pela leitura do código, a página podada antes de um deles e revisitada depois ganha imagem na segunda passada, e a réplica tenderia a ficar como na célula C. Isso não é medido.
+- **Checkpoint antes do `VACUUM`** não é célula. Pelo código, a réplica ficaria como em S, se nada leu a linha depois do pedido. Se uma consulta ou o `ANALYZE` a leu antes do checkpoint, a imagem pode sair já podada, e a réplica ficaria como em C.
+- **Réplica mais limpa não é método de limpeza.** O zero de H3 é da tabela. O WAL que trouxe o dado continua no `pg_wal` da réplica até ser reciclado, e o primário guarda o resto.
+- **A réplica foi criada antes do pedido.** Uma criada depois do `VACUUM` nasce de um backup físico, que leva o resto do primário, como mediu a fase 2.
+- **A pausa imita o atraso, e não a queda.** Com a réplica desligada, o WAL que falta fica no primário ou se perde. Slot parado e consulta longa com `hot_standby_feedback` ligado podem impedir a limpeza no próprio primário. Nada disso é medido.
+- **Uma réplica, assíncrona, no mesmo runner.** Ficam fora réplica em cascata, réplica lógica, e réplica promovida a primário.
+- **As sondas não são atualizadas antes do pedido**, o caso com menos resto na fase 1.
+- **Só os arquivos, e não o disco,** como na fase 2.
