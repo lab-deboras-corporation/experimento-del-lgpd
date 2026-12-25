@@ -18,6 +18,14 @@ COMANDO = {"S": VACUUM, "C": VACUUM, "F": "vacuum (full, verbose) doc"}
 MARCOS = ["redo_do_esquecimento", "antes_do_update", "depois_do_update", "antes_da_limpeza", "depois_da_limpeza"]
 ETAPAS = ["dados", "subida", "carga", "indice", "analyze", "assinaturas", "replica", "leitura_1", "esquecimento", "pausa", "limpeza", "leitura_2", "retomada", "leitura_3", "trafego", "leitura_4", "total"]
 
+def momentos_da_imagem(paginas):
+    """Em quantas páginas podadas a imagem saiu antes da poda, na poda, na segunda passada ou em nenhuma. Uma página pode entrar em mais de um momento."""
+    r = {"paginas": 0, "antes_da_poda": 0, "na_poda": 0, "na_segunda_passada": 0, "em_nenhuma": 0}
+    for ordem, n in (paginas or {}).items():
+        x = ordem.split(" > "); poda = next(i for i, t in enumerate(x) if t.startswith("PRUNE_VACUUM")); imagem = [t.endswith("+imagem") for t in x]
+        r["paginas"] += n; r["antes_da_poda"] += n * any(imagem[:poda]); r["na_poda"] += n * (x[poda] == "PRUNE_VACUUM_SCAN+imagem")
+        r["na_segunda_passada"] += n * ("PRUNE_VACUUM_CLEANUP+imagem" in x); r["em_nenhuma"] += n * (not any(imagem))
+    return r
 def sondas(l): return sorted(set().union(*l["sonda"].values()))
 
 def conferir(pasta):
@@ -60,6 +68,7 @@ def conferir(pasta):
         exigir("5", reg.get("linhas_trafego") == reg["linhas"] // 10, f"linhas de tráfego: {reg.get('linhas_trafego')}")
         # 6. fator, pelo WAL do trecho. As passadas e os UPDATE vistos provam que o trecho foi lido
         redos, passadas = trecho.get("checkpoint_redo"), trecho.get("passadas", {}); scan, cleanup = passadas.get("PRUNE_VACUUM_SCAN", {}), passadas.get("PRUNE_VACUUM_CLEANUP", {})
+        exigir("6", "erro" not in trecho, f"leitura do trecho com erro: {trecho.get('erro')}")
         exigir("6", trecho.get("updates_na_tabela", 0) >= reg["linhas"] // 100, f"UPDATE vistos no trecho: {trecho.get('updates_na_tabela')}")
         if celula in "SC": exigir("6", scan.get("registros") and cleanup.get("registros"), f"as duas passadas do VACUUM não aparecem no trecho: {passadas}")
         if celula == "C": exigir("6", len(redos or []) == 1 and (scan.get("ultimo") or redos[0]) < redos[0] < (cleanup.get("primeiro") or 0), f"checkpoint fora do meio da limpeza: {redos}, {passadas}")
@@ -96,7 +105,8 @@ def conferir(pasta):
             exigir("9", not diferentes, f"configuração do {lado} diferente da régua: {diferentes}")
         exigir("9", reg.get("autovacuum_na_tabela") == 0 and reg.get("slots_no_fim") == {"primario": 0, "replica": 0}, "autovacuum na tabela ou slot de replicação")
         exigir("9", celula == "F" or re.search(r"^removable cutoff: \d+, which was \d+ XIDs old", log, re.M), "sem o corte de remoção no log do VACUUM")
-        exigir("9", sorted(reg.get("opcoes_tabela") or []) == ["autovacuum_enabled=false", "fillfactor=80"], f"opções da tabela: {reg.get('opcoes_tabela')}")
+        for lado in LADOS:
+            p = postgres.get(lado) or {}; exigir("9", sorted(p.get("opcoes_tabela") or []) == ["autovacuum_enabled=false", "fillfactor=80"] and p.get("extensoes") == ext, f"{lado}: opções da tabela {p.get('opcoes_tabela')}, extensões {p.get('extensoes')}")
     nao_coube = reg.get("codigo") == 143 and reg.get("tempos", {}).get("total", 0) >= LIMITE_S - 60
     falhas = {k: v for k, v in falhas.items() if v}; para = [f"critério {c}" for c in PARAM_A_RODADA if c in falhas] + ["não coube em 5 h 30 min"] * nao_coube
     situacao = "nao_vale" if any(c in falhas for c in PARAM_A_RODADA) or (completa and falhas) else "vale" if completa else "parou"
@@ -106,7 +116,8 @@ def conferir(pasta):
     recursos = [l.split("\t") for l in ler("recursos.tsv").splitlines() if l.count("\t") == 2]
     return {"celula": celula, "semente": reg.get("semente"), "linhas": reg.get("linhas"), "situacao": situacao, "para_a_rodada": para, "falhas": falhas, "entrada_sha256": reg.get("entrada_sha256"),
             "sondas": {str(n): {lado: {p: sondas(leituras[n, lado, p]) for p in PARTES if (n, lado, p) in leituras} for lado in LADOS} for n in range(1, 5)},
-            "mesmas_posicoes_na_tabela": iguais, "paginas_podadas": reg.get("trecho", {}).get("paginas_podadas"), "imagens_no_trecho": {k: v["imagens"] for k, v in reg.get("trecho", {}).get("tipos", {}).items() if v["imagens"]},
+            "mesmas_posicoes_na_tabela": iguais, "imagem_das_paginas_podadas": momentos_da_imagem(reg.get("trecho", {}).get("paginas_podadas")),
+            **{f"imagens_{nome}": {k: v[campo] for k, v in reg.get("trecho", {}).get("tipos", {}).items() if v[campo]} for nome, campo in (("no_trecho", "imagens"), ("da_limpeza", "imagens_da_limpeza"))},
             "segundos_ate_aplicar_a_limpeza": reg.get("segundos_ate_aplicar_a_limpeza"), "histograma": reg.get("histograma"), "arquivos_sumidos": reg.get("arquivos_sumidos", []),
             "menor_disco_livre_kb": min((int(r[1]) for r in recursos), default=None), "menor_memoria_disponivel_kb": min((int(r[2]) for r in recursos), default=None), "tempos": reg.get("tempos", {})}
 
@@ -116,7 +127,7 @@ def principal(pasta):
     print(f"### Célula {c['celula']}, semente {c['semente']}, {c['linhas']} linhas: {c['situacao']}\n\n| Leitura | Lado | " + " | ".join(PARTES) + " |\n|---|---|" + "---|" * len(PARTES))
     for n, lados in c["sondas"].items():
         for lado, ps in lados.items(): print(f"| {n} | {lado} | " + " | ".join(str(len(ps[p])) if p in ps else "-" for p in PARTES) + " |")
-    print(f"\nMesmas posições na tabela, por leitura: {c['mesmas_posicoes_na_tabela']}. Páginas podadas: {c['paginas_podadas']}\n\nTempos (s): {json.dumps(c['tempos'])}\n")
+    print(f"\nMesmas posições na tabela, por leitura: {c['mesmas_posicoes_na_tabela']}. Imagem das páginas podadas: {c['imagem_das_paginas_podadas']}\n\nTempos (s): {json.dumps(c['tempos'])}\n")
     for k, v in c["falhas"].items():
         for x in v[:10]: print(f"- **Critério {k}:** {x}")
     if c["para_a_rodada"]:

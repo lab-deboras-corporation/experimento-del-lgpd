@@ -19,7 +19,7 @@ f2 = _fase2(); f1 = f2.f1
 
 VACUUM, FULL = f2.METODOS["V"], f2.METODOS["F"]
 CELULAS = {"S": VACUUM, "C": VACUUM, "F": FULL}             # C: com um CHECKPOINT enquanto o VACUUM limpa os índices
-LADOS, SEGMENTO, ESPERA_S = ("primario", "replica"), 16 << 20, 1800
+LADOS, SEGMENTO, ESPERA_S, ETAPA_S = ("primario", "replica"), 16 << 20, 1800, 3600
 SQL_POSICAO = "select (pg_current_wal_insert_lsn() - '0/0')::bigint"
 SQL_REDO = "select (redo_lsn - '0/0')::bigint from pg_control_checkpoint()"
 
@@ -33,6 +33,11 @@ class Execucao(f2.Execucao):
         self.celula, self.lado, self.bds = celula, "primario", {}
         self.conts = {"primario": f1.CONT, "replica": f"{f1.CONT}-replica"}; self.rede = f"{f1.CONT}-rede"
         self.reg |= {"celula": celula, "comando_limpeza": CELULAS[celula], "marcos": {}, "checkpoints": {}, "leituras": []}
+
+    def passo(self, nome, funcao):
+        """Um docker exec pode ficar preso, como num teste: a etapa que passa de uma hora para com erro, em vez de gastar o limite da execução."""
+        def presa(*_): signal.alarm(60); raise RuntimeError(f"a etapa {nome} passou de {ETAPA_S} s")      # de novo em 60 s, se o encerramento também prender
+        signal.signal(signal.SIGALRM, presa); signal.alarm(ETAPA_S); super().passo(nome, funcao); signal.alarm(0)
 
     # ---- os dois lados: tudo o que vem das outras fases age no lado atual
     @property
@@ -72,7 +77,8 @@ class Execucao(f2.Execucao):
         for lado in LADOS:
             with self.em(lado):
                 self.reg["postgres"][lado] = dict(self.sql("select name, setting || coalesce(' ' || unit, '') from pg_settings where name = any(%s)", (nomes,)))
-                self.reg["postgres"][lado]["slots"] = valor(self.bd, "select count(*) from pg_replication_slots")
+                self.reg["postgres"][lado] |= {"slots": valor(self.bd, "select count(*) from pg_replication_slots"), "extensoes": dict(self.sql("select extname, extversion from pg_extension")),
+                                               "opcoes_tabela": valor(self.bd, "select reloptions from pg_class where oid = 'doc'::regclass")}
         self.reg["filenode"] = valor(self.bd, "select pg_relation_filenode('doc')")
 
     # ---- posições do WAL e checkpoints
@@ -145,7 +151,9 @@ class Execucao(f2.Execucao):
         primario, replica = self.bds["primario"], self.bds["replica"]
         self.checkpoint_do_primario(); primario.execute("update controle set texto = texto")
         posicao = self.posicao(); self.receber(posicao)
-        if n == 2: self.medir_trecho()                      # antes do CHECKPOINT da réplica, que pode reciclar o começo do trecho
+        if n == 2:                                          # antes do CHECKPOINT da réplica, que pode reciclar o começo do trecho
+            try: self.medir_trecho()
+            except RuntimeError as e: self.reg["trecho"] = {"erro": str(e)[-500:]}             # reprova pelo critério 6, e as leituras continuam
         else: self.aplicar(posicao)
         reg = {"leitura": n, "primario": posicao, "redo_primario": valor(primario, SQL_REDO), "antes": self.estado(), "redo_replica_antes": valor(replica, SQL_REDO)}
         replica.execute("checkpoint"); reg["redo_replica"] = valor(replica, SQL_REDO)
@@ -183,7 +191,7 @@ class Execucao(f2.Execucao):
         if ajudante: ajudante.join()
         self.contar_checkpoints("depois_da_limpeza"); self.receber(self.reg["marcos"]["depois_da_limpeza"])
     def medir_trecho(self):
-        """O WAL do esquecimento ao fim da limpeza, lido na réplica: checkpoints, imagens por tipo de registro e a ordem dos registros de cada página podada."""
+        """O WAL do esquecimento ao fim da limpeza, lido na réplica: checkpoints, imagens por tipo de registro e, em cada página podada, a ordem das passadas e de todo registro que levou a imagem dela."""
         m, tipos, redos, paginas, passadas = self.reg["marcos"], {}, [], collections.defaultdict(list), {"PRUNE_VACUUM_SCAN": [], "PRUNE_VACUUM_CLEANUP": []}
         alvo, updates = re.compile(rf"rel \d+/\d+/{self.reg['filenode']} (?:fork main )?blk (\d+)( FPW)?"), 0
         with self.em("replica"):
@@ -191,16 +199,18 @@ class Execucao(f2.Execucao):
                 for l in map(bytes.decode, p.stdout):
                     r = re.match(r"rmgr: (\S+).*? lsn: (\w+)/(\w+),.*? desc: ([\w+]+)", l)
                     if not r: raise RuntimeError(f"linha do pg_waldump fora do formato: {l[:200]}")
-                    tipo, onde = r[4], (int(r[2], 16) << 32) + int(r[3], 16); t = tipos.setdefault(f"{r[1]}/{tipo}", {"registros": 0, "imagens": 0}); t["registros"] += 1; t["imagens"] += l.count(" FPW")
+                    tipo, onde = r[4], (int(r[2], 16) << 32) + int(r[3], 16); t = tipos.setdefault(f"{r[1]}/{tipo}", {"registros": 0, "imagens": 0, "imagens_da_limpeza": 0})
+                    imagens = l.count(" FPW"); t["registros"] += 1; t["imagens"] += imagens; t["imagens_da_limpeza"] += imagens * (onde >= m["antes_da_limpeza"])
                     if tipo == "CHECKPOINT_REDO": redos.append(onde)
-                    if not (a := alvo.search(l)): continue
+                    if not (blocos := alvo.findall(l)): continue
                     updates += r[1] == "Heap" and "UPDATE" in tipo
                     if tipo in passadas: passadas[tipo].append(onde)
-                    if tipo in passadas or tipo == "FPI_FOR_HINT": paginas[a[1]].append(tipo + ("+imagem" if a[2] and tipo in passadas else ""))
+                    for bloco, imagem in blocos:
+                        if imagem or tipo in passadas: paginas[bloco].append(tipo + ("+imagem" if imagem else ""))
             if p.returncode: raise RuntimeError("o pg_waldump não leu o trecho até o fim")
             for nome, inicio in (("trecho", "antes_do_update"), ("limpeza", "antes_da_limpeza")):
                 with open(f"{self.saida}/wal-{nome}.txt", "w") as f: f.write(self.sh(f"pg_waldump -p $PGDATA/pg_wal --stats=record -s {lsn(m[inicio])} -e {lsn(m['depois_da_limpeza'])}") + "\n")
-        podadas = collections.Counter(" > ".join(x) for x in paginas.values() if any(t.startswith("PRUNE") for t in x))
+        podadas = collections.Counter(" > ".join(x) for x in paginas.values() if any(t.startswith("PRUNE_VACUUM") for t in x))
         self.reg["trecho"] = {"tipos": tipos, "checkpoint_redo": redos, "updates_na_tabela": updates, "paginas_podadas": dict(podadas),
                               "passadas": {k: {"registros": len(v), "primeiro": min(v, default=None), "ultimo": max(v, default=None)} for k, v in passadas.items()}}
     def retomar(self):
@@ -222,6 +232,7 @@ class Execucao(f2.Execucao):
         self.reg["slots_no_fim"] = {lado: valor(self.bds[lado], "select count(*) from pg_replication_slots") for lado in LADOS}
 
     def encerrar(self, codigo, inicio):
+        signal.alarm(0)
         with open(f"{self.saida}/replica.log", "w") as f: subprocess.run(["docker", "logs", self.conts["replica"]], stdout=f, stderr=subprocess.STDOUT)
         subprocess.run(["docker", "rm", "-fv", self.conts["replica"]], capture_output=True)
         super().encerrar(codigo, inicio); subprocess.run(["docker", "network", "rm", self.rede], capture_output=True)

@@ -31,6 +31,7 @@ for base in sys.argv[1:4]:
     # fator: checkpoint a mais, a menos ou fora do meio; e um trecho que não foi lido não passa por "sem checkpoint"
     T = lambda f: R(lambda r: f(r["trecho"]))
     espera(T(lambda t: t["checkpoint_redo"].append(1)), "nao_vale", "6"); espera(T(lambda t: t.update(updates_na_tabela=0)), "nao_vale", "6")
+    espera(R(lambda r: r.update(trecho={"erro": "x"})), "nao_vale", "6")
     if celula != "F": espera(T(lambda t: t["passadas"]["PRUNE_VACUUM_CLEANUP"].update(registros=0, primeiro=None)), "nao_vale", "6")
     if celula == "C":
         espera(T(lambda t: t["checkpoint_redo"].clear()), "nao_vale", "6")
@@ -46,7 +47,7 @@ for base in sys.argv[1:4]:
     # registro
     espera(mudar(base, "leituras.jsonl", lambda t: "\n".join(t.splitlines()[:-1])), "nao_vale", "9"); espera(mudar(base, "leituras.jsonl", lambda t: t + t.splitlines()[-1]), "nao_vale", "9")
     espera(mudar(base, "wal-limpeza.txt", lambda t: ""), "nao_vale", "9"); espera(R(lambda r: r.update(codigo=1)), "nao_vale", "9"); espera(R(lambda r: r.update(slots_no_fim={"primario": 1, "replica": 0})), "nao_vale", "9")
-    espera(L(3, "replica", "tabela", lambda l: l.update(listados=1)), "nao_vale", "9"); espera(R(lambda r: r["postgres"]["replica"].update(hot_standby_feedback="on")), "nao_vale", "9")
+    espera(L(3, "replica", "tabela", lambda l: l.update(listados=1)), "nao_vale", "9"); espera(R(lambda r: r["postgres"]["replica"].update(hot_standby_feedback="on")), "nao_vale", "9"); espera(R(lambda r: r["postgres"]["replica"].pop("extensoes")), "nao_vale", "9")
     # parou: o que foi lido ainda é conferido
     espera(R(lambda r: (r.update(codigo=1), r["leituras"].pop())), "parou", None); espera(R(lambda r: (r.update(codigo=143), r["leituras"].pop(), r["tempos"].update(total=19801))), "parou", None, True)
     espera(mudar(base, "registro.json", lambda t: t[:200]), "parou", "1")
@@ -54,6 +55,9 @@ for base in sys.argv[1:4]:
         espera(conferir.conferir(d), "parou", "1"); l = json.loads(open(f"{base}/leituras.jsonl").readline()); l["negativo"]["heap"].append(1)
         open(f"{d}/leituras.jsonl", "w").write(json.dumps(l)); espera(conferir.conferir(d), "nao_vale", "13", True)
     trocada = L(3, "replica", "tabela", lambda l: l.update(copias=[["sonda", 1, "heap", "doc", 0]])); assert trocada["mesmas_posicoes_na_tabela"][3] is False
+
+assert conferir.momentos_da_imagem({"UPDATE+imagem > PRUNE_VACUUM_SCAN > PRUNE_VACUUM_CLEANUP": 5, "PRUNE_VACUUM_SCAN+imagem > PRUNE_VACUUM_CLEANUP+imagem": 3, "PRUNE_VACUUM_SCAN > PRUNE_VACUUM_CLEANUP": 2}) == \
+    {"paginas": 10, "antes_da_poda": 5, "na_poda": 3, "na_segunda_passada": 3, "em_nenhuma": 2}
 
 # veredito: um caso para cada leitura possível
 TODAS = list(range(1, 21))
