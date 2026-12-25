@@ -13,7 +13,7 @@ jobs:
     timeout-minutes: 10
     strategy:
       matrix:
-        execucao: ["51822855823", "51833098250"]
+        execucao: ["51838100169"]
     env:
       GH_TOKEN: ${{ github.token }}
       API: repos/${{ github.repository }}/actions
