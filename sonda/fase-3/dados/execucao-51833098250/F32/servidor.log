@@ -1,0 +1,22 @@
+2026-12-25 19:09:22.243 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-25 19:09:22.243 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-25 19:09:22.243 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-25 19:09:22.244 UTC [1] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5432"
+2026-12-25 19:09:22.246 UTC [25] LOG:  database system was shut down at 2026-12-25 19:09:21 UTC
+2026-12-25 19:09:22.250 UTC [1] LOG:  database system is ready to accept connections
+2026-12-25 19:11:09.002 UTC [23] LOG:  checkpoint starting: immediate force wait
+2026-12-25 19:11:09.595 UTC [23] LOG:  checkpoint complete: wrote 15575 buffers (95.1%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 20 recycled; write=0.054 s, sync=0.450 s, total=0.594 s; sync files=123, longest=0.447 s, average=0.004 s; distance=319793 kB, estimate=319793 kB; lsn=0/15000080, redo lsn=0/15000028
+2026-12-25 19:11:14.045 UTC [23] LOG:  checkpoint starting: immediate force wait
+2026-12-25 19:11:14.047 UTC [23] LOG:  checkpoint complete: wrote 0 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.001 s, total=0.002 s; sync files=0, longest=0.000 s, average=0.000 s; distance=16384 kB, estimate=289452 kB; lsn=0/160000B8, redo lsn=0/16000060
+2026-12-25 19:11:29.440 UTC [23] LOG:  checkpoint starting: immediate force wait
+2026-12-25 19:11:29.443 UTC [23] LOG:  checkpoint complete: wrote 5 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.003 s; sync files=4, longest=0.001 s, average=0.001 s; distance=20 kB, estimate=260509 kB; lsn=0/16005268, redo lsn=0/16005210
+2026-12-25 19:11:29.570 UTC [29] INFO:  vacuuming "public.doc"
+2026-12-25 19:11:31.254 UTC [29] INFO:  "public.doc": found 1000 removable, 100000 nonremovable row versions in 28352 pages
+2026-12-25 19:11:31.254 UTC [29] DETAIL:  0 dead row versions cannot be removed yet.
+	CPU: user: 0.86 s, system: 0.15 s, elapsed: 1.68 s.
+2026-12-25 19:13:02.006 UTC [23] LOG:  checkpoint starting: immediate force wait
+2026-12-25 19:13:02.839 UTC [23] LOG:  checkpoint complete: wrote 16190 buffers (98.8%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 18 recycled; write=0.045 s, sync=0.785 s, total=0.834 s; sync files=31, longest=0.783 s, average=0.026 s; distance=308776 kB, estimate=308776 kB; lsn=0/28D8F598, redo lsn=0/28D8F540
+2026-12-25 19:13:28.906 UTC [23] LOG:  checkpoint starting: immediate force wait
+2026-12-25 19:13:28.909 UTC [23] LOG:  checkpoint complete: wrote 9 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.003 s; sync files=6, longest=0.001 s, average=0.001 s; distance=34 kB, estimate=277902 kB; lsn=0/28D97E18, redo lsn=0/28D97DC0
+2026-12-25 19:14:05.117 UTC [23] LOG:  checkpoint starting: immediate force wait
+2026-12-25 19:14:05.447 UTC [23] LOG:  checkpoint complete: wrote 31 buffers (0.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 6 recycled; write=0.001 s, sync=0.327 s, total=0.331 s; sync files=7, longest=0.272 s, average=0.047 s; distance=94872 kB, estimate=259599 kB; lsn=0/2EA3DE38, redo lsn=0/2EA3DDE0

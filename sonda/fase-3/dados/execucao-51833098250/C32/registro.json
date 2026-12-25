@@ -1,0 +1,379 @@
+{
+ "celula": "C",
+ "semente": 32,
+ "linhas": 100000,
+ "esquecidos": 1000,
+ "tempos": {
+  "dados": 1.57,
+  "subida": 2.13,
+  "carga": 20.75,
+  "indice": 83.46,
+  "analyze": 0.11,
+  "assinaturas": 0.05,
+  "replica": 5.06,
+  "leitura_1": 24.15,
+  "esquecimento": 0.15,
+  "pausa": 0.0,
+  "limpeza": 210.84,
+  "leitura_2": 36.39,
+  "retomada": 0.59,
+  "leitura_3": 35.36,
+  "trafego": 19.23,
+  "leitura_4": 28.72,
+  "total": 469.0
+ },
+ "comando_limpeza": "vacuum (verbose, index_cleanup on) doc",
+ "marcos": {
+  "redo_do_esquecimento": 369119760,
+  "antes_do_update": 369119968,
+  "depois_do_update": 377635248,
+  "antes_da_limpeza": 377635248,
+  "depois_da_limpeza": 707067896
+ },
+ "checkpoints": {
+  "antes_do_esquecimento": {
+   "num_timed": 0,
+   "num_requested": 2,
+   "num_done": 2
+  },
+  "antes_da_limpeza": {
+   "num_timed": 0,
+   "num_requested": 3,
+   "num_done": 3
+  },
+  "depois_da_limpeza": {
+   "num_timed": 0,
+   "num_requested": 4,
+   "num_done": 4
+  }
+ },
+ "leituras": [
+  {
+   "leitura": 1,
+   "primario": 369119704,
+   "redo_primario": 369098848,
+   "antes": {
+    "streaming": [
+     "streaming"
+    ],
+    "em_recuperacao": true,
+    "pausa": "not paused",
+    "conflitos": 0,
+    "recebida": 369119704,
+    "aplicada": 369119704
+   },
+   "redo_replica_antes": 352321576,
+   "redo_replica": 369098848,
+   "depois": {
+    "streaming": [
+     "streaming"
+    ],
+    "em_recuperacao": true,
+    "pausa": "not paused",
+    "conflitos": 0,
+    "recebida": 369119760,
+    "aplicada": 369119760
+   }
+  },
+  {
+   "leitura": 2,
+   "primario": 707097016,
+   "redo_primario": 707067896,
+   "antes": {
+    "streaming": [
+     "streaming"
+    ],
+    "em_recuperacao": true,
+    "pausa": "paused",
+    "conflitos": 0,
+    "recebida": 707097016,
+    "aplicada": 377635248
+   },
+   "redo_replica_antes": 369098848,
+   "redo_replica": 369119760,
+   "depois": {
+    "streaming": [
+     "streaming"
+    ],
+    "em_recuperacao": true,
+    "pausa": "paused",
+    "conflitos": 0,
+    "recebida": 707097072,
+    "aplicada": 377635248
+   }
+  },
+  {
+   "leitura": 3,
+   "primario": 707123752,
+   "redo_primario": 707097072,
+   "antes": {
+    "streaming": [
+     "streaming"
+    ],
+    "em_recuperacao": true,
+    "pausa": "not paused",
+    "conflitos": 0,
+    "recebida": 707123752,
+    "aplicada": 707123752
+   },
+   "redo_replica_antes": 369119760,
+   "redo_replica": 707097072,
+   "depois": {
+    "streaming": [
+     "streaming"
+    ],
+    "em_recuperacao": true,
+    "pausa": "not paused",
+    "conflitos": 0,
+    "recebida": 707123808,
+    "aplicada": 707123808
+   }
+  },
+  {
+   "leitura": 4,
+   "primario": 810007216,
+   "redo_primario": 809987368,
+   "antes": {
+    "streaming": [
+     "streaming"
+    ],
+    "em_recuperacao": true,
+    "pausa": "not paused",
+    "conflitos": 0,
+    "recebida": 810007216,
+    "aplicada": 810007216
+   },
+   "redo_replica_antes": 707097072,
+   "redo_replica": 809987368,
+   "depois": {
+    "streaming": [
+     "streaming"
+    ],
+    "em_recuperacao": true,
+    "pausa": "not paused",
+    "conflitos": 0,
+    "recebida": 810007272,
+    "aplicada": 810007272
+   }
+  }
+ ],
+ "runner": {
+  "imagem": "ubuntu24 20261129.29.1",
+  "cpus": 4,
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "memoria_kb": 16366488,
+  "kernel": "7.0.0-1020-azure",
+  "docker": "28.0.4",
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "imagem_postgres": "sha256:ca3327f092e10e6f256b922b3ad6dbc9bb76215e428d53f135fc8de6e30dc9b3"
+ },
+ "disco_livre_antes_kb": 88133884,
+ "entrada_sha256": {
+  "vetores-000.f16": "6b8bf213d90388ca1f66a7f044b8b0c465c2762e3132bdfc66e678ea26e85b44",
+  "ids-000.txt": "29ade00c744329c9f74c7f6062a8faa6a14cbf20649087a88099ab0c6870236c",
+  "textos": "dd4e61ea59403ea8e78aae06051b40932d6b78a2c54093704ba64e4dc17c2429"
+ },
+ "postgres": {
+  "primario": {
+   "archive_mode": "off",
+   "autovacuum": "on",
+   "checkpoint_timeout": "1800 s",
+   "data_checksums": "on",
+   "full_page_writes": "on",
+   "hot_standby_feedback": "off",
+   "maintenance_work_mem": "2097152 kB",
+   "max_parallel_maintenance_workers": "2",
+   "max_wal_size": "4096 MB",
+   "min_wal_size": "2048 MB",
+   "server_version": "18.7 (Debian 18.7-1.pgdg13+2)",
+   "shared_buffers": "16384 8kB",
+   "wal_compression": "pglz",
+   "wal_level": "logical",
+   "wal_recycle": "on",
+   "slots": 0,
+   "extensoes": {
+    "plpgsql": "1.0",
+    "vector": "0.8.7",
+    "pg_repack": "1.5.3",
+    "pageinspect": "1.13"
+   },
+   "opcoes_tabela": [
+    "fillfactor=80",
+    "autovacuum_enabled=false"
+   ]
+  },
+  "replica": {
+   "archive_mode": "off",
+   "autovacuum": "on",
+   "checkpoint_timeout": "1800 s",
+   "data_checksums": "on",
+   "full_page_writes": "on",
+   "hot_standby_feedback": "off",
+   "maintenance_work_mem": "2097152 kB",
+   "max_parallel_maintenance_workers": "2",
+   "max_wal_size": "4096 MB",
+   "min_wal_size": "2048 MB",
+   "server_version": "18.7 (Debian 18.7-1.pgdg13+2)",
+   "shared_buffers": "16384 8kB",
+   "wal_compression": "pglz",
+   "wal_level": "logical",
+   "wal_recycle": "on",
+   "slots": 0,
+   "extensoes": {
+    "plpgsql": "1.0",
+    "vector": "0.8.7",
+    "pg_repack": "1.5.3",
+    "pageinspect": "1.13"
+   },
+   "opcoes_tabela": [
+    "fillfactor=80",
+    "autovacuum_enabled=false"
+   ]
+  }
+ },
+ "extensoes": {
+  "plpgsql": "1.0",
+  "vector": "0.8.7",
+  "pg_repack": "1.5.3",
+  "pageinspect": "1.13"
+ },
+ "opcoes_tabela": [
+  "fillfactor=80",
+  "autovacuum_enabled=false"
+ ],
+ "histograma": {
+  "textos": 101,
+  "de_esquecidos": 1
+ },
+ "filenode": 16796,
+ "linhas_esquecidas": 1000,
+ "corte_de_remocao": {
+  "corte": 775,
+  "transacoes_atras": 0,
+  "outras_transacoes_abertas": 0
+ },
+ "fase_na_volta_do_checkpoint": "vacuuming indexes",
+ "trecho": {
+  "tipos": {
+   "Heap/UPDATE": {
+    "registros": 1000,
+    "imagens": 978,
+    "imagens_da_limpeza": 0
+   },
+   "Btree/INSERT_LEAF": {
+    "registros": 998,
+    "imagens": 440,
+    "imagens_da_limpeza": 0
+   },
+   "Btree/DEDUP": {
+    "registros": 5,
+    "imagens": 0,
+    "imagens_da_limpeza": 0
+   },
+   "Btree/SPLIT_R": {
+    "registros": 2,
+    "imagens": 0,
+    "imagens_da_limpeza": 0
+   },
+   "Btree/INSERT_UPPER": {
+    "registros": 2,
+    "imagens": 1,
+    "imagens_da_limpeza": 0
+   },
+   "Transaction/COMMIT": {
+    "registros": 1,
+    "imagens": 0,
+    "imagens_da_limpeza": 0
+   },
+   "Heap2/VISIBLE": {
+    "registros": 28328,
+    "imagens": 27329,
+    "imagens_da_limpeza": 27329
+   },
+   "Heap2/PRUNE_VACUUM_SCAN": {
+    "registros": 1002,
+    "imagens": 0,
+    "imagens_da_limpeza": 0
+   },
+   "Standby/RUNNING_XACTS": {
+    "registros": 15,
+    "imagens": 0,
+    "imagens_da_limpeza": 0
+   },
+   "XLOG/FPI_FOR_HINT": {
+    "registros": 38,
+    "imagens": 38,
+    "imagens_da_limpeza": 38
+   },
+   "Btree/VACUUM": {
+    "registros": 444,
+    "imagens": 3,
+    "imagens_da_limpeza": 3
+   },
+   "Generic/Generic": {
+    "registros": 179579,
+    "imagens": 20952,
+    "imagens_da_limpeza": 20952
+   },
+   "XLOG/CHECKPOINT_REDO": {
+    "registros": 1,
+    "imagens": 0,
+    "imagens_da_limpeza": 0
+   },
+   "XLOG/CHECKPOINT_ONLINE": {
+    "registros": 1,
+    "imagens": 0,
+    "imagens_da_limpeza": 0
+   },
+   "Heap2/PRUNE_VACUUM_CLEANUP": {
+    "registros": 993,
+    "imagens": 978,
+    "imagens_da_limpeza": 978
+   },
+   "Heap/INPLACE": {
+    "registros": 6,
+    "imagens": 3,
+    "imagens_da_limpeza": 3
+   },
+   "Transaction/INVALIDATION": {
+    "registros": 3,
+    "imagens": 0,
+    "imagens_da_limpeza": 0
+   },
+   "Standby/INVALIDATIONS": {
+    "registros": 3,
+    "imagens": 0,
+    "imagens_da_limpeza": 0
+   }
+  },
+  "checkpoint_redo": [
+   545111288
+  ],
+  "updates_na_tabela": 1000,
+  "paginas_podadas": {
+   "UPDATE+imagem > PRUNE_VACUUM_SCAN > PRUNE_VACUUM_CLEANUP+imagem": 978
+  },
+  "passadas": {
+   "PRUNE_VACUUM_SCAN": {
+    "registros": 978,
+    "primeiro": 377916120,
+    "ultimo": 537933480
+   },
+   "PRUNE_VACUUM_CLEANUP": {
+    "registros": 978,
+    "primeiro": 702707312,
+    "ultimo": 707058696
+   }
+  }
+ },
+ "segundos_ate_aplicar_a_limpeza": 0.59,
+ "linhas_trafego": 10000,
+ "autovacuum_na_tabela": 0,
+ "slots_no_fim": {
+  "primario": 0,
+  "replica": 0
+ },
+ "codigo": 0,
+ "disco_livre_depois_kb": 87264012
+}

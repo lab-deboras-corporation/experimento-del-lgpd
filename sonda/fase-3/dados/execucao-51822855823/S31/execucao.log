@@ -1,0 +1,73 @@
+== dados 17:36:20
+== subida 17:36:22
+== carga 17:36:24
+== indice 17:36:49
+== analyze 17:38:54
+== assinaturas 17:38:54
+== replica 17:38:54
+== leitura_1 17:38:56
+== esquecimento 17:39:28
+== pausa 17:39:28
+== limpeza 17:39:28
+== leitura_2 17:43:43
+Traceback (most recent call last):
+  File "/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/sonda/fase-3/rodar.py", line 105, in ler
+    with processo: a, k = leitor.procurar(transformar(processo.stdout), self.padroes)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/sonda/fase-3/../fase-2/leitor.py", line 11, in procurar
+    while bloco := fluxo.read(BLOCO):
+                   ^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/sonda/fase-3/../fase-2/leitor.py", line 26, in read
+    b = self.fluxo.read(n - n % PAGINA)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/sonda/fase-3/rodar.py", line 39, in presa
+    def presa(*_): signal.alarm(60); raise RuntimeError(f"a etapa {nome} passou de {ETAPA_S} s")      # de novo em 60 s, se o encerramento também prender
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: a etapa leitura_2 passou de 3600 s
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/sonda/fase-3/rodar.py", line 256, in <module>
+    if __name__ == "__main__": principal(*sys.argv[1:])
+                               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/sonda/fase-3/rodar.py", line 252, in principal
+    try: e.tudo(); codigo = 0
+         ^^^^^^^^
+  File "/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/sonda/fase-3/rodar.py", line 229, in tudo
+    self.passo("leitura_2", lambda: self.leitura(2)); self.passo("retomada", self.retomar); self.passo("leitura_3", lambda: self.leitura(3))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/sonda/fase-3/rodar.py", line 40, in passo
+    signal.signal(signal.SIGALRM, presa); signal.alarm(ETAPA_S); super().passo(nome, funcao); signal.alarm(0)
+                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/sonda/fase-2/../fase-1/rodar.py", line 38, in passo
+    print(f"== {nome} {time.strftime('%H:%M:%S', time.gmtime())}", flush=True); t = time.monotonic(); funcao()
+                                                                                                      ^^^^^^^^
+  File "/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/sonda/fase-3/rodar.py", line 229, in <lambda>
+    self.passo("leitura_2", lambda: self.leitura(2)); self.passo("retomada", self.retomar); self.passo("leitura_3", lambda: self.leitura(3))
+                                    ^^^^^^^^^^^^^^^
+  File "/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/sonda/fase-3/rodar.py", line 161, in leitura
+    with self.em(lado): self.ler_lado(n, posicao)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/sonda/fase-3/rodar.py", line 144, in ler_lado
+    self.ler_pg_wal(n, posicao); self.ler_outros(n, relacoes)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/sonda/fase-3/rodar.py", line 134, in ler_pg_wal
+    self.ler(n, "pg_wal", [(self.cat("$PGDATA/pg_wal", segmentos), leitor.SemCabecalhos), (self.fluxo("find /tmp/imagens -type f -print0 | sort -z | xargs -0 -r cat"), lambda f: f)], segmentos=len(segmentos))
+  File "/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/sonda/fase-3/rodar.py", line 105, in ler
+    with processo: a, k = leitor.procurar(transformar(processo.stdout), self.padroes)
+  File "/usr/lib/python3.12/subprocess.py", line 1118, in __exit__
+    self.wait()
+  File "/usr/lib/python3.12/subprocess.py", line 1264, in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 2053, in _wait
+    (pid, sts) = self._try_wait(0)
+                 ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 2011, in _try_wait
+    (pid, sts) = os.waitpid(self.pid, wait_flags)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/sonda/fase-3/rodar.py", line 39, in presa
+    def presa(*_): signal.alarm(60); raise RuntimeError(f"a etapa {nome} passou de {ETAPA_S} s")      # de novo em 60 s, se o encerramento também prender
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: a etapa leitura_2 passou de 3600 s

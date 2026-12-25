@@ -1,0 +1,50 @@
+2026-12-25 19:09:28.933 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-25 19:09:28.934 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-25 19:09:28.934 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-25 19:09:28.935 UTC [1] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5432"
+2026-12-25 19:09:28.937 UTC [25] LOG:  database system was shut down at 2026-12-25 19:09:28 UTC
+2026-12-25 19:09:28.940 UTC [1] LOG:  database system is ready to accept connections
+2026-12-25 19:11:14.683 UTC [23] LOG:  checkpoint starting: immediate force wait
+2026-12-25 19:11:15.275 UTC [23] LOG:  checkpoint complete: wrote 15576 buffers (95.1%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 20 recycled; write=0.053 s, sync=0.454 s, total=0.593 s; sync files=123, longest=0.451 s, average=0.004 s; distance=319793 kB, estimate=319793 kB; lsn=0/15000080, redo lsn=0/15000028
+2026-12-25 19:11:19.747 UTC [23] LOG:  checkpoint starting: immediate force wait
+2026-12-25 19:11:19.749 UTC [23] LOG:  checkpoint complete: wrote 0 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.001 s, total=0.003 s; sync files=0, longest=0.000 s, average=0.000 s; distance=16384 kB, estimate=289452 kB; lsn=0/160000B8, redo lsn=0/16000060
+2026-12-25 19:11:42.803 UTC [23] LOG:  checkpoint starting: immediate force wait
+2026-12-25 19:11:42.806 UTC [23] LOG:  checkpoint complete: wrote 5 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.004 s; sync files=4, longest=0.001 s, average=0.001 s; distance=20 kB, estimate=260509 kB; lsn=0/16005268, redo lsn=0/16005210
+2026-12-25 19:11:42.959 UTC [29] INFO:  vacuuming "postgres.public.doc"
+2026-12-25 19:11:44.908 UTC [29] INFO:  launched 1 parallel vacuum worker for index vacuuming (planned: 1)
+2026-12-25 19:11:44.908 UTC [29] CONTEXT:  while scanning relation "public.doc"
+2026-12-25 19:11:45.043 UTC [23] LOG:  checkpoint starting: immediate force wait
+2026-12-25 19:11:45.986 UTC [23] LOG:  checkpoint complete: wrote 2773 buffers (16.9%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 10 recycled; write=0.017 s, sync=0.916 s, total=0.944 s; sync files=6, longest=0.877 s, average=0.153 s; distance=171866 kB, estimate=251644 kB; lsn=0/20A90770, redo lsn=0/207DBCF8
+2026-12-25 19:15:13.485 UTC [29] INFO:  finished vacuuming "postgres.public.doc": index scans: 1
+	pages: 0 removed, 28352 remain, 28352 scanned (100.00% of total), 0 eagerly scanned
+	tuples: 1000 removed, 100000 remain, 0 are dead but not yet removable
+	removable cutoff: 775, which was 0 XIDs old when operation ended
+	new relfrozenxid: 756, which is 1 XIDs ahead of previous value
+	frozen: 0 pages from table (0.00% of total) had 0 tuples frozen
+	visibility map: 28304 pages set all-visible, 0 pages set all-frozen (0 were all-visible)
+	index scan needed: 978 pages from table (3.45% of total) had 1000 dead item identifiers removed
+	index "doc_pkey": pages: 510 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+	index "doc_hnsw": pages: 20001 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+	avg read rate: 900.329 MB/s, avg write rate: 7.417 MB/s
+	buffer usage: 161123051 hits, 24261502 reads, 199862 dirtied
+	WAL usage: 210292 records, 49268 full page images, 327340636 bytes, 31 buffers full
+	system usage: CPU: user: 1.18 s, system: 0.09 s, elapsed: 210.52 s
+2026-12-25 19:15:13.486 UTC [29] INFO:  vacuuming "postgres.pg_toast.pg_toast_16796"
+2026-12-25 19:15:13.486 UTC [29] INFO:  finished vacuuming "postgres.pg_toast.pg_toast_16796": index scans: 0
+	pages: 0 removed, 0 remain, 0 scanned (100.00% of total), 0 eagerly scanned
+	tuples: 0 removed, 0 remain, 0 are dead but not yet removable
+	removable cutoff: 775, which was 0 XIDs old when operation ended
+	new relfrozenxid: 775, which is 20 XIDs ahead of previous value
+	frozen: 0 pages from table (100.00% of total) had 0 tuples frozen
+	visibility map: 0 pages set all-visible, 0 pages set all-frozen (0 were all-visible)
+	index scan not needed: 0 pages from table (100.00% of total) had 0 dead item identifiers removed
+	avg read rate: 70.383 MB/s, avg write rate: 17.596 MB/s
+	buffer usage: 22 hits, 4 reads, 1 dirtied
+	WAL usage: 2 records, 1 full page images, 1457 bytes, 0 buffers full
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-25 19:15:13.793 UTC [23] LOG:  checkpoint starting: immediate force wait
+2026-12-25 19:15:14.148 UTC [23] LOG:  checkpoint complete: wrote 1242 buffers (7.6%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 10 recycled; write=0.005 s, sync=0.346 s, total=0.355 s; sync files=12, longest=0.319 s, average=0.029 s; distance=158160 kB, estimate=242296 kB; lsn=0/2A250068, redo lsn=0/2A24FFF8
+2026-12-25 19:15:50.774 UTC [23] LOG:  checkpoint starting: immediate force wait
+2026-12-25 19:15:50.777 UTC [23] LOG:  checkpoint complete: wrote 6 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.003 s; sync files=4, longest=0.001 s, average=0.001 s; distance=28 kB, estimate=218069 kB; lsn=0/2A257248, redo lsn=0/2A2571F0
+2026-12-25 19:16:45.362 UTC [23] LOG:  checkpoint starting: immediate force wait
+2026-12-25 19:16:45.766 UTC [23] LOG:  checkpoint complete: wrote 28 buffers (0.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 6 recycled; write=0.001 s, sync=0.401 s, total=0.405 s; sync files=7, longest=0.301 s, average=0.058 s; distance=100478 kB, estimate=206310 kB; lsn=0/30476D80, redo lsn=0/30476D28

@@ -1,0 +1,384 @@
+{
+ "celula": "F",
+ "semente": 31,
+ "linhas": 100000,
+ "esquecidos": 1000,
+ "tempos": {
+  "dados": 1.85,
+  "subida": 2.02,
+  "carga": 27.73,
+  "indice": 123.75,
+  "analyze": 0.11,
+  "assinaturas": 0.07,
+  "replica": 2.39,
+  "leitura_1": 26.24,
+  "esquecimento": 0.13,
+  "pausa": 0.0,
+  "limpeza": 124.86,
+  "leitura_2": 41.36,
+  "retomada": 0.7,
+  "leitura_3": 35.46,
+  "trafego": 22.36,
+  "leitura_4": 30.97,
+  "total": 440.5
+ },
+ "comando_limpeza": "vacuum (full, verbose) doc",
+ "marcos": {
+  "redo_do_esquecimento": 369114416,
+  "antes_do_update": 369114624,
+  "depois_do_update": 377539128,
+  "antes_da_limpeza": 377539128,
+  "depois_da_limpeza": 685171736
+ },
+ "checkpoints": {
+  "antes_do_esquecimento": {
+   "num_timed": 0,
+   "num_requested": 2,
+   "num_done": 2
+  },
+  "antes_da_limpeza": {
+   "num_timed": 0,
+   "num_requested": 3,
+   "num_done": 3
+  },
+  "depois_da_limpeza": {
+   "num_timed": 0,
+   "num_requested": 3,
+   "num_done": 3
+  }
+ },
+ "leituras": [
+  {
+   "leitura": 1,
+   "primario": 369114360,
+   "redo_primario": 369098848,
+   "antes": {
+    "streaming": [
+     "streaming"
+    ],
+    "em_recuperacao": true,
+    "pausa": "not paused",
+    "conflitos": 0,
+    "recebida": 369114360,
+    "aplicada": 369114360
+   },
+   "redo_replica_antes": 352321576,
+   "redo_replica": 369098848,
+   "depois": {
+    "streaming": [
+     "streaming"
+    ],
+    "em_recuperacao": true,
+    "pausa": "not paused",
+    "conflitos": 0,
+    "recebida": 369114416,
+    "aplicada": 369114416
+   }
+  },
+  {
+   "leitura": 2,
+   "primario": 685194456,
+   "redo_primario": 685171736,
+   "antes": {
+    "streaming": [
+     "streaming"
+    ],
+    "em_recuperacao": true,
+    "pausa": "paused",
+    "conflitos": 0,
+    "recebida": 685194456,
+    "aplicada": 377539128
+   },
+   "redo_replica_antes": 369098848,
+   "redo_replica": 369114416,
+   "depois": {
+    "streaming": [
+     "streaming"
+    ],
+    "em_recuperacao": true,
+    "pausa": "paused",
+    "conflitos": 0,
+    "recebida": 685200304,
+    "aplicada": 377539128
+   }
+  },
+  {
+   "leitura": 3,
+   "primario": 685223152,
+   "redo_primario": 685200304,
+   "antes": {
+    "streaming": [
+     "streaming"
+    ],
+    "em_recuperacao": true,
+    "pausa": "not paused",
+    "conflitos": 0,
+    "recebida": 685223152,
+    "aplicada": 685223152
+   },
+   "redo_replica_antes": 369114416,
+   "redo_replica": 685200304,
+   "depois": {
+    "streaming": [
+     "streaming"
+    ],
+    "em_recuperacao": true,
+    "pausa": "not paused",
+    "conflitos": 0,
+    "recebida": 685223208,
+    "aplicada": 685223208
+   }
+  },
+  {
+   "leitura": 4,
+   "primario": 782060576,
+   "redo_primario": 782037744,
+   "antes": {
+    "streaming": [
+     "streaming"
+    ],
+    "em_recuperacao": true,
+    "pausa": "not paused",
+    "conflitos": 0,
+    "recebida": 782060576,
+    "aplicada": 782060576
+   },
+   "redo_replica_antes": 685200304,
+   "redo_replica": 782037744,
+   "depois": {
+    "streaming": [
+     "streaming"
+    ],
+    "em_recuperacao": true,
+    "pausa": "not paused",
+    "conflitos": 0,
+    "recebida": 782060632,
+    "aplicada": 782060632
+   }
+  }
+ ],
+ "runner": {
+  "imagem": "ubuntu24 20261129.29.1",
+  "cpus": 4,
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "memoria_kb": 16367496,
+  "kernel": "7.0.0-1020-azure",
+  "docker": "28.0.4",
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "imagem_postgres": "sha256:50363a891b7dd4a5ee565bc3d68c0a4d8922408614ae84ccce685653aecee8d5"
+ },
+ "disco_livre_antes_kb": 88138860,
+ "entrada_sha256": {
+  "vetores-000.f16": "057d86ec688175e1d5c13d07bc68849c22ddb6a51ae2c7d98543f2d8c5028eba",
+  "ids-000.txt": "3d5a5bec49a8a03fedf12dc008af68b62578ecb29698773c288fdefca507ff76",
+  "textos": "7e5e6b80f66db29e0744641f49f4af7abb7bc6b1bc6070cc8623baeec904e69a"
+ },
+ "postgres": {
+  "primario": {
+   "archive_mode": "off",
+   "autovacuum": "on",
+   "checkpoint_timeout": "1800 s",
+   "data_checksums": "on",
+   "full_page_writes": "on",
+   "hot_standby_feedback": "off",
+   "maintenance_work_mem": "2097152 kB",
+   "max_parallel_maintenance_workers": "2",
+   "max_wal_size": "4096 MB",
+   "min_wal_size": "2048 MB",
+   "server_version": "18.7 (Debian 18.7-1.pgdg13+2)",
+   "shared_buffers": "16384 8kB",
+   "wal_compression": "pglz",
+   "wal_level": "logical",
+   "wal_recycle": "on",
+   "slots": 0,
+   "extensoes": {
+    "plpgsql": "1.0",
+    "vector": "0.8.7",
+    "pg_repack": "1.5.3",
+    "pageinspect": "1.13"
+   },
+   "opcoes_tabela": [
+    "fillfactor=80",
+    "autovacuum_enabled=false"
+   ]
+  },
+  "replica": {
+   "archive_mode": "off",
+   "autovacuum": "on",
+   "checkpoint_timeout": "1800 s",
+   "data_checksums": "on",
+   "full_page_writes": "on",
+   "hot_standby_feedback": "off",
+   "maintenance_work_mem": "2097152 kB",
+   "max_parallel_maintenance_workers": "2",
+   "max_wal_size": "4096 MB",
+   "min_wal_size": "2048 MB",
+   "server_version": "18.7 (Debian 18.7-1.pgdg13+2)",
+   "shared_buffers": "16384 8kB",
+   "wal_compression": "pglz",
+   "wal_level": "logical",
+   "wal_recycle": "on",
+   "slots": 0,
+   "extensoes": {
+    "plpgsql": "1.0",
+    "vector": "0.8.7",
+    "pg_repack": "1.5.3",
+    "pageinspect": "1.13"
+   },
+   "opcoes_tabela": [
+    "fillfactor=80",
+    "autovacuum_enabled=false"
+   ]
+  }
+ },
+ "extensoes": {
+  "plpgsql": "1.0",
+  "vector": "0.8.7",
+  "pg_repack": "1.5.3",
+  "pageinspect": "1.13"
+ },
+ "opcoes_tabela": [
+  "fillfactor=80",
+  "autovacuum_enabled=false"
+ ],
+ "histograma": {
+  "textos": 101,
+  "de_esquecidos": 1
+ },
+ "filenode": 16796,
+ "linhas_esquecidas": 1000,
+ "corte_de_remocao": {
+  "corte": 775,
+  "transacoes_atras": 0,
+  "outras_transacoes_abertas": 0
+ },
+ "trecho": {
+  "tipos": {
+   "Heap/UPDATE": {
+    "registros": 1008,
+    "imagens": 988,
+    "imagens_da_limpeza": 0
+   },
+   "Btree/INSERT_LEAF": {
+    "registros": 1087,
+    "imagens": 460,
+    "imagens_da_limpeza": 15
+   },
+   "Btree/SPLIT_R": {
+    "registros": 1,
+    "imagens": 2,
+    "imagens_da_limpeza": 0
+   },
+   "Btree/INSERT_UPPER": {
+    "registros": 5,
+    "imagens": 2,
+    "imagens_da_limpeza": 0
+   },
+   "Btree/DEDUP": {
+    "registros": 2,
+    "imagens": 0,
+    "imagens_da_limpeza": 0
+   },
+   "Btree/SPLIT_L": {
+    "registros": 4,
+    "imagens": 4,
+    "imagens_da_limpeza": 0
+   },
+   "Transaction/COMMIT": {
+    "registros": 2,
+    "imagens": 0,
+    "imagens_da_limpeza": 0
+   },
+   "Standby/LOCK": {
+    "registros": 15,
+    "imagens": 0,
+    "imagens_da_limpeza": 0
+   },
+   "Storage/CREATE": {
+    "registros": 5,
+    "imagens": 0,
+    "imagens_da_limpeza": 0
+   },
+   "Heap2/NEW_CID": {
+    "registros": 86,
+    "imagens": 0,
+    "imagens_da_limpeza": 0
+   },
+   "Heap/INSERT": {
+    "registros": 6,
+    "imagens": 3,
+    "imagens_da_limpeza": 3
+   },
+   "Heap2/MULTI_INSERT": {
+    "registros": 11,
+    "imagens": 4,
+    "imagens_da_limpeza": 4
+   },
+   "Btree/INSERT_POST": {
+    "registros": 1,
+    "imagens": 1,
+    "imagens_da_limpeza": 1
+   },
+   "Transaction/INVALIDATION": {
+    "registros": 16,
+    "imagens": 0,
+    "imagens_da_limpeza": 0
+   },
+   "XLOG/FPI": {
+    "registros": 1515,
+    "imagens": 48399,
+    "imagens_da_limpeza": 48399
+   },
+   "Heap/INPLACE": {
+    "registros": 4,
+    "imagens": 0,
+    "imagens_da_limpeza": 0
+   },
+   "Heap/HOT_UPDATE": {
+    "registros": 2,
+    "imagens": 0,
+    "imagens_da_limpeza": 0
+   },
+   "XLOG/FPI_FOR_HINT": {
+    "registros": 3,
+    "imagens": 3,
+    "imagens_da_limpeza": 3
+   },
+   "Standby/RUNNING_XACTS": {
+    "registros": 3,
+    "imagens": 0,
+    "imagens_da_limpeza": 0
+   },
+   "Heap/DELETE": {
+    "registros": 33,
+    "imagens": 0,
+    "imagens_da_limpeza": 0
+   }
+  },
+  "checkpoint_redo": [],
+  "updates_na_tabela": 1000,
+  "paginas_podadas": {},
+  "passadas": {
+   "PRUNE_VACUUM_SCAN": {
+    "registros": 0,
+    "primeiro": null,
+    "ultimo": null
+   },
+   "PRUNE_VACUUM_CLEANUP": {
+    "registros": 0,
+    "primeiro": null,
+    "ultimo": null
+   }
+  }
+ },
+ "segundos_ate_aplicar_a_limpeza": 0.7,
+ "linhas_trafego": 10000,
+ "autovacuum_na_tabela": 0,
+ "slots_no_fim": {
+  "primario": 0,
+  "replica": 0
+ },
+ "codigo": 0,
+ "disco_livre_depois_kb": 87264956
+}

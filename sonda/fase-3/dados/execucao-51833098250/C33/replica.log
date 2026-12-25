@@ -1,0 +1,30 @@
+2026-12-25 19:11:50.796 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-25 19:11:50.796 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-25 19:11:50.796 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-25 19:11:50.797 UTC [1] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5432"
+2026-12-25 19:11:50.800 UTC [14] LOG:  database system was interrupted; last known up at 2026-12-25 19:11:48 UTC
+2026-12-25 19:11:50.819 UTC [14] LOG:  starting backup recovery with redo LSN 0/15000028, checkpoint LSN 0/15000080, on timeline ID 1
+2026-12-25 19:11:50.820 UTC [14] LOG:  entering standby mode
+2026-12-25 19:11:50.821 UTC [14] LOG:  redo starts at 0/15000028
+2026-12-25 19:11:50.821 UTC [14] LOG:  completed backup recovery with redo LSN 0/15000028 and end LSN 0/15000120
+2026-12-25 19:11:50.821 UTC [14] LOG:  consistent recovery state reached at 0/15000120
+2026-12-25 19:11:50.821 UTC [1] LOG:  database system is ready to accept read-only connections
+2026-12-25 19:11:50.826 UTC [15] LOG:  started streaming WAL from primary at 0/16000000 on timeline 1
+2026-12-25 19:11:52.457 UTC [12] LOG:  restartpoint starting: immediate wait
+2026-12-25 19:11:52.460 UTC [12] LOG:  restartpoint complete: wrote 5 buffers (0.0%), wrote 2 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.001 s, total=0.003 s; sync files=4, longest=0.001 s, average=0.001 s; distance=16384 kB, estimate=16384 kB; lsn=0/160000B8, redo lsn=0/16000060
+2026-12-25 19:11:52.460 UTC [12] LOG:  recovery restart point at 0/16000060
+2026-12-25 19:11:52.460 UTC [12] DETAIL:  Last completed transaction was at log time 2026-12-25 19:11:52.454245+00.
+2026-12-25 19:12:09.259 UTC [14] LOG:  recovery has paused
+2026-12-25 19:12:09.259 UTC [14] HINT:  Execute pg_wal_replay_resume() to continue.
+2026-12-25 19:16:10.342 UTC [12] LOG:  restartpoint starting: immediate wait
+2026-12-25 19:16:10.389 UTC [12] LOG:  restartpoint complete: wrote 1481 buffers (9.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.007 s, sync=0.040 s, total=0.048 s; sync files=8, longest=0.030 s, average=0.005 s; distance=133 kB, estimate=14758 kB; lsn=0/16021658, redo lsn=0/16021600
+2026-12-25 19:16:10.389 UTC [12] LOG:  recovery restart point at 0/16021600
+2026-12-25 19:16:10.389 UTC [12] DETAIL:  Last completed transaction was at log time 2026-12-25 19:12:09.199827+00.
+2026-12-25 19:16:37.235 UTC [12] LOG:  restartpoint starting: immediate wait
+2026-12-25 19:16:38.724 UTC [12] LOG:  restartpoint complete: wrote 16347 buffers (99.8%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 20 recycled; write=0.062 s, sync=1.422 s, total=1.489 s; sync files=12, longest=0.830 s, average=0.119 s; distance=329986 kB, estimate=329986 kB; lsn=0/2A262028, redo lsn=0/2A261FB8
+2026-12-25 19:16:38.724 UTC [12] LOG:  recovery restart point at 0/2A261FB8
+2026-12-25 19:16:38.724 UTC [12] DETAIL:  Last completed transaction was at log time 2026-12-25 19:16:37.233547+00.
+2026-12-25 19:17:20.137 UTC [12] LOG:  restartpoint starting: immediate wait
+2026-12-25 19:17:20.551 UTC [12] LOG:  restartpoint complete: wrote 11997 buffers (73.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 6 recycled; write=0.050 s, sync=0.355 s, total=0.415 s; sync files=9, longest=0.310 s, average=0.040 s; distance=100439 kB, estimate=307031 kB; lsn=0/30477EF0, redo lsn=0/30477E98
+2026-12-25 19:17:20.551 UTC [12] LOG:  recovery restart point at 0/30477E98
+2026-12-25 19:17:20.551 UTC [12] DETAIL:  Last completed transaction was at log time 2026-12-25 19:17:20.135854+00.
