@@ -1,0 +1,30 @@
+INFO:  vacuuming "postgres.public.doc"
+INFO:  launched 1 parallel vacuum worker for index vacuuming (planned: 1)
+INFO:  finished vacuuming "postgres.public.doc": index scans: 1
+pages: 0 removed, 28332 remain, 28332 scanned (100.00% of total), 0 eagerly scanned
+tuples: 2929 removed, 100000 remain, 0 are dead but not yet removable
+removable cutoff: 782, which was 0 XIDs old when operation ended
+new relfrozenxid: 756, which is 1 XIDs ahead of previous value
+frozen: 1990 pages from table (7.02% of total) had 6920 tuples frozen
+visibility map: 28332 pages set all-visible, 1990 pages set all-frozen (0 were all-visible)
+index scan needed: 1188 pages from table (4.19% of total) had 1210 dead item identifiers removed
+index "doc_pkey": pages: 547 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+index "doc_hnsw": pages: 20001 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+avg read rate: 796.671 MB/s, avg write rate: 6.586 MB/s
+buffer usage: 158264048 hits, 23833823 reads, 197045 dirtied
+WAL usage: 211442 records, 47386 full page images, 319772929 bytes, 503 buffers full
+system usage: CPU: user: 1.09 s, system: 0.08 s, elapsed: 233.72 s
+INFO:  vacuuming "postgres.pg_toast.pg_toast_16796"
+INFO:  finished vacuuming "postgres.pg_toast.pg_toast_16796": index scans: 0
+pages: 0 removed, 0 remain, 0 scanned (100.00% of total), 0 eagerly scanned
+tuples: 0 removed, 0 remain, 0 are dead but not yet removable
+removable cutoff: 782, which was 0 XIDs old when operation ended
+new relfrozenxid: 782, which is 27 XIDs ahead of previous value
+frozen: 0 pages from table (100.00% of total) had 0 tuples frozen
+visibility map: 0 pages set all-visible, 0 pages set all-frozen (0 were all-visible)
+index scan not needed: 0 pages from table (100.00% of total) had 0 dead item identifiers removed
+avg read rate: 81.593 MB/s, avg write rate: 20.398 MB/s
+buffer usage: 22 hits, 4 reads, 1 dirtied
+WAL usage: 2 records, 1 full page images, 1457 bytes, 0 buffers full
+system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+LIMPEZA TERMINOU

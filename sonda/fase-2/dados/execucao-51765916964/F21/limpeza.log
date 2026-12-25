@@ -1,0 +1,5 @@
+INFO:  vacuuming "public.doc"
+INFO:  "public.doc": found 1492 removable, 100000 nonremovable row versions in 28400 pages
+0 dead row versions cannot be removed yet.
+CPU: user: 1.44 s, system: 0.22 s, elapsed: 1.71 s.
+LIMPEZA TERMINOU

@@ -1,0 +1,88 @@
+# Fase 2 da sonda de esquecimento. A régua está em publico/regua.md; o roteiro, na issue 1.
+# Só dispara quando muda o plano, sonda/fase-2/rodada.json: assim uma repetição não refaz as dez. Não repete no main: a mesma semente dá as mesmas contagens (régua, "Execuções").
+# Uma repetição avulsa entra em "primeira": com ela vazia, "demais" também não roda.
+name: Fase 2
+on:
+  push:
+    branches: ["claude/**"]
+    paths:
+      - sonda/fase-2/rodada.json
+permissions:
+  contents: read
+  actions: read # para saber se outra execução mandou parar
+concurrency:
+  group: fase-2
+jobs:
+  plano:
+    runs-on: ubuntu-24.04
+    outputs:
+      primeira: ${{ steps.ler.outputs.primeira }}
+      demais: ${{ steps.ler.outputs.demais }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: ler
+        run: jq -r 'to_entries[] | "\(.key)=\(.value | tojson)"' sonda/fase-2/rodada.json | tee -a "$GITHUB_OUTPUT"
+  primeira:
+    needs: plano
+    if: needs.plano.outputs.primeira != '[]'
+    name: ${{ matrix.metodo }}, semente ${{ matrix.semente }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false # as em curso terminam e são publicadas
+      matrix:
+        include: ${{ fromJSON(needs.plano.outputs.primeira) }}
+    steps: &passos
+      - name: Parar se outra execução mandou parar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq '[.artifacts[].name | select(startswith("parar-"))] | length')
+          [ "$n" = 0 ] || { echo "A rodada parou. Só volta com uma issue \"Decisão:\"."; exit 1; }
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # a integridade compara com o commit da publicação
+          persist-credentials: false
+      - name: Integridade do pacote
+        run: sonda/fase-0/integridade.sh
+      - name: Montar a imagem
+        run: |
+          mkdir -p saida; t=$(date +%s)
+          docker build -t pg-fase2 publico/scripts/imagem 2>&1 | tee saida/imagem.log
+          echo $(($(date +%s) - t)) > saida/imagem-s.txt
+        shell: bash
+      - name: Rodar
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"; . "$RUNNER_TEMP/venv/bin/activate"
+          pip install -q -r sonda/fase-0/requisitos.txt
+          timeout -s TERM 19800 python3 -u sonda/fase-2/rodar.py ${{ matrix.metodo }} ${{ matrix.semente }} 100000 saida pg-fase2 2>&1 | tee saida/execucao.log
+        shell: bash
+        continue-on-error: true # quem decide é a conferência
+      - name: Conferir contra a régua
+        if: always()
+        run: python3 sonda/fase-2/conferir.py saida | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ${{ matrix.metodo }}${{ matrix.semente }}-tentativa-${{ github.run_attempt }}
+          path: saida
+          retention-days: 90
+      - uses: actions/upload-artifact@v7
+        if: always() && hashFiles('saida/PARAR') != ''
+        with:
+          name: parar-${{ matrix.metodo }}${{ matrix.semente }}-tentativa-${{ github.run_attempt }}
+          path: saida/conferencia.json
+  demais:
+    name: ${{ matrix.metodo }}, semente ${{ matrix.semente }}
+    needs: [plano, primeira] # só começam se as duas da semente 21 valem
+    if: needs.plano.outputs.demais != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plano.outputs.demais) }}
+    steps: *passos
