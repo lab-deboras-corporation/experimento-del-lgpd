@@ -8,10 +8,10 @@ Roteiro e regras de método: [issue 1](https://github.com/lab-deboras-corporatio
 |---|---|
 | 0 | **Fechada.** Régua no [PR 3](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/3); workflow, executor e [resultado](fase-0/resultado.md) no [PR 5](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/5); dados da confirmação no [PR 6](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/6). [Execução que conta](https://github.com/lab-deboras-corporation/experimento-del-lgpd/actions/runs/51490471131) e [confirmação no `main`](https://github.com/lab-deboras-corporation/experimento-del-lgpd/actions/runs/51543054399) |
 | 1 | **Fechada.** Régua no [PR 7](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/7); [resultado](fase-1/resultado.md) no [PR 8](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/8): em 1 milhão de linhas, a marca basta para deixar resto em 19 ou 20 de 20; a posição na página prevê o que sobra; a "geração morta" foi descartada; o 1 de 20 continua sem causa. [Execução](https://github.com/lab-deboras-corporation/experimento-del-lgpd/actions/runs/51605517974), 20 de 20 válidas |
-| 2 | **Régua proposta, sem rodada.** Está no fim de [`publico/regua.md`](../publico/regua.md) |
+| 2 | **Régua mesclada, executor pronto, sem rodada.** Régua no [PR 10](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/10); executor em [`fase-2/`](fase-2/) |
 | 3 e 4 | Não começaram |
 
-**O que falta na fase 2:** o merge da régua; o executor e o workflow, testados com sementes de 90 a 98; as dez execuções; e o resultado.
+**O que falta na fase 2:** as dez execuções e o resultado. O executor foi testado no contêiner da sessão com as sementes 91 a 95 e 5 ou 20 mil linhas, que não contam como rodada.
 
 **O que a fase 0 deixou para a fase 1:**
 
