@@ -30,14 +30,19 @@ def valor(bd, q, p=None): return bd.execute(q, p).fetchone()[0]
 class Execucao(f2.Execucao):
     def __init__(self, celula, semente, linhas, saida, imagem):
         super(f2.Execucao, self).__init__("A", semente, linhas, saida, imagem); del self.reg["leituras_paginas"]
-        self.celula, self.lado, self.bds = celula, "primario", {}
+        self.celula, self.lado, self.bds, self.abertos = celula, "primario", {}, []
         self.conts = {"primario": f1.CONT, "replica": f"{f1.CONT}-replica"}; self.rede = f"{f1.CONT}-rede"
         self.reg |= {"celula": celula, "comando_limpeza": CELULAS[celula], "marcos": {}, "checkpoints": {}, "leituras": []}
 
     def passo(self, nome, funcao):
         """Um docker exec pode ficar preso, como num teste: a etapa que passa de uma hora para com erro, em vez de gastar o limite da execução."""
-        def presa(*_): signal.alarm(60); raise RuntimeError(f"a etapa {nome} passou de {ETAPA_S} s")      # de novo em 60 s, se o encerramento também prender
+        def presa(*_):
+            signal.alarm(60); self.soltar(); raise RuntimeError(f"a etapa {nome} passou de {ETAPA_S} s")
         signal.signal(signal.SIGALRM, presa); signal.alarm(ETAPA_S); super().passo(nome, funcao); signal.alarm(0)
+
+    def soltar(self):
+        """Um docker exec preso prende também o docker rm do mesmo contêiner: sem os clientes abertos, os dois terminam."""
+        for p in self.abertos: p.kill()
 
     # ---- os dois lados: tudo o que vem das outras fases age no lado atual
     @property
@@ -51,7 +56,9 @@ class Execucao(f2.Execucao):
         r = subprocess.run(["docker", "exec", "-i", self.conts[self.lado], "bash", "-c", "set -eo pipefail; " + comando], input=entrada, capture_output=True, text=True)
         if r.returncode: raise RuntimeError(f"falhou no {self.lado}: {comando[:200]}\n{r.stderr[-500:]}")
         return r.stdout.strip()
-    def fluxo(self, comando): return subprocess.Popen(["docker", "exec", self.conts[self.lado], "bash", "-c", "set -eo pipefail; " + comando], stdout=subprocess.PIPE)
+    def fluxo(self, comando):
+        self.abertos = [p for p in self.abertos if p.poll() is None] + [subprocess.Popen(["docker", "exec", self.conts[self.lado], "bash", "-c", "set -eo pipefail; " + comando], stdout=subprocess.PIPE)]
+        return self.abertos[-1]
     def conectar(self, lado): return psycopg.connect(f"host=127.0.0.1 port={f1.PORTA + LADOS.index(lado)} user=postgres dbname=postgres", autocommit=True)
 
     # ---- preparação
@@ -233,7 +240,7 @@ class Execucao(f2.Execucao):
         self.reg["slots_no_fim"] = {lado: valor(self.bds[lado], "select count(*) from pg_replication_slots") for lado in LADOS}
 
     def encerrar(self, codigo, inicio):
-        signal.alarm(0)
+        signal.alarm(0); self.soltar()
         with open(f"{self.saida}/replica.log", "w") as f: subprocess.run(["docker", "logs", self.conts["replica"]], stdout=f, stderr=subprocess.STDOUT)
         subprocess.run(["docker", "rm", "-fv", self.conts["replica"]], capture_output=True)
         super().encerrar(codigo, inicio); subprocess.run(["docker", "network", "rm", self.rede], capture_output=True)
