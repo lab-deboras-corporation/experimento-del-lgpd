@@ -7,10 +7,10 @@ Roteiro e regras de método: [issue 1](https://github.com/lab-deboras-corporatio
 | Fase | Situação |
 |---|---|
 | 0 | **Fechada.** Régua no [PR 3](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/3); workflow, executor e [resultado](fase-0/resultado.md) no [PR 5](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/5); dados da confirmação no [PR 6](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/6). [Execução que conta](https://github.com/lab-deboras-corporation/experimento-del-lgpd/actions/runs/51490471131) e [confirmação no `main`](https://github.com/lab-deboras-corporation/experimento-del-lgpd/actions/runs/51543054399) |
-| 1 | **Rodada feita, resultado em revisão.** Régua no [PR 7](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/7); [resultado](fase-1/resultado.md): em 1 milhão de linhas, a marca basta para deixar resto em 19 ou 20 de 20; a posição na página prevê o que sobra; a "geração morta" foi descartada; o 1 de 20 continua sem causa. [Execução](https://github.com/lab-deboras-corporation/experimento-del-lgpd/actions/runs/51605517974), 20 de 20 válidas |
+| 1 | **Fechada.** Régua no [PR 7](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/7); [resultado](fase-1/resultado.md) no [PR 8](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/8): em 1 milhão de linhas, a marca basta para deixar resto em 19 ou 20 de 20; a posição na página prevê o que sobra; a "geração morta" foi descartada; o 1 de 20 continua sem causa. [Execução](https://github.com/lab-deboras-corporation/experimento-del-lgpd/actions/runs/51605517974), 20 de 20 válidas |
 | 2 a 4 | Não começaram |
 
-**O que falta na fase 1:** o merge do PR do resultado. Depois dele, a fase 2 começa pela régua.
+**O que vem agora:** a fase 2, que começa pela régua.
 
 **O que a fase 0 deixou para a fase 1:**
 
