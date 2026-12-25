@@ -1,0 +1,143 @@
+{
+ "execucoes_validas": 10,
+ "avisos": {},
+ "H1, a regra de retenção": {
+  "leitura": "confirmada",
+  "conta": {
+   "diaria": {
+    "21": {
+     "previsto": 7,
+     "zera": 7
+    },
+    "22": {
+     "previsto": 8,
+     "zera": 8
+    },
+    "23": {
+     "previsto": 9,
+     "zera": 9
+    },
+    "24": {
+     "previsto": 10,
+     "zera": 10
+    },
+    "25": {
+     "previsto": 11,
+     "zera": 11
+    }
+   },
+   "semanal": {
+    "21": {
+     "previsto": 14,
+     "zera": 14
+    },
+    "22": {
+     "previsto": 14,
+     "zera": 14
+    },
+    "23": {
+     "previsto": 14,
+     "zera": 14
+    },
+    "24": {
+     "previsto": 14,
+     "zera": 14
+    },
+    "25": {
+     "previsto": 14,
+     "zera": 14
+    }
+   }
+  }
+ },
+ "H2, o backup leva o resto": {
+  "leitura": "confirmada",
+  "conta": {
+   "diaria 21": {
+    "tabela_depois_da_limpeza": 5,
+    "backup_mais_novo": 2,
+    "no_16": 2,
+    "zera": null
+   },
+   "diaria 22": {
+    "tabela_depois_da_limpeza": 3,
+    "backup_mais_novo": 3,
+    "no_16": 3,
+    "zera": null
+   },
+   "diaria 23": {
+    "tabela_depois_da_limpeza": 5,
+    "backup_mais_novo": 4,
+    "no_16": 4,
+    "zera": null
+   },
+   "diaria 24": {
+    "tabela_depois_da_limpeza": 9,
+    "backup_mais_novo": 3,
+    "no_16": 3,
+    "zera": null
+   },
+   "diaria 25": {
+    "tabela_depois_da_limpeza": 5,
+    "backup_mais_novo": 5,
+    "no_16": 5,
+    "zera": null
+   },
+   "semanal 21": {
+    "tabela_depois_da_limpeza": 2,
+    "backup_mais_novo": 2,
+    "no_16": 2,
+    "zera": null
+   },
+   "semanal 22": {
+    "tabela_depois_da_limpeza": 3,
+    "backup_mais_novo": 3,
+    "no_16": 3,
+    "zera": null
+   },
+   "semanal 23": {
+    "tabela_depois_da_limpeza": 4,
+    "backup_mais_novo": 3,
+    "no_16": 4,
+    "zera": null
+   },
+   "semanal 24": {
+    "tabela_depois_da_limpeza": 4,
+    "backup_mais_novo": 2,
+    "no_16": 4,
+    "zera": null
+   },
+   "semanal 25": {
+    "tabela_depois_da_limpeza": 5,
+    "backup_mais_novo": 3,
+    "no_16": 5,
+    "zera": null
+   }
+  }
+ },
+ "H3, o pedido regrava": {
+  "leitura": "confirmada",
+  "conta": {
+   "21": {
+    "V": 20,
+    "F": 20
+   },
+   "22": {
+    "V": 20,
+    "F": 20
+   },
+   "23": {
+    "V": 20,
+    "F": 20
+   },
+   "24": {
+    "V": 20,
+    "F": 20
+   },
+   "25": {
+    "V": 20,
+    "F": 20
+   }
+  }
+ }
+}

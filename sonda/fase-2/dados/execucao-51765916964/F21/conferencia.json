@@ -1,0 +1,960 @@
+{
+ "metodo": "F",
+ "semente": 21,
+ "linhas": 100000,
+ "pedido": 1,
+ "situacao": "vale",
+ "para_a_rodada": [],
+ "falhas": {},
+ "avisos": [],
+ "entrada_sha256": {
+  "vetores-000.f16": "8e013c75833a8bfca9c5f8b2aef803eae78660ec4a8c529286cc2adfc1ba89ff",
+  "ids-000.txt": "45e8c31da89d5e2f2179d33126b47d3872360d01cee95115cd04d4c1c7ad2da5",
+  "textos": "babfc3aafe6b626a7560a7e933582478d85265e717e4c21e94417181e83bec7e"
+ },
+ "esquecimento": 20,
+ "repositorios": {
+  "diaria": {
+   "previsto": 7,
+   "zera": 7,
+   "zera_todos": 7,
+   "ciclos": [
+    {
+     "decide": 20,
+     "todos": 20,
+     "wal": [],
+     "tabela_por_backup": {
+      "0": 20
+     },
+     "tabela_depois_da_limpeza": 0
+    },
+    {
+     "decide": 20,
+     "todos": 20,
+     "wal": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "tabela_por_backup": {
+      "0": 20,
+      "1": 0
+     },
+     "tabela_depois_da_limpeza": 0
+    },
+    {
+     "decide": 20,
+     "todos": 20,
+     "wal": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "tabela_por_backup": {
+      "0": 20,
+      "1": 0,
+      "2": 0
+     },
+     "tabela_depois_da_limpeza": 0
+    },
+    {
+     "decide": 20,
+     "todos": 20,
+     "wal": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "tabela_por_backup": {
+      "0": 20,
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "tabela_depois_da_limpeza": 0
+    },
+    {
+     "decide": 20,
+     "todos": 20,
+     "wal": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "tabela_por_backup": {
+      "0": 20,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+     },
+     "tabela_depois_da_limpeza": 0
+    },
+    {
+     "decide": 20,
+     "todos": 20,
+     "wal": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "tabela_por_backup": {
+      "0": 20,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0
+     },
+     "tabela_depois_da_limpeza": 0
+    },
+    {
+     "decide": 20,
+     "todos": 20,
+     "wal": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "tabela_por_backup": {
+      "0": 20,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "tabela_depois_da_limpeza": 0
+    },
+    {
+     "decide": 0,
+     "todos": 0,
+     "wal": [],
+     "tabela_por_backup": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0
+     },
+     "tabela_depois_da_limpeza": 0
+    },
+    {
+     "decide": 0,
+     "todos": 0,
+     "wal": [],
+     "tabela_por_backup": {
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0
+     },
+     "tabela_depois_da_limpeza": 0
+    },
+    {
+     "decide": 0,
+     "todos": 0,
+     "wal": [],
+     "tabela_por_backup": {
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0
+     },
+     "tabela_depois_da_limpeza": 0
+    },
+    {
+     "decide": 0,
+     "todos": 0,
+     "wal": [],
+     "tabela_por_backup": {
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0,
+      "10": 0
+     },
+     "tabela_depois_da_limpeza": 0
+    },
+    {
+     "decide": 0,
+     "todos": 0,
+     "wal": [],
+     "tabela_por_backup": {
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0,
+      "10": 0,
+      "11": 0
+     },
+     "tabela_depois_da_limpeza": 0
+    },
+    {
+     "decide": 0,
+     "todos": 0,
+     "wal": [],
+     "tabela_por_backup": {
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0,
+      "10": 0,
+      "11": 0,
+      "12": 0
+     },
+     "tabela_depois_da_limpeza": 0
+    },
+    {
+     "decide": 0,
+     "todos": 0,
+     "wal": [],
+     "tabela_por_backup": {
+      "7": 0,
+      "8": 0,
+      "9": 0,
+      "10": 0,
+      "11": 0,
+      "12": 0,
+      "13": 0
+     },
+     "tabela_depois_da_limpeza": 0
+    },
+    {
+     "decide": 0,
+     "todos": 0,
+     "wal": [],
+     "tabela_por_backup": {
+      "8": 0,
+      "9": 0,
+      "10": 0,
+      "11": 0,
+      "12": 0,
+      "13": 0,
+      "14": 0
+     },
+     "tabela_depois_da_limpeza": 0
+    },
+    {
+     "decide": 0,
+     "todos": 0,
+     "wal": [],
+     "tabela_por_backup": {
+      "9": 0,
+      "10": 0,
+      "11": 0,
+      "12": 0,
+      "13": 0,
+      "14": 0,
+      "15": 0
+     },
+     "tabela_depois_da_limpeza": 0
+    },
+    {
+     "decide": 0,
+     "todos": 0,
+     "wal": [],
+     "tabela_por_backup": {
+      "10": 0,
+      "11": 0,
+      "12": 0,
+      "13": 0,
+      "14": 0,
+      "15": 0,
+      "16": 0
+     },
+     "tabela_depois_da_limpeza": 0
+    }
+   ]
+  },
+  "semanal": {
+   "previsto": 14,
+   "zera": 14,
+   "zera_todos": 14,
+   "ciclos": [
+    {
+     "decide": 20,
+     "todos": 20,
+     "wal": [],
+     "tabela_por_backup": {
+      "0": 20
+     },
+     "tabela_depois_da_limpeza": 0
+    },
+    {
+     "decide": 20,
+     "todos": 20,
+     "wal": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "tabela_por_backup": {
+      "0": 20
+     },
+     "tabela_depois_da_limpeza": 0
+    },
+    {
+     "decide": 20,
+     "todos": 20,
+     "wal": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "tabela_por_backup": {
+      "0": 20
+     },
+     "tabela_depois_da_limpeza": 0
+    },
+    {
+     "decide": 20,
+     "todos": 20,
+     "wal": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "tabela_por_backup": {
+      "0": 20
+     },
+     "tabela_depois_da_limpeza": 0
+    },
+    {
+     "decide": 20,
+     "todos": 20,
+     "wal": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "tabela_por_backup": {
+      "0": 20
+     },
+     "tabela_depois_da_limpeza": 0
+    },
+    {
+     "decide": 20,
+     "todos": 20,
+     "wal": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "tabela_por_backup": {
+      "0": 20
+     },
+     "tabela_depois_da_limpeza": 0
+    },
+    {
+     "decide": 20,
+     "todos": 20,
+     "wal": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "tabela_por_backup": {
+      "0": 20
+     },
+     "tabela_depois_da_limpeza": 0
+    },
+    {
+     "decide": 20,
+     "todos": 20,
+     "wal": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "tabela_por_backup": {
+      "0": 20,
+      "7": 0
+     },
+     "tabela_depois_da_limpeza": 0
+    },
+    {
+     "decide": 20,
+     "todos": 20,
+     "wal": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "tabela_por_backup": {
+      "0": 20,
+      "7": 0
+     },
+     "tabela_depois_da_limpeza": 0
+    },
+    {
+     "decide": 20,
+     "todos": 20,
+     "wal": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "tabela_por_backup": {
+      "0": 20,
+      "7": 0
+     },
+     "tabela_depois_da_limpeza": 0
+    },
+    {
+     "decide": 20,
+     "todos": 20,
+     "wal": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "tabela_por_backup": {
+      "0": 20,
+      "7": 0
+     },
+     "tabela_depois_da_limpeza": 0
+    },
+    {
+     "decide": 20,
+     "todos": 20,
+     "wal": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "tabela_por_backup": {
+      "0": 20,
+      "7": 0
+     },
+     "tabela_depois_da_limpeza": 0
+    },
+    {
+     "decide": 20,
+     "todos": 20,
+     "wal": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "tabela_por_backup": {
+      "0": 20,
+      "7": 0
+     },
+     "tabela_depois_da_limpeza": 0
+    },
+    {
+     "decide": 20,
+     "todos": 20,
+     "wal": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "tabela_por_backup": {
+      "0": 20,
+      "7": 0
+     },
+     "tabela_depois_da_limpeza": 0
+    },
+    {
+     "decide": 0,
+     "todos": 0,
+     "wal": [],
+     "tabela_por_backup": {
+      "7": 0,
+      "14": 0
+     },
+     "tabela_depois_da_limpeza": 0
+    },
+    {
+     "decide": 0,
+     "todos": 0,
+     "wal": [],
+     "tabela_por_backup": {
+      "7": 0,
+      "14": 0
+     },
+     "tabela_depois_da_limpeza": 0
+    },
+    {
+     "decide": 0,
+     "todos": 0,
+     "wal": [],
+     "tabela_por_backup": {
+      "7": 0,
+      "14": 0
+     },
+     "tabela_depois_da_limpeza": 0
+    }
+   ]
+  }
+ },
+ "servidor": {
+  "tabela": [
+   20,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "indice": [
+   20,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "pg_wal": [
+   20,
+   20,
+   20,
+   20,
+   20,
+   20,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "pg_wal_minimo": [],
+ "wal_por_parte": {
+  "00/durante-o-backup": 0,
+  "00/escrita": 20,
+  "01/durante-o-backup": 0,
+  "01/escrita": 0,
+  "01/esquecimento": 20,
+  "01/limpeza": 0,
+  "02/durante-o-backup": 0,
+  "02/escrita": 0,
+  "03/durante-o-backup": 0,
+  "03/escrita": 0,
+  "04/durante-o-backup": 0,
+  "04/escrita": 0,
+  "05/durante-o-backup": 0,
+  "05/escrita": 0,
+  "06/durante-o-backup": 0,
+  "06/escrita": 0,
+  "07/durante-o-backup": 0,
+  "07/escrita": 0,
+  "08/durante-o-backup": 0,
+  "08/escrita": 0,
+  "09/durante-o-backup": 0,
+  "09/escrita": 0,
+  "10/durante-o-backup": 0,
+  "10/escrita": 0,
+  "11/durante-o-backup": 0,
+  "11/escrita": 0,
+  "12/durante-o-backup": 0,
+  "12/escrita": 0,
+  "13/durante-o-backup": 0,
+  "13/escrita": 0,
+  "14/durante-o-backup": 0,
+  "14/escrita": 0,
+  "15/durante-o-backup": 0,
+  "15/escrita": 0,
+  "16/durante-o-backup": 0,
+  "16/escrita": 0
+ },
+ "histograma": {
+  "textos": 101,
+  "de_esquecidos": 2,
+  "de_esquecidos_no_fim": 2
+ },
+ "menor_disco_livre_kb": 82750868,
+ "menor_memoria_disponivel_kb": 12569288,
+ "tempos": {
+  "dados": 1.83,
+  "subida": 1.62,
+  "carga": 27.78,
+  "indice": 130.04,
+  "analyze": 0.13,
+  "assinaturas": 0.07,
+  "ciclo_00": 47.02,
+  "limpeza": 133.24,
+  "ciclo_01": 175.01,
+  "ciclo_02": 24.6,
+  "ciclo_03": 24.33,
+  "ciclo_04": 24.46,
+  "ciclo_05": 24.38,
+  "ciclo_06": 86.37,
+  "ciclo_07": 71.63,
+  "ciclo_08": 24.15,
+  "ciclo_09": 24.27,
+  "ciclo_10": 24.36,
+  "ciclo_11": 24.4,
+  "ciclo_12": 24.43,
+  "ciclo_13": 60.01,
+  "ciclo_14": 42.15,
+  "ciclo_15": 24.31,
+  "ciclo_16": 88.35,
+  "total": 975.7
+ }
+}
