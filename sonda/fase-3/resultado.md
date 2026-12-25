@@ -1,6 +1,6 @@
 # Fase 3: a réplica guarda o que o primário já limpou?
 
-**Em dia, não: nas quinze execuções, nenhuma sonda apareceu na tabela ou no índice da réplica sem aparecer também no primário. Atrasada, sim: guardou as 20 de 20, com o primário já limpo.** Depois do `VACUUM`, o resto na tabela da réplica depende de um detalhe que ninguém agenda pensando em esquecimento: sem checkpoint durante a limpeza, ela fica com o mesmo resto do primário; com um checkpoint no meio, a tabela dela zera, e a do primário não. Em todos os casos, o `pg_wal` da réplica continuou com as 20 sondas até o fim da medida.
+**Em dia, não: nas quinze execuções, nenhuma sonda apareceu na tabela ou no índice da réplica sem aparecer também no primário. Atrasada, sim: guardou as 20 de 20, com a limpeza do primário já terminada.** Depois do `VACUUM`, o resto na tabela da réplica depende de um detalhe que ninguém agenda pensando em esquecimento: sem checkpoint durante a limpeza, ela fica com o mesmo resto do primário; com um checkpoint no meio, a tabela dela zera, e a do primário não. Em todos os casos, o `pg_wal` da réplica continuou com as 20 sondas até o fim da medida.
 
 Rodada de 25/12/2026 (UTC), sob a [régua](../../publico/regua.md) mesclada antes no [PR 14](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/14). São 100 mil linhas por execução, todas sintéticas, um primário e uma réplica física por streaming. As quinze execuções valeram. Houve **duas tentativas a mais, que pararam por defeito do executor** e foram repetidas com a mesma semente; estão contadas em [Tentativas](#tentativas).
 
@@ -58,18 +58,18 @@ Em S, a única imagem saiu antes da poda, ainda com a linha dentro, e a réplica
 
 Nada disto decide H1 a H4. São medidas que a régua mandava publicar.
 
-1. **O `pg_wal` da réplica guarda o dado, mesmo com a tabela dela zerada.** 20 de 20 nas leituras 2, 3 e 4, nas quinze. Na leitura 1 era 0, porque a réplica nasceu depois da carga. É o WAL do próprio pedido e da limpeza que leva o dado até lá. No primário, 20 de 20 nas quatro leituras; em C, na última, só pelo vetor: o trecho com o texto já tinha sido reciclado, provavelmente por causa do checkpoint a mais. A medida não foi até o WAL ser reciclado, então não dá um prazo.
-2. **O tráfego tirou o mesmo dos dois lados, e a régua esperava outra coisa.** Ela previa, na leitura 4, a réplica com menos resto que o primário também em S. Não aconteceu: os dois lados ficaram iguais nas cinco (0, 2, 0, 0 e 0). De 31 sondas com resto na leitura 3, o tráfego de 10% das linhas tirou 29 de cada lado. A previsão pedia uma página que o tráfego tocasse sem cobrir o resto, e esse caso não apareceu. Não foi conferido página por página.
+1. **O `pg_wal` da réplica guarda o dado, mesmo com a tabela dela zerada.** 20 de 20 nas leituras 2, 3 e 4, nas quinze. Na leitura 1 era 0, porque a réplica nasceu depois da carga. É o WAL do próprio pedido que leva o dado até lá e, com o `VACUUM` simples, também o da limpeza, pelo vetor, como mediu a fase 2. Aqui os dois trechos não foram lidos em separado. No primário, 20 de 20 nas quatro leituras; em C, na última, só pelo vetor: os segmentos com o texto, reciclados já no checkpoint do meio, provavelmente foram sobrescritos entre as leituras 3 e 4. **Reciclar não apaga:** até a leitura 3, cada réplica já tinha reciclado de 18 a 20 segmentos, inclusive os do pedido, e o dado continuou lá. O segmento reciclado guarda o conteúdo antigo até ser sobrescrito. A medida não foi até esse ponto na réplica, então não dá um prazo.
+2. **O tráfego tirou o mesmo dos dois lados, e a régua esperava outra coisa.** Ela previa, na leitura 4, a réplica com menos resto que o primário também em S. Não aconteceu: os dois lados ficaram iguais nas cinco (0, 2, 0, 0 e 0). De 31 sondas com resto na leitura 3, o tráfego de 10% das linhas tirou 29 de cada lado. Pela régua, é a previsão que estava errada. Uma explicação possível, não conferida página por página: o tráfego não tocou nenhuma página de sonda sem cobrir o resto.
 3. **A réplica alcançou o primário em 0,5 a 1,5 s** depois de retomada, com cerca de 300 MiB de WAL já recebidos. É o tempo de aplicar, numa máquina sem outra carga. O atraso de uma réplica real não foi medido.
 4. **A limpeza gravou cerca de 300 MiB de WAL nos três casos:** 303 a 304 MiB e 47,3 a 47,4 mil imagens de página em S; 308 a 315 MiB e 48,5 a 49,5 mil imagens de página em C; 293 MiB e 48,4 a 48,5 mil imagens de página em F.
-5. **Nenhuma sonda apareceu nos outros arquivos do diretório de dados,** dos dois lados e nas quatro leituras. Mas, como na fase 2, o `ANALYZE` guardou nas estatísticas o texto inteiro de algumas pessoas esquecidas: de 0 a 3 das 1.000 por execução, contadas por SQL no primário. Nenhuma era uma das 20 sondas. A réplica física copia esse arquivo também; nela, isso não foi contado.
+5. **Nenhuma sonda apareceu nos outros arquivos do diretório de dados,** dos dois lados e nas quatro leituras. Mas, como na fase 2, o `ANALYZE` guardou nas estatísticas o texto inteiro de algumas pessoas esquecidas: de 0 a 3 das 1.000 por execução, contadas por SQL no primário logo depois do `ANALYZE`, antes do pedido, e não de novo depois da limpeza. Nenhuma era uma das 20 sondas. A réplica física copia esse arquivo também; nela, isso não foi contado.
 
 ## O que isto muda no artigo
 
 O artigo não foi editado. Pontos das seções 4, 6 e 8:
 
 1. **Réplica física deixa de ser "não medida"**, dentro dos limites abaixo.
-2. **O prazo do esquecimento soma o atraso da réplica.** Enquanto ela não aplica a limpeza, o dado inteiro está lá, na tabela e no índice.
+2. **Na réplica, o prazo do esquecimento soma três tempos:** o atraso, o tempo até ela gravar as páginas em disco e o tempo até o `pg_wal` dela ser sobrescrito. Enquanto ela não aplica a limpeza, o dado inteiro está lá, na tabela e no índice. Nenhum dos três foi medido como seria numa réplica real.
 3. **Uma sonda precisa ler os dois lados.** Em C, quem lesse só a réplica veria zero, com até 11 de 20 sondas ainda no primário.
 4. **O que o artigo diz do `VACUUM` vale para a réplica:** ele não garante zero nela. O `VACUUM FULL` zerou a tabela e o índice dos dois lados, depois de aplicado.
 
@@ -77,7 +77,8 @@ O artigo não foi editado. Pontos das seções 4, 6 e 8:
 
 - **Em dia quer dizer aplicado e gravado em disco.** Antes de cada leitura, a rodada forçou um checkpoint dos dois lados. Numa réplica real, a página antiga fica no disco até o próximo, e esse tempo não foi medido.
 - **Réplica mais limpa não é método de limpeza.** O zero de C é só da tabela da réplica: o primário guarda o resto, e o `pg_wal` dela, o dado.
-- **O checkpoint em C foi posto entre as duas passadas do `VACUUM`,** de propósito. Um checkpoint antes da limpeza não foi medido; pelo código, a réplica ficaria como em S.
+- **O checkpoint em C foi posto entre as duas passadas do `VACUUM`,** de propósito. Um checkpoint antes da limpeza não foi medido; pelo código, a réplica ficaria como em S se nada lesse a linha depois do pedido. Se uma consulta ou o `ANALYZE` a ler antes do checkpoint, ela pode ficar como em C.
+- **Do pedido à leitura 3, nada além da limpeza leu a tabela por SQL.** Num banco em uso, uma consulta pode podar a página antes e mudar qual registro leva a imagem dela.
 - **O que pode não valer em 5 milhões:** lá o `VACUUM` atravessa vários checkpoints. A réplica tenderia a ficar como em C, mas parte das páginas pode cair nos dois casos, com resto só em algumas. Também não se sabe quanto a réplica se atrasa ao aplicar uma limpeza desse tamanho.
 - **A pausa imita atraso, e não queda.** Réplica desligada, slot parado e consulta longa com `hot_standby_feedback` ligado ficaram de fora.
 - **Uma réplica assíncrona, criada antes do pedido, no mesmo runner.** Uma criada depois do `VACUUM` nasce de um backup físico, que leva o resto, como mediu a fase 2. Cascata, réplica lógica e réplica promovida não foram medidas.
@@ -98,7 +99,7 @@ As duas paradas foram defeito do executor, e a régua manda repetir com a mesma 
 - **S31 travou.** O executor abria dois `docker exec` ao mesmo tempo no mesmo contêiner, e em certos tamanhos de saída o Docker trava. A proteção de tempo também não encerrava a etapa. A execução foi cancelada depois de travada, para preservar o log. Agora cada comando só abre depois de o anterior acabar.
 - **F34 parou com erro.** O `pg_waldump`, sem o nome dos segmentos, mede o tamanho deles pelo primeiro arquivo que encontra na pasta. Ali, era um segmento futuro, ainda vazio. Agora ele recebe o primeiro e o último segmento do trecho.
 
-Nos dois casos a decisão de repetir saiu do erro, e não da contagem de resto. O que as tentativas chegaram a ler é igual ao que as execuções válidas leram nos mesmos pontos (10 leituras em S31 e 14 em F34). Entre os três commits só mudaram o `rodar.py`, nesses pontos, e o plano; o `conferir.py` e o `veredito.py` são os de antes da rodada. As execuções feitas com a versão anterior não foram afetadas: os dois defeitos param a execução, não mudam o que ela lê.
+Nos dois casos a decisão de repetir saiu do erro, e não da contagem de resto. As tentativas acharam as mesmas sondas e os mesmos controles que as execuções válidas, nos mesmos pontos (10 leituras em S31 e 14 em F34). Entre os três commits, do que faz a medida só mudaram o `rodar.py`, nesses pontos, e o plano. No terceiro entrou também um workflow temporário, que só lia os dados publicados e já foi removido. O `conferir.py` e o `veredito.py` são os de antes da rodada. As execuções feitas com a versão anterior não foram afetadas: os dois defeitos param a execução, não mudam o que ela lê.
 
 **Testes do executor, que não contam como rodada.** Feitos depois do merge da régua, com as sementes 91, 92 e 94 a 97 e 20 mil linhas. Neles já se via o que a rodada mostrou: S igual dos dois lados, C zerada só na réplica, F zerada nos dois, réplica atrasada com 20 de 20, e os dois lados iguais em S depois do tráfego. Os registros não foram publicados. Dois deles pararam no meio, por um erro na primeira versão da correção do `pg_waldump`, refeita antes da F34.
 
@@ -110,7 +111,7 @@ Iguais nas quinze execuções, dos dois lados:
 
 - **Versões:** Postgres 18.7, `vector` 0.8.7, `pg_repack` 1.5.3, `pageinspect` 1.13; Python 3.12.3 e numpy 2.5.5.
 - **Parâmetros:** os da fase 1 (`fillfactor` 80, `wal_compression=pglz`, `full_page_writes=on`, `wal_level=logical`, `max_wal_size=4GB`, `min_wal_size=2GB`, `checkpoint_timeout=30min`, `maintenance_work_mem=2GB`, autovacuum desligado na tabela), mais `data_checksums=on`, `hot_standby_feedback=off`, sem slot e sem arquivamento.
-- **Tamanhos:** tabela de cerca de 221 MiB e índice de cerca de 156 MiB; `pg_wal` lido de 320 a 336 MiB, menos na réplica da leitura 1, com 32 MiB.
+- **Tamanhos:** tabela de cerca de 221 MiB e índice de cerca de 156 MiB; `pg_wal` com 20 ou 21 segmentos (320 a 336 MiB), menos na réplica da leitura 1, com 2 (32 MiB). O leitor passa também pelas imagens de página descomprimidas, que não entram nessa conta.
 - **Runner:** `ubuntu-24.04`, imagem 20261129.29.1, 4 CPUs, 15,3 ou 15,6 GiB de memória. O uso máximo de disco foi 2,1 GiB.
 
 Tempos, em segundos. O total não inclui a montagem da imagem.
