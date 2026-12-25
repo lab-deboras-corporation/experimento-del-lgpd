@@ -341,3 +341,139 @@ A execução vale se todos passam:
 - **O corte de remoção não é testado.** Na terceira série, um processo escrevia durante o VACUUM, e o corte ficou 26.730 transações atrás. Aqui não há escrita ao mesmo tempo. Se H1 e H2 forem confirmadas, a marca basta para produzir a diferença, mas isso não prova que foi a única causa em 5 milhões.
 - **A tabela não é a do artigo.** Ela imita o número de linhas por página e o `fillfactor`, sem as outras colunas e sem o histórico de atualizações da base original, que não está no pacote.
 - **1 milhão de linhas, e não 5.** H2 trata de cada página, então não deveria depender da escala; onde a versão marcada vai parar, quando não cabe na própria página, pode depender.
+
+---
+
+## Frente "sonda de esquecimento", fase 2: com WAL arquivado e backup, por quanto tempo a assinatura fica?
+
+Escrita em 25/12/2026, antes de qualquer rodada da fase 2. Vale a partir do merge do PR que a acrescenta; o merge aprova também as escolhas declaradas abaixo.
+
+**Pergunta.** O artigo diz que, com arquivamento ou backup ligados, o prazo do esquecimento passa a ser o de retenção deles, e que isso não foi medido (seções 6 e 8). O prazo medido é o que a política anuncia? E ele depende do jeito de limpar o banco?
+
+### O que já se sabia ao escrever esta régua
+
+- **Da fase 1**, em 1 milhão de linhas: depois do `VACUUM`, sobram na tabela 4 a 8 das 20 sondas quando a linha não foi atualizada antes do esquecimento, e 19 ou 20 quando foi. Um backup físico copia os arquivos inteiros, então deve levar esse resto junto.
+- **Da fase 0:** depois do `VACUUM FULL`, a tabela e o índice dão 0 de 20.
+- **Dos testes de ferramentas**, em 25/12/2026, com até 100 mil linhas e **sem esquecer ninguém**: o backup abre um segmento novo do WAL ao começar; o leitor de WAL descrito abaixo acha os perfis; a página só vai inteira para o WAL na primeira mudança depois de um checkpoint; e o `ANALYZE` guarda cerca de 100 textos inteiros nas estatísticas, que vão junto em todo backup.
+
+**O que se espera:** H1, H2 e H3 confirmadas. Numa execução válida, o repositório não tem como zerar **antes** do previsto por H1, porque os critérios 4 e 6 garantem que o último backup anterior ao pedido está lá até a véspera. O que H1 testa é se sobra dado **depois**: no backup tirado após o `VACUUM FULL` ou no WAL a partir dele. Se sair diferente, é a hipótese que está errada, e o resultado é publicado como saiu.
+
+### Hipóteses
+
+- **H1, o prazo sai da regra de retenção, e não do número anunciado.** Com `VACUUM FULL`, o repositório de backup zera exatamente no ciclo que a conta abaixo prevê: 6 ciclos na política diária e de 9 a 13 na semanal, embora as duas se anunciem como 7.
+- **H2, o backup leva o resto.** Com `VACUUM`, os backups feitos depois da limpeza copiam o resto da tabela, e o prazo da política passa sem o repositório zerar.
+- **H3, o pedido regrava o dado.** O próprio `UPDATE` que esquece grava no WAL a página com a versão antiga dentro. O dado entra no arquivo **depois** do pedido.
+
+### Desenho
+
+**O tempo é contado em ciclos, e não em dias**, porque um job do Actions dura no máximo 6 horas. Cada ciclo faz o papel de um dia: um pouco de escrita, um backup, o arquivamento e a aplicação das políticas. O que se mede é quais arquivos a política ainda guarda, e o que há neles; isso depende da ordem dos ciclos, e não do relógio.
+
+Dois métodos de limpeza, em execuções separadas, e duas políticas, aplicadas ao mesmo tempo em cada execução:
+
+| | Diária: um backup por ciclo, guarda os 7 últimos | Semanal: um backup a cada 7 ciclos, janela de 7 ciclos |
+|---|---|---|
+| **`VACUUM`** | V-diária | V-semanal |
+| **`VACUUM FULL`** | F-diária | F-semanal |
+
+Na janela, guarda-se todo backup com menos de 7 ciclos e também o mais novo com 7 ou mais, porque sem ele não se restaura o começo da janela. Nas duas, guarda-se o WAL a partir do começo do backup mais antigo que ficou.
+
+Cinco execuções por método, com as sementes 21 a 25: **dez execuções**, cinco por célula. O pedido cai no ciclo 1 na semente 21, no 2 na 22, e assim até o 5 na 25, porque na política semanal o prazo depende do dia da semana em que se pede.
+
+**A conta de H1**, com o pedido no ciclo `c`:
+
+| Política | O repositório zera no ciclo | Prazo, em ciclos |
+|---|---|---|
+| Diária | `c + 6` | 6 |
+| Semanal | 14 | `14 - c`, de 13 a 9 |
+
+Cada execução usa contêiner e `initdb` novos, na imagem de `scripts/imagem/`.
+
+**Ciclo 0:** carga de 100 mil linhas na tabela da fase 1, com o mesmo gerador; índice HNSW (`m` 24, `ef_construction` 200); `ANALYZE`; e os passos 3 a 6 abaixo. O arquivamento está ligado desde o começo, e o backup 0 entra nos dois repositórios.
+
+**Ciclos 1 a 16,** cada um nesta ordem:
+
+1. **Tráfego.** `CHECKPOINT` e um `UPDATE` que inverte o texto de 500 linhas (0,5%), sorteadas de novo a cada ciclo com o gerador do numpy e a semente `[semente, 2, ciclo]`. O sorteio é igual nos dois métodos e nunca inclui sondas, controles nem linhas a esquecer. Depois, as 5 linhas de controle são **regravadas** com o mesmo texto (`SET texto = texto`), para o controle existir no WAL de todo ciclo.
+2. **Pedido e limpeza,** só no ciclo do pedido, em dois trechos do WAL, cada um em segmentos próprios:
+   - *trecho do esquecimento:* `pg_switch_wal()`; `CHECKPOINT`, para toda página ser gravada inteira na primeira mudança; o `UPDATE` que esquece 1.000 linhas (1%), num lote, com texto e vetor em `NULL`; e, em transação própria, a regravação dos controles;
+   - *trecho da limpeza:* `pg_switch_wal()`; a regravação dos controles; e `VACUUM (VERBOSE, INDEX_CLEANUP ON) doc` ou `VACUUM (FULL, VERBOSE) doc`.
+3. **Leitura do servidor,** depois de um `CHECKPOINT`.
+4. **Backup** com `pg_basebackup -X none --checkpoint=fast`, conferido com `pg_verifybackup -n`.
+5. **Políticas.** Cada uma tem o seu repositório em disco. As duas recebem todo o WAL do ciclo; a diária recebe o backup de todo ciclo, e a semanal, só os dos ciclos 0, 7 e 14. Copiado para os dois, o segmento sai do diretório do `archive_command`, que é só passagem e fica fora da medida. Então cada política apaga de verdade o que venceu: os backups com `rm`, e o WAL com `pg_archivecleanup -b`, com corte no segmento em que começa o backup mais antigo que ficou.
+6. **Lista** do que ficou em cada repositório.
+
+**Configuração.** A da fase 1 (`fillfactor` 80, `full_page_writes=on`, `wal_compression=pglz`, `wal_level=logical`, `max_wal_size=4GB`, `min_wal_size=2GB`, `checkpoint_timeout=30min`, `maintenance_work_mem=2GB`, autovacuum desligado na tabela), mais `archive_mode=on` e um `archive_command` que copia o segmento para um diretório. Nem o WAL arquivado nem o backup são comprimidos ou cifrados.
+
+### Leitura
+
+- **Sondas e controles.** 20 sondas e 5 controles positivos, escolhidos pelo `sonda2.py` publicado, e 20 ids negativos da semente 99.
+- **Assinaturas.** 64 bytes do vetor, 64 bytes do vetor normalizado que o índice guarda, e as 32 últimas letras do texto. Neste gerador o vetor já tem norma 1, então as duas primeiras são os mesmos bytes: são duas evidências, e não três. Uma sonda "tem resto" num arquivo se ao menos uma assinatura aparece; os controles são contados **por assinatura**.
+- **O que se lê.** Todo arquivo, uma vez, quando nasce: cada backup, separado em tabela, índice e **outros arquivos**; e o WAL de cada ciclo, com o trecho do esquecimento e o da limpeza também à parte. No servidor, a cada ciclo: a tabela, o índice e todo o `pg_wal`, inclusive os segmentos reciclados.
+- **Leitor.** Um leitor próprio, porque é preciso saber **quais** sondas aparecem em cada arquivo, e o `sonda2.py` só dá a contagem.
+- **WAL.** Lido de duas formas, e vale a união: os segmentos sem os cabeçalhos de página, que podem cortar uma assinatura ao meio; e as imagens de página de todo tipo de registro, descomprimidas pelo `pg_waldump --save-fullpage`.
+- **O repositório.** Em cada ciclo, uma sonda está no repositório se está em algum arquivo que a política ainda guarda, pela lista do passo 6. Para não confiar só nessa junção, o repositório inteiro é relido do disco em quatro momentos: no ciclo anterior ao pedido, no anterior ao previsto por H1, no previsto e no 16.
+- **Prazo.** Do ciclo do pedido, que aqui é também o da limpeza, ao primeiro ciclo em que o repositório dá 0 de 20 e continua assim até o 16. Se não zera, o resultado é "mais de `16 - c` ciclos", nunca "para sempre".
+- **Duas versões da conta.** Na tabela, no índice e no WAL, que é a que decide as hipóteses; e em todos os arquivos, publicada ao lado. Se diferem, as duas vão no mesmo quadro, com o nome do arquivo que faz a diferença.
+
+### Validade de cada execução
+
+A execução vale se todos passam:
+
+1. **Integridade e imagem**, como nas fases anteriores.
+2. **Controles positivos:** 5 de 5 pelo vetor e 5 de 5 pelo texto na tabela, no WAL de todo ciclo, nos trechos do esquecimento e da limpeza e em toda releitura do repositório; e 5 de 5 pelo vetor normalizado no índice. Nos outros arquivos do backup, o controle são os textos que o `ANALYZE` guardou no histograma, lidos do `pg_stats` no ciclo 0, sem os das linhas a esquecer: ao menos 90% deles têm de aparecer em todo backup, porque o armazenamento pode cortar um texto ao meio. Esse controle prova a leitura das estatísticas; no resto desses arquivos, um zero é publicado só como "não achado". **Exceção:** no `pg_wal` do servidor, o Postgres recicla e apaga segmentos, e os controles podem sair junto. Leitura com menos de 5 controles ali é publicada como mínimo e não para a rodada.
+3. **Controle negativo:** 0 de 20 nas mesmas leituras, feitas na mesma passada.
+4. **Sondas antes do pedido:** 20 de 20 pelo vetor e pelo texto na tabela, e pelo vetor normalizado no índice, em todo backup e no servidor; e 20 de 20 no WAL do ciclo 0.
+5. **Ação completa:** 1.000 linhas esquecidas; a limpeza terminou, com 0 versões "mortas mas ainda não removíveis" na tabela; 17 backups, todos aprovados pelo `pg_verifybackup`; nenhuma falha de arquivamento e nenhum segmento faltando na sequência.
+6. **Política aplicada:** em todo ciclo, os backups, os segmentos do WAL e os arquivos de histórico `.backup` de cada repositório são exatamente os que a regra manda guardar, conferidos por outra conta, a partir dos números dos ciclos.
+7. **Leitor conferido:** na tabela e no índice do servidor, a contagem de cada assinatura é igual à do `sonda2.py`; nas releituras, as sondas são as mesmas da junção.
+8. **Registro** completo.
+
+**Se uma execução não vale:** por 2, 3 ou 4, a rodada para, as que estão em curso terminam, e a retomada depende de uma issue "Decisão:". Por 1, 5, 6, 7 ou 8, ela é publicada e repetida uma vez, com a mesma semente, sem olhar a contagem de resto; se a segunda também não vale, as hipóteses que dependem dela saem inconclusivas.
+
+### Como se decide
+
+| Pergunta | Confirmada | Descartada | Senão |
+|---|---|---|---|
+| **H1, a regra de retenção** | com `VACUUM FULL`, nas dez medidas (cinco sementes, duas políticas), o repositório zera no ciclo previsto | em ao menos uma política, três ou mais sementes não zeram no ciclo previsto | inconclusiva |
+| **H2, o backup leva o resto** | com `VACUUM`, nas dez medidas, no ciclo previsto por H1, a **tabela** de algum backup guardado, feito depois da limpeza, tem ao menos uma sonda | nas dez medidas, no ciclo previsto por H1, nenhum backup guardado tem sonda na tabela | inconclusiva |
+| **H3, o pedido regrava** | nas cinco sementes, o trecho do esquecimento tem ao menos 19 das 20 sondas | nas cinco, tem no máximo 1 | inconclusiva |
+
+- **São dez medidas, mas a evidência é de cinco execuções por método**, porque as duas políticas leem os mesmos backups. O que se repete cinco vezes é o acerto da conta. Cada dia de pedido é medido uma vez só, e o efeito do dia não se separa do da semente: o relatório dá o prazo da semanal execução por execução, sem média nem mediana.
+- **H3** é medida antes da limpeza, então os dois métodos devem dar o mesmo. São cinco resultados, e não dez. Se numa semente as contagens diferirem, as duas são publicadas; para confirmar vale a menor, e para descartar, a maior. O limite é 19, e não 20, para tolerar uma falha de leitura.
+- **Publicado ao lado de H2:** em quantas das dez o backup **mais novo** do ciclo previsto ainda tem resto, que é o que diz se o prazo se renova; em quantas o resto continua no 16; e, onde o repositório zerou entre os dois, em que ciclo.
+- **Sem hipótese, só publicado:** a contagem por ciclo no servidor, no `pg_wal` dele, em cada backup e no WAL de cada ciclo, sempre com o número de ciclos desde a limpeza; o trecho da limpeza; e, no fim, por SQL, quantos dos 1.000 textos esquecidos ainda estão inteiros no histograma do `pg_stats`. Uma conta sem banco, feita na revisão desta régua, sugere que o resto na tabela cai com o tráfego, mas não zera até o 16. Ela não foi publicada e não decide nada.
+
+**O que se conclui sobre as seções 6 e 8 do artigo:**
+
+- **H1 confirmada:** com uma limpeza que zera a tabela e o índice, o prazo é o tempo até sair o último backup anterior à limpeza. A frase do artigo vale nesse sentido, e não no do número anunciado. O resultado diz logo no começo que a política semanal, anunciada como 7, levou de 9 a 13 ciclos.
+- **H1 descartada:** o dado ficou além da conta, e o resultado diz em qual arquivo.
+- **H2 confirmada:** com `VACUUM`, a retenção não basta como prazo, porque os backups feitos depois da limpeza ainda levam o resto.
+- **H2 descartada:** neste desenho, os backups feitos depois do `VACUUM` não levaram resto da tabela.
+- **H1 ou H2 inconclusiva:** as medidas são publicadas, e nada se afirma sobre o artigo naquele ponto.
+- **H3** é dada à parte, em qualquer caso.
+
+### Execuções
+
+- **Ordem:** as duas da semente 21 primeiro. As outras oito só começam se as duas valerem. A contagem de resto não entra nessa decisão.
+- **O que conta:** a primeira execução válida de cada par método e semente. Além do caso previsto na validade, só se repete, com a mesma semente, a que parou antes do fim do ciclo 16, por causa externa ou por defeito do executor. Toda tentativa entra no resultado, com link e motivo.
+- **Sem repetição no `main`**, como na fase 1.
+- **Limite:** 5 h 30 min por execução. Se alguma não couber, a rodada para, e a escala vira uma issue "Decisão:".
+- **Teste do executor:** depois do merge desta régua, com sementes de 90 a 98 e até 20 mil linhas. Não conta como rodada, e o resultado diz o que foi visto nele.
+
+### Registro obrigatório, em toda execução
+
+Os campos da fase 1, mais: `archive_command`, segmentos arquivados e falhas; por ciclo, os segmentos do WAL, o segmento em que cada backup começa, o tamanho de cada parte lida e a lista de cada repositório; e a saída completa da limpeza.
+
+### Limites declarados
+
+- **Ciclo não é dia.** O prazo em ciclos só vira dias se a política real rodar como a daqui: backup na hora, expurgo logo depois. Expurgo atrasado soma ao prazo.
+- **O pedido vem sempre antes do backup do ciclo, e a limpeza, logo depois do pedido.** Pela mesma conta, um pedido feito logo depois do backup daria 7 ciclos na diária e até 14 na semanal, cuja faixa completa vai de 7 a 14; e limpeza atrasada adia o começo do prazo. Nada disso é medido.
+- **As duas políticas diferem na frequência e na regra** (uma conta backups, a outra usa janela). A diferença entre elas não é atribuída a uma só.
+- **H3 vale para página que ainda não mudou desde o último checkpoint.** O `CHECKPOINT` antes do pedido garante esse caso. Se a página já tinha mudado, a imagem com o dado foi para o WAL um pouco antes do pedido.
+- **As sondas não são atualizadas antes do pedido**, que na fase 1 é o caso com menos resto. Com linha recém-atualizada, os backups tenderiam a levar mais.
+- **O prazo de H1 é o do repositório.** O `pg_wal` do servidor não entra nele: o segmento reciclado guarda o conteúdo antigo até ser sobrescrito, e isso depende de quanto se escreve depois.
+- **Estatísticas.** Espera-se cerca de uma pessoa esquecida por execução entre os textos que o `ANALYZE` guardou, e 20 sondas quase nunca a encontram. Para ela, o prazo da política não vale enquanto as estatísticas não forem refeitas.
+- **100 mil linhas, e não 1 milhão.** São 17 backups por execução, e em 1 milhão eles não caberiam com folga no disco do runner. A regra de retenção não depende da escala; o ritmo com que o tráfego apaga o resto pode depender.
+- **5 milhões.** Lá, a limpeza dura muito mais e pode coincidir com um backup, que levaria páginas ainda com o dado; o prazo contaria do backup seguinte. Aqui nada escreve durante o backup, e ele só começa depois da limpeza.
+- **Um só volume de tráfego.** Com mais escrita, o resto na tabela tende a sumir antes; com menos, a durar mais.
+- **Só o repositório, e não o disco.** Apagar um arquivo não sobrescreve os blocos dele. Também ficam fora: armazenamento com versões ou cópias, retrato de disco, backup incremental, e WAL ou backup comprimido ou cifrado, em que esta sonda não veria o dado mesmo com ele lá.
+- **Não se testa restauração.** A assinatura prova que os bytes estão no backup. Um backup anterior ao pedido tem a linha ainda viva, mas restaurá-la não faz parte da medida.
