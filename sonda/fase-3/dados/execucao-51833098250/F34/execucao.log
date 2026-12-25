@@ -1,0 +1,46 @@
+== dados 19:09:29
+== subida 19:09:30
+== carga 19:09:32
+== indice 19:09:50
+== analyze 19:11:20
+== assinaturas 19:11:20
+== replica 19:11:20
+== leitura_1 19:11:23
+== esquecimento 19:12:02
+== pausa 19:12:03
+== limpeza 19:12:03
+== leitura_2 19:13:41
+Traceback (most recent call last):
+  File "/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/sonda/fase-3/rodar.py", line 264, in <module>
+    if __name__ == "__main__": principal(*sys.argv[1:])
+                               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/sonda/fase-3/rodar.py", line 260, in principal
+    try: e.tudo(); codigo = 0
+         ^^^^^^^^
+  File "/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/sonda/fase-3/rodar.py", line 237, in tudo
+    self.passo("leitura_2", lambda: self.leitura(2)); self.passo("retomada", self.retomar); self.passo("leitura_3", lambda: self.leitura(3))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/sonda/fase-3/rodar.py", line 41, in passo
+    signal.signal(signal.SIGALRM, presa); signal.alarm(ETAPA_S); super().passo(nome, funcao); signal.alarm(0)
+                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/sonda/fase-2/../fase-1/rodar.py", line 38, in passo
+    print(f"== {nome} {time.strftime('%H:%M:%S', time.gmtime())}", flush=True); t = time.monotonic(); funcao()
+                                                                                                      ^^^^^^^^
+  File "/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/sonda/fase-3/rodar.py", line 237, in <lambda>
+    self.passo("leitura_2", lambda: self.leitura(2)); self.passo("retomada", self.retomar); self.passo("leitura_3", lambda: self.leitura(3))
+                                    ^^^^^^^^^^^^^^^
+  File "/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/sonda/fase-3/rodar.py", line 169, in leitura
+    with self.em(lado): self.ler_lado(n, posicao)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/sonda/fase-3/rodar.py", line 152, in ler_lado
+    self.ler_pg_wal(n, posicao); self.ler_outros(n, relacoes)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/sonda/fase-3/rodar.py", line 141, in ler_pg_wal
+    self.sh(f"rm -rf /tmp/imagens; pg_waldump -q -p $PGDATA/pg_wal --save-fullpage=/tmp/imagens -s {lsn(segmento(segmentos[0]))} -e {lsn(posicao)}")
+  File "/home/runner/work/experimento-del-lgpd/experimento-del-lgpd/sonda/fase-3/rodar.py", line 57, in sh
+    if r.returncode: raise RuntimeError(f"falhou no {self.lado}: {comando[:200]}\n{r.stderr[-500:]}")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: falhou no replica: rm -rf /tmp/imagens; pg_waldump -q -p $PGDATA/pg_wal --save-fullpage=/tmp/imagens -s 0/16000000 -e 0/28D971E8
+pg_waldump: error: invalid WAL segment size in WAL file "000000010000000000000029" (0 bytes)
+pg_waldump: detail: The WAL segment size must be a power of two between 1 MB and 1 GB.
+

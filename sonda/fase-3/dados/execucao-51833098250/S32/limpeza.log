@@ -1,0 +1,30 @@
+INFO:  vacuuming "postgres.public.doc"
+INFO:  launched 1 parallel vacuum worker for index vacuuming (planned: 1)
+INFO:  finished vacuuming "postgres.public.doc": index scans: 1
+pages: 0 removed, 28352 remain, 28352 scanned (100.00% of total), 0 eagerly scanned
+tuples: 1000 removed, 100000 remain, 0 are dead but not yet removable
+removable cutoff: 775, which was 0 XIDs old when operation ended
+new relfrozenxid: 756, which is 1 XIDs ahead of previous value
+frozen: 0 pages from table (0.00% of total) had 0 tuples frozen
+visibility map: 28304 pages set all-visible, 0 pages set all-frozen (0 were all-visible)
+index scan needed: 978 pages from table (3.45% of total) had 1000 dead item identifiers removed
+index "doc_pkey": pages: 510 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+index "doc_hnsw": pages: 20001 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+avg read rate: 747.605 MB/s, avg write rate: 6.180 MB/s
+buffer usage: 158295124 hits, 23854434 reads, 197181 dirtied
+WAL usage: 207493 records, 47330 full page images, 316138373 bytes, 80 buffers full
+system usage: CPU: user: 1.15 s, system: 0.09 s, elapsed: 249.27 s
+INFO:  vacuuming "postgres.pg_toast.pg_toast_16796"
+INFO:  finished vacuuming "postgres.pg_toast.pg_toast_16796": index scans: 0
+pages: 0 removed, 0 remain, 0 scanned (100.00% of total), 0 eagerly scanned
+tuples: 0 removed, 0 remain, 0 are dead but not yet removable
+removable cutoff: 775, which was 0 XIDs old when operation ended
+new relfrozenxid: 775, which is 20 XIDs ahead of previous value
+frozen: 0 pages from table (100.00% of total) had 0 tuples frozen
+visibility map: 0 pages set all-visible, 0 pages set all-frozen (0 were all-visible)
+index scan not needed: 0 pages from table (100.00% of total) had 0 dead item identifiers removed
+avg read rate: 72.338 MB/s, avg write rate: 18.084 MB/s
+buffer usage: 22 hits, 4 reads, 1 dirtied
+WAL usage: 2 records, 1 full page images, 1457 bytes, 0 buffers full
+system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+LIMPEZA TERMINOU
