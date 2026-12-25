@@ -9,10 +9,10 @@ Roteiro e regras de método: [issue 1](https://github.com/lab-deboras-corporatio
 | 0 | **Fechada.** Régua no [PR 3](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/3); workflow, executor e [resultado](fase-0/resultado.md) no [PR 5](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/5); dados da confirmação no [PR 6](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/6). [Execução que conta](https://github.com/lab-deboras-corporation/experimento-del-lgpd/actions/runs/51490471131) e [confirmação no `main`](https://github.com/lab-deboras-corporation/experimento-del-lgpd/actions/runs/51543054399) |
 | 1 | **Fechada.** Régua no [PR 7](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/7); [resultado](fase-1/resultado.md) no [PR 8](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/8): em 1 milhão de linhas, a marca basta para deixar resto em 19 ou 20 de 20; a posição na página prevê o que sobra; a "geração morta" foi descartada; o 1 de 20 continua sem causa. [Execução](https://github.com/lab-deboras-corporation/experimento-del-lgpd/actions/runs/51605517974), 20 de 20 válidas |
 | 2 | **Fechada.** Régua no [PR 10](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/10); [resultado](fase-2/resultado.md) no [PR 12](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/12): em 100 mil linhas e com `VACUUM FULL`, a política diária de 7 zerou em 6 ciclos e a semanal de 7, em 9 a 13; com `VACUUM`, nenhum repositório zerou até o ciclo 16. [Execução](https://github.com/lab-deboras-corporation/experimento-del-lgpd/actions/runs/51765916964), 10 de 10 válidas; na semente 21, pela leitura da régua decidida na [issue 11](https://github.com/lab-deboras-corporation/experimento-del-lgpd/issues/11) |
-| 3 | **Régua proposta, sem rodada.** Está no fim de [`publico/regua.md`](../publico/regua.md) |
+| 3 | **Régua mesclada no [PR 14](https://github.com/lab-deboras-corporation/experimento-del-lgpd/pull/14); rodada disparada em 25/12/2026.** Está no fim de [`publico/regua.md`](../publico/regua.md) |
 | 4 | Não começou |
 
-**O que falta na fase 3:** o merge da régua; o executor e o workflow, testados com sementes de 90 a 98; as quinze execuções; e o resultado.
+**O que falta na fase 3:** as quinze execuções e o resultado.
 
 **O que a fase 0 deixou para a fase 1:**
 
