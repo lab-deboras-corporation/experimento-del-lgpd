@@ -1,0 +1,366 @@
+{
+ "celula": "S",
+ "semente": 34,
+ "linhas": 100000,
+ "esquecidos": 1000,
+ "tempos": {
+  "dados": 1.45,
+  "subida": 1.75,
+  "carga": 17.69,
+  "indice": 90.24,
+  "analyze": 0.1,
+  "assinaturas": 0.05,
+  "replica": 3.16,
+  "leitura_1": 26.73,
+  "esquecimento": 0.1,
+  "pausa": 0.0,
+  "limpeza": 219.76,
+  "leitura_2": 56.93,
+  "retomada": 0.51,
+  "leitura_3": 38.66,
+  "trafego": 19.23,
+  "leitura_4": 30.34,
+  "total": 506.9
+ },
+ "comando_limpeza": "vacuum (verbose, index_cleanup on) doc",
+ "marcos": {
+  "redo_do_esquecimento": 369119464,
+  "antes_do_update": 369119672,
+  "depois_do_update": 377568648,
+  "antes_da_limpeza": 377568648,
+  "depois_da_limpeza": 695870752
+ },
+ "checkpoints": {
+  "antes_do_esquecimento": {
+   "num_timed": 0,
+   "num_requested": 2,
+   "num_done": 2
+  },
+  "antes_da_limpeza": {
+   "num_timed": 0,
+   "num_requested": 3,
+   "num_done": 3
+  },
+  "depois_da_limpeza": {
+   "num_timed": 0,
+   "num_requested": 3,
+   "num_done": 3
+  }
+ },
+ "leituras": [
+  {
+   "leitura": 1,
+   "primario": 369119408,
+   "redo_primario": 369098848,
+   "antes": {
+    "streaming": [
+     "streaming"
+    ],
+    "em_recuperacao": true,
+    "pausa": "not paused",
+    "conflitos": 0,
+    "recebida": 369119408,
+    "aplicada": 369119408
+   },
+   "redo_replica_antes": 352321576,
+   "redo_replica": 369098848,
+   "depois": {
+    "streaming": [
+     "streaming"
+    ],
+    "em_recuperacao": true,
+    "pausa": "not paused",
+    "conflitos": 0,
+    "recebida": 369119464,
+    "aplicada": 369119464
+   }
+  },
+  {
+   "leitura": 2,
+   "primario": 695900016,
+   "redo_primario": 695870752,
+   "antes": {
+    "streaming": [
+     "streaming"
+    ],
+    "em_recuperacao": true,
+    "pausa": "paused",
+    "conflitos": 0,
+    "recebida": 695900016,
+    "aplicada": 377568648
+   },
+   "redo_replica_antes": 369098848,
+   "redo_replica": 369119464,
+   "depois": {
+    "streaming": [
+     "streaming"
+    ],
+    "em_recuperacao": true,
+    "pausa": "paused",
+    "conflitos": 0,
+    "recebida": 695900072,
+    "aplicada": 377568648
+   }
+  },
+  {
+   "leitura": 3,
+   "primario": 695926680,
+   "redo_primario": 695900072,
+   "antes": {
+    "streaming": [
+     "streaming"
+    ],
+    "em_recuperacao": true,
+    "pausa": "not paused",
+    "conflitos": 0,
+    "recebida": 695926680,
+    "aplicada": 695926680
+   },
+   "redo_replica_antes": 369119464,
+   "redo_replica": 695900072,
+   "depois": {
+    "streaming": [
+     "streaming"
+    ],
+    "em_recuperacao": true,
+    "pausa": "not paused",
+    "conflitos": 0,
+    "recebida": 695926736,
+    "aplicada": 695926736
+   }
+  },
+  {
+   "leitura": 4,
+   "primario": 798638576,
+   "redo_primario": 798614160,
+   "antes": {
+    "streaming": [
+     "streaming"
+    ],
+    "em_recuperacao": true,
+    "pausa": "not paused",
+    "conflitos": 0,
+    "recebida": 798638576,
+    "aplicada": 798638576
+   },
+   "redo_replica_antes": 695900072,
+   "redo_replica": 798614160,
+   "depois": {
+    "streaming": [
+     "streaming"
+    ],
+    "em_recuperacao": true,
+    "pausa": "not paused",
+    "conflitos": 0,
+    "recebida": 798638632,
+    "aplicada": 798638632
+   }
+  }
+ ],
+ "runner": {
+  "imagem": "ubuntu24 20261129.29.1",
+  "cpus": 4,
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
+  "memoria_kb": 16078388,
+  "kernel": "7.0.0-1018-aws",
+  "docker": "28.0.4",
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "imagem_postgres": "sha256:88fc32e0b5583ac2548716107d103c0614fbdb3c9d7313a77ee99fadddcf71d7"
+ },
+ "disco_livre_antes_kb": 91497860,
+ "entrada_sha256": {
+  "vetores-000.f16": "e6ac8525bd59011ecfa3f187c4271e0e1f0963f7dcc87693ed0f4ff7eb36cc06",
+  "ids-000.txt": "9c444e69ef55c6d26383936e19e8f39340bb6a1018a32630e87278d0d4140c96",
+  "textos": "8401e781ec648308cb3f1d9844baf8a6f08e843093777c9fe9eebaf05b073944"
+ },
+ "postgres": {
+  "primario": {
+   "archive_mode": "off",
+   "autovacuum": "on",
+   "checkpoint_timeout": "1800 s",
+   "data_checksums": "on",
+   "full_page_writes": "on",
+   "hot_standby_feedback": "off",
+   "maintenance_work_mem": "2097152 kB",
+   "max_parallel_maintenance_workers": "2",
+   "max_wal_size": "4096 MB",
+   "min_wal_size": "2048 MB",
+   "server_version": "18.7 (Debian 18.7-1.pgdg13+2)",
+   "shared_buffers": "16384 8kB",
+   "wal_compression": "pglz",
+   "wal_level": "logical",
+   "wal_recycle": "on",
+   "slots": 0,
+   "extensoes": {
+    "plpgsql": "1.0",
+    "vector": "0.8.7",
+    "pg_repack": "1.5.3",
+    "pageinspect": "1.13"
+   },
+   "opcoes_tabela": [
+    "fillfactor=80",
+    "autovacuum_enabled=false"
+   ]
+  },
+  "replica": {
+   "archive_mode": "off",
+   "autovacuum": "on",
+   "checkpoint_timeout": "1800 s",
+   "data_checksums": "on",
+   "full_page_writes": "on",
+   "hot_standby_feedback": "off",
+   "maintenance_work_mem": "2097152 kB",
+   "max_parallel_maintenance_workers": "2",
+   "max_wal_size": "4096 MB",
+   "min_wal_size": "2048 MB",
+   "server_version": "18.7 (Debian 18.7-1.pgdg13+2)",
+   "shared_buffers": "16384 8kB",
+   "wal_compression": "pglz",
+   "wal_level": "logical",
+   "wal_recycle": "on",
+   "slots": 0,
+   "extensoes": {
+    "plpgsql": "1.0",
+    "vector": "0.8.7",
+    "pg_repack": "1.5.3",
+    "pageinspect": "1.13"
+   },
+   "opcoes_tabela": [
+    "fillfactor=80",
+    "autovacuum_enabled=false"
+   ]
+  }
+ },
+ "extensoes": {
+  "plpgsql": "1.0",
+  "vector": "0.8.7",
+  "pg_repack": "1.5.3",
+  "pageinspect": "1.13"
+ },
+ "opcoes_tabela": [
+  "fillfactor=80",
+  "autovacuum_enabled=false"
+ ],
+ "histograma": {
+  "textos": 101,
+  "de_esquecidos": 0
+ },
+ "filenode": 16796,
+ "linhas_esquecidas": 1000,
+ "corte_de_remocao": {
+  "corte": 775,
+  "transacoes_atras": 0,
+  "outras_transacoes_abertas": 0
+ },
+ "trecho": {
+  "tipos": {
+   "Heap/UPDATE": {
+    "registros": 1000,
+    "imagens": 988,
+    "imagens_da_limpeza": 0
+   },
+   "Btree/INSERT_LEAF": {
+    "registros": 999,
+    "imagens": 437,
+    "imagens_da_limpeza": 0
+   },
+   "Btree/SPLIT_R": {
+    "registros": 1,
+    "imagens": 2,
+    "imagens_da_limpeza": 0
+   },
+   "Btree/INSERT_UPPER": {
+    "registros": 1,
+    "imagens": 1,
+    "imagens_da_limpeza": 0
+   },
+   "Btree/DEDUP": {
+    "registros": 2,
+    "imagens": 0,
+    "imagens_da_limpeza": 0
+   },
+   "Transaction/COMMIT": {
+    "registros": 1,
+    "imagens": 0,
+    "imagens_da_limpeza": 0
+   },
+   "Heap2/VISIBLE": {
+    "registros": 28377,
+    "imagens": 27367,
+    "imagens_da_limpeza": 27367
+   },
+   "Heap2/PRUNE_VACUUM_SCAN": {
+    "registros": 1012,
+    "imagens": 0,
+    "imagens_da_limpeza": 0
+   },
+   "XLOG/FPI_FOR_HINT": {
+    "registros": 37,
+    "imagens": 37,
+    "imagens_da_limpeza": 37
+   },
+   "Btree/VACUUM": {
+    "registros": 442,
+    "imagens": 3,
+    "imagens_da_limpeza": 3
+   },
+   "Generic/Generic": {
+    "registros": 177903,
+    "imagens": 19995,
+    "imagens_da_limpeza": 19995
+   },
+   "Standby/RUNNING_XACTS": {
+    "registros": 15,
+    "imagens": 0,
+    "imagens_da_limpeza": 0
+   },
+   "Heap2/PRUNE_VACUUM_CLEANUP": {
+    "registros": 1003,
+    "imagens": 0,
+    "imagens_da_limpeza": 0
+   },
+   "Heap/INPLACE": {
+    "registros": 6,
+    "imagens": 3,
+    "imagens_da_limpeza": 3
+   },
+   "Transaction/INVALIDATION": {
+    "registros": 3,
+    "imagens": 0,
+    "imagens_da_limpeza": 0
+   },
+   "Standby/INVALIDATIONS": {
+    "registros": 3,
+    "imagens": 0,
+    "imagens_da_limpeza": 0
+   }
+  },
+  "checkpoint_redo": [],
+  "updates_na_tabela": 1000,
+  "paginas_podadas": {
+   "UPDATE+imagem > PRUNE_VACUUM_SCAN > PRUNE_VACUUM_CLEANUP": 988
+  },
+  "passadas": {
+   "PRUNE_VACUUM_SCAN": {
+    "registros": 988,
+    "primeiro": 377741160,
+    "ultimo": 537529960
+   },
+   "PRUNE_VACUUM_CLEANUP": {
+    "registros": 988,
+    "primeiro": 695696928,
+    "ultimo": 695865360
+   }
+  }
+ },
+ "segundos_ate_aplicar_a_limpeza": 0.51,
+ "linhas_trafego": 10000,
+ "autovacuum_na_tabela": 0,
+ "slots_no_fim": {
+  "primario": 0,
+  "replica": 0
+ },
+ "codigo": 0,
+ "disco_livre_depois_kb": 90622732
+}

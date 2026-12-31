@@ -1,0 +1,99 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 691B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for ghcr.io/cloudnative-pg/postgresql:18.7-202611160820-standard-trixie
+#2 DONE 0.7s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM ghcr.io/cloudnative-pg/postgresql:18.7-202611160820-standard-trixie@sha256:37fdeea29a4d3ed14570f719488ba55bd21e8975eaea864be5ce74d25a9a13de
+#4 resolve ghcr.io/cloudnative-pg/postgresql:18.7-202611160820-standard-trixie@sha256:37fdeea29a4d3ed14570f719488ba55bd21e8975eaea864be5ce74d25a9a13de done
+#4 sha256:37fdeea29a4d3ed14570f719488ba55bd21e8975eaea864be5ce74d25a9a13de 2.70kB / 2.70kB done
+#4 sha256:029885b439d5afb1637d56cc2c75bfcf1a2cb2d2c48837537783d4776eb630c7 2.14kB / 2.14kB done
+#4 sha256:16dc168d9da30e8c2d979e6964b94034bfcb8eab3a165e123bc3a2226c5f991a 4.72kB / 4.72kB done
+#4 sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2f9cc375cc2efbd4c0a41 0B / 29.86MB 0.1s
+#4 sha256:c53e69cc6ffc9cc3c52b2f79fa78ef4020aa290b5bde948e8103276f318d3be7 0B / 57.98MB 0.1s
+#4 sha256:7fbf1985e118fb08a69775b8c09366544905ba964c961db0a2e8bdcb2283d98d 0B / 615B 0.1s
+#4 sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2f9cc375cc2efbd4c0a41 19.92MB / 29.86MB 0.2s
+#4 sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2f9cc375cc2efbd4c0a41 29.86MB / 29.86MB 0.2s done
+#4 sha256:c53e69cc6ffc9cc3c52b2f79fa78ef4020aa290b5bde948e8103276f318d3be7 7.34MB / 57.98MB 0.3s
+#4 sha256:7fbf1985e118fb08a69775b8c09366544905ba964c961db0a2e8bdcb2283d98d 615B / 615B 0.3s done
+#4 extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2f9cc375cc2efbd4c0a41 0.1s
+#4 sha256:4c03d1957116ea30c61d13263196f8f049015fbd3e1220974afccd16b6331625 0B / 137.00MB 0.3s
+#4 sha256:c53e69cc6ffc9cc3c52b2f79fa78ef4020aa290b5bde948e8103276f318d3be7 44.04MB / 57.98MB 0.4s
+#4 sha256:4c03d1957116ea30c61d13263196f8f049015fbd3e1220974afccd16b6331625 24.12MB / 137.00MB 0.4s
+#4 sha256:c53e69cc6ffc9cc3c52b2f79fa78ef4020aa290b5bde948e8103276f318d3be7 57.98MB / 57.98MB 0.4s done
+#4 sha256:4c03d1957116ea30c61d13263196f8f049015fbd3e1220974afccd16b6331625 104.86MB / 137.00MB 0.6s
+#4 sha256:4c03d1957116ea30c61d13263196f8f049015fbd3e1220974afccd16b6331625 137.00MB / 137.00MB 0.7s
+#4 sha256:4c03d1957116ea30c61d13263196f8f049015fbd3e1220974afccd16b6331625 137.00MB / 137.00MB 0.7s done
+#4 extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2f9cc375cc2efbd4c0a41 1.0s done
+#4 extracting sha256:c53e69cc6ffc9cc3c52b2f79fa78ef4020aa290b5bde948e8103276f318d3be7
+#4 extracting sha256:c53e69cc6ffc9cc3c52b2f79fa78ef4020aa290b5bde948e8103276f318d3be7 1.8s done
+#4 extracting sha256:7fbf1985e118fb08a69775b8c09366544905ba964c961db0a2e8bdcb2283d98d
+#4 extracting sha256:7fbf1985e118fb08a69775b8c09366544905ba964c961db0a2e8bdcb2283d98d done
+#4 extracting sha256:4c03d1957116ea30c61d13263196f8f049015fbd3e1220974afccd16b6331625 0.1s
+#4 extracting sha256:4c03d1957116ea30c61d13263196f8f049015fbd3e1220974afccd16b6331625 3.1s done
+#4 DONE 7.6s
+
+#5 [2/2] RUN apt-get update && apt-get install -y --no-install-recommends postgresql-18-repack && rm -rf /var/lib/apt/lists/*
+#5 0.238 Get:1 http://deb.debian.org/debian trixie InRelease [140 kB]
+#5 0.259 Get:2 https://apt.postgresql.org/pub/repos/apt trixie-pgdg InRelease [241 kB]
+#5 0.278 Get:3 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+#5 0.294 Get:4 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+#5 0.310 Get:5 http://deb.debian.org/debian trixie/main amd64 Packages [9679 kB]
+#5 0.322 Get:6 https://apt.postgresql.org/pub/repos/apt trixie-pgdg/18 amd64 Packages [4113 B]
+#5 0.343 Get:7 https://apt.postgresql.org/pub/repos/apt trixie-pgdg/main amd64 Packages [1342 kB]
+#5 0.393 Get:8 http://deb.debian.org/debian trixie-updates/main amd64 Packages [1108 B]
+#5 0.408 Get:9 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [322 kB]
+#5 1.219 Fetched 11.8 MB in 1s (11.3 MB/s)
+#5 1.219 Reading package lists...
+#5 1.744 Reading package lists...
+#5 2.260 Building dependency tree...
+#5 2.385 Reading state information...
+#5 2.527 The following NEW packages will be installed:
+#5 2.527   postgresql-18-repack
+#5 2.617 0 upgraded, 1 newly installed, 0 to remove and 25 not upgraded.
+#5 2.617 Need to get 105 kB of archives.
+#5 2.617 After this operation, 256 kB of additional disk space will be used.
+#5 2.617 Get:1 https://apt.postgresql.org/pub/repos/apt trixie-pgdg/main amd64 postgresql-18-repack amd64 1.5.3-3.pgdg13+1 [105 kB]
+#5 2.745 debconf: unable to initialize frontend: Dialog
+#5 2.745 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#5 2.745 debconf: falling back to frontend: Readline
+#5 2.752 debconf: unable to initialize frontend: Readline
+#5 2.752 debconf: (This frontend requires a controlling tty.)
+#5 2.752 debconf: falling back to frontend: Teletype
+#5 2.756 debconf: unable to initialize frontend: Teletype
+#5 2.756 debconf: (This frontend requires a controlling tty.)
+#5 2.756 debconf: falling back to frontend: Noninteractive
+#5 3.290 Fetched 105 kB in 0s (1073 kB/s)
+#5 3.304 Selecting previously unselected package postgresql-18-repack.
+#5 3.304 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 19745 files and directories currently installed.)
+#5 3.314 Preparing to unpack .../postgresql-18-repack_1.5.3-3.pgdg13+1_amd64.deb ...
+#5 3.315 Unpacking postgresql-18-repack (1.5.3-3.pgdg13+1) ...
+#5 3.339 Setting up postgresql-18-repack (1.5.3-3.pgdg13+1) ...
+#5 3.343 update-alternatives: using /usr/lib/postgresql/18/bin/pg_repack to provide /usr/bin/pg_repack (pg_repack) in auto mode
+#5 3.346 Processing triggers for postgresql-common (295.pgdg13+1) ...
+#5 3.404 debconf: unable to initialize frontend: Dialog
+#5 3.404 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#5 3.404 debconf: falling back to frontend: Readline
+#5 3.410 debconf: unable to initialize frontend: Readline
+#5 3.410 debconf: (This frontend requires a controlling tty.)
+#5 3.410 debconf: falling back to frontend: Teletype
+#5 3.414 debconf: unable to initialize frontend: Teletype
+#5 3.414 debconf: (This frontend requires a controlling tty.)
+#5 3.414 debconf: falling back to frontend: Noninteractive
+#5 3.445 Building PostgreSQL dictionaries from installed myspell/hunspell packages...
+#5 3.445 Removing obsolete dictionary files:
+#5 DONE 3.5s
+
+#6 exporting to image
+#6 exporting layers
+#6 exporting layers 0.7s done
+#6 writing image sha256:3cceff0e73a001a6f41090847a4e7c6894c038b13ae235fb17d82c9be02a6fd1 done
+#6 naming to docker.io/library/pg-fase3 done
+#6 DONE 0.7s

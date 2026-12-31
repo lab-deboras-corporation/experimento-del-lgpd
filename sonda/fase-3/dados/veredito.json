@@ -1,0 +1,354 @@
+{
+ "execucoes_validas": 15,
+ "H1, réplica em dia": {
+  "leitura": "confirmada",
+  "falta": [],
+  "conta": {
+   "S31": {
+    "so_na_replica": {},
+    "resto_no_primario": {
+     "3": 5,
+     "4": 0
+    }
+   },
+   "C31": {
+    "so_na_replica": {},
+    "resto_no_primario": {
+     "3": 5,
+     "4": 0
+    }
+   },
+   "F31": {
+    "so_na_replica": {},
+    "resto_no_primario": {
+     "3": 0,
+     "4": 0
+    }
+   },
+   "S32": {
+    "so_na_replica": {},
+    "resto_no_primario": {
+     "3": 11,
+     "4": 2
+    }
+   },
+   "C32": {
+    "so_na_replica": {},
+    "resto_no_primario": {
+     "3": 11,
+     "4": 2
+    }
+   },
+   "F32": {
+    "so_na_replica": {},
+    "resto_no_primario": {
+     "3": 0,
+     "4": 0
+    }
+   },
+   "S33": {
+    "so_na_replica": {},
+    "resto_no_primario": {
+     "3": 3,
+     "4": 0
+    }
+   },
+   "C33": {
+    "so_na_replica": {},
+    "resto_no_primario": {
+     "3": 3,
+     "4": 0
+    }
+   },
+   "F33": {
+    "so_na_replica": {},
+    "resto_no_primario": {
+     "3": 0,
+     "4": 0
+    }
+   },
+   "S34": {
+    "so_na_replica": {},
+    "resto_no_primario": {
+     "3": 6,
+     "4": 0
+    }
+   },
+   "C34": {
+    "so_na_replica": {},
+    "resto_no_primario": {
+     "3": 6,
+     "4": 0
+    }
+   },
+   "F34": {
+    "so_na_replica": {},
+    "resto_no_primario": {
+     "3": 0,
+     "4": 0
+    }
+   },
+   "S35": {
+    "so_na_replica": {},
+    "resto_no_primario": {
+     "3": 6,
+     "4": 0
+    }
+   },
+   "C35": {
+    "so_na_replica": {},
+    "resto_no_primario": {
+     "3": 6,
+     "4": 0
+    }
+   },
+   "F35": {
+    "so_na_replica": {},
+    "resto_no_primario": {
+     "3": 0,
+     "4": 0
+    }
+   }
+  }
+ },
+ "H2, sem checkpoint": {
+  "leitura": "confirmada",
+  "falta": [],
+  "conta": {
+   "S31": {
+    "primario": 5,
+    "replica": 5,
+    "mesmo_conjunto": true,
+    "mesmas_posicoes": true
+   },
+   "S32": {
+    "primario": 11,
+    "replica": 11,
+    "mesmo_conjunto": true,
+    "mesmas_posicoes": true
+   },
+   "S33": {
+    "primario": 3,
+    "replica": 3,
+    "mesmo_conjunto": true,
+    "mesmas_posicoes": true
+   },
+   "S34": {
+    "primario": 6,
+    "replica": 6,
+    "mesmo_conjunto": true,
+    "mesmas_posicoes": true
+   },
+   "S35": {
+    "primario": 6,
+    "replica": 6,
+    "mesmo_conjunto": true,
+    "mesmas_posicoes": true
+   }
+  }
+ },
+ "H3, com checkpoint no meio": {
+  "leitura": "confirmada",
+  "falta": [],
+  "conta": {
+   "C31": {
+    "primario": 5,
+    "replica": 0
+   },
+   "C32": {
+    "primario": 11,
+    "replica": 0
+   },
+   "C33": {
+    "primario": 3,
+    "replica": 0
+   },
+   "C34": {
+    "primario": 6,
+    "replica": 0
+   },
+   "C35": {
+    "primario": 6,
+    "replica": 0
+   }
+  }
+ },
+ "H4, réplica atrasada": {
+  "leitura": "confirmada",
+  "falta": [],
+  "conta": {
+   "S31": {
+    "tabela": {
+     "primario": 5,
+     "replica": 20
+    },
+    "indice": {
+     "primario": 0,
+     "replica": 20
+    }
+   },
+   "C31": {
+    "tabela": {
+     "primario": 5,
+     "replica": 20
+    },
+    "indice": {
+     "primario": 0,
+     "replica": 20
+    }
+   },
+   "F31": {
+    "tabela": {
+     "primario": 0,
+     "replica": 20
+    },
+    "indice": {
+     "primario": 0,
+     "replica": 20
+    }
+   },
+   "S32": {
+    "tabela": {
+     "primario": 11,
+     "replica": 20
+    },
+    "indice": {
+     "primario": 0,
+     "replica": 20
+    }
+   },
+   "C32": {
+    "tabela": {
+     "primario": 11,
+     "replica": 20
+    },
+    "indice": {
+     "primario": 0,
+     "replica": 20
+    }
+   },
+   "F32": {
+    "tabela": {
+     "primario": 0,
+     "replica": 20
+    },
+    "indice": {
+     "primario": 0,
+     "replica": 20
+    }
+   },
+   "S33": {
+    "tabela": {
+     "primario": 3,
+     "replica": 20
+    },
+    "indice": {
+     "primario": 0,
+     "replica": 20
+    }
+   },
+   "C33": {
+    "tabela": {
+     "primario": 3,
+     "replica": 20
+    },
+    "indice": {
+     "primario": 0,
+     "replica": 20
+    }
+   },
+   "F33": {
+    "tabela": {
+     "primario": 0,
+     "replica": 20
+    },
+    "indice": {
+     "primario": 0,
+     "replica": 20
+    }
+   },
+   "S34": {
+    "tabela": {
+     "primario": 6,
+     "replica": 20
+    },
+    "indice": {
+     "primario": 0,
+     "replica": 20
+    }
+   },
+   "C34": {
+    "tabela": {
+     "primario": 6,
+     "replica": 20
+    },
+    "indice": {
+     "primario": 0,
+     "replica": 20
+    }
+   },
+   "F34": {
+    "tabela": {
+     "primario": 0,
+     "replica": 20
+    },
+    "indice": {
+     "primario": 0,
+     "replica": 20
+    }
+   },
+   "S35": {
+    "tabela": {
+     "primario": 6,
+     "replica": 20
+    },
+    "indice": {
+     "primario": 0,
+     "replica": 20
+    }
+   },
+   "C35": {
+    "tabela": {
+     "primario": 6,
+     "replica": 20
+    },
+    "indice": {
+     "primario": 0,
+     "replica": 20
+    }
+   },
+   "F35": {
+    "tabela": {
+     "primario": 0,
+     "replica": 20
+    },
+    "indice": {
+     "primario": 0,
+     "replica": 20
+    }
+   }
+  }
+ },
+ "sonda_so_no_primario": {
+  "C31": {
+   "3": 5,
+   "4": 0
+  },
+  "C32": {
+   "3": 11,
+   "4": 2
+  },
+  "C33": {
+   "3": 3,
+   "4": 0
+  },
+  "C34": {
+   "3": 6,
+   "4": 0
+  },
+  "C35": {
+   "3": 6,
+   "4": 0
+  }
+ }
+}
